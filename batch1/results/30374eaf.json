@@ -1,0 +1,435 @@
+{
+ "claim_id": "30374eaf",
+ "status": "done",
+ "attempts": 2,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-4",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T19:49:01Z",
+   "ended": "2026-12-02T19:52:14Z",
+   "void": "build_failed in attempt 1 (pinned mathlib commit not on the fork's refs); attempt 2 fetches it by SHA (deviation recorded)"
+  },
+  {
+   "attempt": 2,
+   "box": "chk1-std-3",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T19:58:34Z",
+   "ended": "2026-12-02T20:04:46Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "30374eaf",
+  "kind": "claim",
+  "title": "A positive-density improvement in Erd\u0151s Problem 327",
+  "url": "https://github.com/donalddellapietra/erdos-327-proof",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "donalddellapietra/erdos-327-proof",
+  "commit": "a7201442f71af90a8e7b930f993c8eec69f685cf",
+  "commit_source": "pinned in the claim",
+  "project_dir": "lean",
+  "toolchain_expected": "leanprover/lean4:v4.33.0-rc1",
+  "recipe": "build-axioms",
+  "size": "M",
+  "repo_instructions": "README.md:106-107 and lean/README.md:50-53: `cd lean && lake build Erdos327`; lean/README.md:57-66 gives the axiom audit as a shell pipe `printf 'import Erdos327' '#print axioms ...' | lake env lean /dev/stdin`. CI .github/workflows/lean.yml:17-23 runs lean-action in lean/ with build: true (no audit step).",
+  "deviations": [
+   "The README axiom audit (lean/README.md:59-66) is a printf pipe into `lake env lean /dev/stdin`, not an argv command; it is not run verbatim, but the runner's own `#print axioms` file covers the same three names",
+   "Python verifiers paper/supplement/verify_certificate.py and variants/paper/supplement/verify_certificate.py (README.md:100-104) and `make pdf` not run",
+   "attempt 2: before `lake build` the runner fetches the mathlib commit pinned in lake-manifest.json by its SHA into .lake/packages/mathlib, checks it out and runs `lake exe cache get` again; no other change"
+  ],
+  "notes": [
+   "Mathlib is required from a FORK: git https://github.com/teorth/mathlib4.git at da1f94df (lean/lakefile.toml:5-8, lake-manifest.json). `lake exe cache get` may find no cache for this commit; then Mathlib must be compiled from source (several hours, effectively L). Own Lean is only about 1.2 MB (92 files), which alone would be S; size M reflects the cache risk.",
+   "lean/README.md:55: the full build checks 8,757 jobs under Lean 4.33.0-rc1.",
+   "The companion manuscript (k >= 2 variants) has no Lean development (README.md:90-91); only the main manuscript is checked.",
+   "attempt 1 followed the repository's commands: `lake exe cache get` and `lake build` stopped with 'fatal: reference is not a tree: da1f94df976c7cd38117281c57d6ee3046c8d104' (lake cloned the mathlib fork, whose 44 refs do not contain the pinned commit); GitHub serves that commit when it is fetched by SHA (tested from the Mac, 2026-12-02)"
+  ],
+  "lean_bytes_in_project": 1159572,
+  "build_targets": [
+   "Erdos327"
+  ],
+  "theorems": [
+   {
+    "module": "Erdos327.Analytic.Unconditional",
+    "name": "Erdos327.Analytic.erdos327FullConclusion_unconditional",
+    "where": "lean/Erdos327/Analytic/Unconditional.lean:22"
+   },
+   {
+    "module": "Erdos327.Analytic.Unconditional",
+    "name": "Erdos327.Analytic.erdos327Conclusion_unconditional",
+    "where": "lean/Erdos327/Analytic/Unconditional.lean:124"
+   },
+   {
+    "module": "Erdos327.Analytic.SourceFinalSummation",
+    "name": "Erdos327.Analytic.erdos327SecondConclusion_unconditional",
+    "where": "lean/Erdos327/Analytic/SourceFinalSummation.lean:343"
+   }
+  ],
+  "theorem_note": "README.md:76-84 and lean/README.md:8-17 name the combined public theorem Erdos327.Analytic.erdos327FullConclusion_unconditional plus erdos327Conclusion_unconditional (the first, formerly open question = this claim) and erdos327SecondConclusion_unconditional. Unconditional.lean is in `namespace Erdos327.Analytic` (line 13): line 22 `theorem erdos327FullConclusion_unconditional :`, line 124 `theorem erdos327Conclusion_unconditional :`; SourceFinalSummation.lean `namespace Erdos327.Analytic` (line 15), line 343 `theorem erdos327SecondConclusion_unconditional :`.",
+  "repo_commands": [],
+  "prebuild": {
+   "argv": [
+    "bash",
+    "-c",
+    "set -e; [ -d .lake/packages/mathlib/.git ] || git clone -q --no-checkout https://github.com/teorth/mathlib4.git .lake/packages/mathlib; git -C .lake/packages/mathlib fetch -q --depth 1 origin da1f94df976c7cd38117281c57d6ee3046c8d104; git -C .lake/packages/mathlib checkout -q da1f94df976c7cd38117281c57d6ee3046c8d104; lake exe cache get"
+   ],
+   "cwd": "lean",
+   "why": "lake-manifest.json pins mathlib da1f94df976c7cd38117281c57d6ee3046c8d104 from https://github.com/teorth/mathlib4.git; lake's clone does not contain it, so it is fetched by its SHA"
+  }
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "30374eaf",
+  "attempt": 2,
+  "kind": "claim",
+  "title": "A positive-density improvement in Erd\u0151s Problem 327",
+  "claim_url": "https://github.com/donalddellapietra/erdos-327-proof",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "donalddellapietra/erdos-327-proof",
+  "commit_requested": "a7201442f71af90a8e7b930f993c8eec69f685cf",
+  "project_dir": "lean",
+  "repo_instructions": "README.md:106-107 and lean/README.md:50-53: `cd lean && lake build Erdos327`; lean/README.md:57-66 gives the axiom audit as a shell pipe `printf 'import Erdos327' '#print axioms ...' | lake env lean /dev/stdin`. CI .github/workflows/lean.yml:17-23 runs lean-action in lean/ with build: true (no audit step).",
+  "deviations": [
+   "The README axiom audit (lean/README.md:59-66) is a printf pipe into `lake env lean /dev/stdin`, not an argv command; it is not run verbatim, but the runner's own `#print axioms` file covers the same three names",
+   "Python verifiers paper/supplement/verify_certificate.py and variants/paper/supplement/verify_certificate.py (README.md:100-104) and `make pdf` not run",
+   "attempt 2: before `lake build` the runner fetches the mathlib commit pinned in lake-manifest.json by its SHA into .lake/packages/mathlib, checks it out and runs `lake exe cache get` again; no other change"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T19:58:34Z",
+  "finished_utc": "2026-12-02T20:04:01Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j30374eafx6948d4d3bf/repo; cd /home/j30374eafx6948d4d3bf/repo; git remote add origin https://github.com/donalddellapietra/erdos-327-proof.git; git fetch -q --depth 1 origin a7201442f71af90a8e7b930f993c8eec69f685cf; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 0.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "5ca0104f254f1b5a3960ce204ad445e052be0e362530a28f87bd0f41c02e59eb"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 51.3,
+    "exit_code": 1,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "9826a3771de1aacf75d9e53191a7ec7fd491aca6bdbc628fe5f95ed8114e9cec"
+   },
+   {
+    "n": 3,
+    "name": "prebuild",
+    "command": "bash -c set -e; [ -d .lake/packages/mathlib/.git ] || git clone -q --no-checkout https://github.com/teorth/mathlib4.git .lake/packages/mathlib; git -C .lake/packages/mathlib fetch -q --depth 1 origin da1f94df976c7cd38117281c57d6ee3046c8d104; git -C .lake/packages/mathlib checkout -q da1f94df976c7cd38117281c57d6ee3046c8d104; lake exe cache get",
+    "wall_s": 66.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-prebuild.log",
+    "log_sha256": "85b8b9c7cb0d2adfd30574352c886f4f4f8ddb9ea19242a150330db9dc9ee524"
+   },
+   {
+    "n": 4,
+    "name": "build",
+    "command": "lake build Erdos327",
+    "wall_s": 189.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build.log",
+    "log_sha256": "fcd85fdd6e30b3c1b4f093b5aa40ea92a6ccc38de90bee7e814088e3384d7241"
+   },
+   {
+    "n": 5,
+    "name": "build-modules",
+    "command": "lake build Erdos327.Analytic.SourceFinalSummation Erdos327.Analytic.Unconditional",
+    "wall_s": 4.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-build-modules.log",
+    "log_sha256": "ff5b3e3c756a43303c24d016618ff03938cedf3a8fb654483c25dfcd5504b609"
+   },
+   {
+    "n": 6,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/j30374eafx6948d4d3bf/tmp/PapexAxioms0.lean",
+    "wall_s": 4.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/06-print-axioms-0.log",
+    "log_sha256": "66aafd2db611c7a23935c21742d20714affb8d98fff7a7cac55ae23faf5d50b5"
+   },
+   {
+    "n": 7,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/j30374eafx6948d4d3bf/tmp/PapexAxioms1.lean",
+    "wall_s": 4.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/07-print-axioms-1.log",
+    "log_sha256": "15f2dafeb2be9cf283d1dd61ced914900d945dc42bc4a246b7f63ef5aec176a8"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build Erdos327",
+   "exit_code": 0,
+   "wall_s": 189.1,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "3min 9.039s",
+    "CPU time consumed": "15min 42.941s",
+    "Memory peak": "6.3M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 67036,
+     "peak_rss_kb": 7272908
+    },
+    {
+     "comm": "lean",
+     "pid": 67132,
+     "peak_rss_kb": 7195160
+    },
+    {
+     "comm": "lean",
+     "pid": 67159,
+     "peak_rss_kb": 7178040
+    },
+    {
+     "comm": "lean",
+     "pid": 67042,
+     "peak_rss_kb": 7176588
+    },
+    {
+     "comm": "lean",
+     "pid": 67105,
+     "peak_rss_kb": 7174716
+    },
+    {
+     "comm": "lean",
+     "pid": 66805,
+     "peak_rss_kb": 7173924
+    }
+   ],
+   "log": "steps/04-build.log",
+   "log_sha256": "fcd85fdd6e30b3c1b4f093b5aa40ea92a6ccc38de90bee7e814088e3384d7241",
+   "modules_build": {
+    "command": "lake build Erdos327.Analytic.SourceFinalSummation Erdos327.Analytic.Unconditional",
+    "exit_code": 0,
+    "wall_s": 4.4,
+    "killed_by_runner": null,
+    "log": "steps/05-build-modules.log",
+    "log_sha256": "ff5b3e3c756a43303c24d016618ff03938cedf3a8fb654483c25dfcd5504b609",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "Erdos327.Analytic.SourceFinalSummation",
+     "file": "import Erdos327.Analytic.SourceFinalSummation\n\n#print axioms Erdos327.Analytic.erdos327SecondConclusion_unconditional\n",
+     "command": "lake env lean /home/j30374eafx6948d4d3bf/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 4.6,
+     "killed_by_runner": null,
+     "log": "steps/06-print-axioms-0.log",
+     "log_sha256": "66aafd2db611c7a23935c21742d20714affb8d98fff7a7cac55ae23faf5d50b5"
+    },
+    {
+     "module": "Erdos327.Analytic.Unconditional",
+     "file": "import Erdos327.Analytic.Unconditional\n\n#print axioms Erdos327.Analytic.erdos327FullConclusion_unconditional\n#print axioms Erdos327.Analytic.erdos327Conclusion_unconditional\n",
+     "command": "lake env lean /home/j30374eafx6948d4d3bf/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 4.5,
+     "killed_by_runner": null,
+     "log": "steps/07-print-axioms-1.log",
+     "log_sha256": "15f2dafeb2be9cf283d1dd61ced914900d945dc42bc4a246b7f63ef5aec176a8"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "Erdos327.Analytic.erdos327FullConclusion_unconditional",
+     "module": "Erdos327.Analytic.Unconditional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos327.Analytic.erdos327FullConclusion_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos327.Analytic.erdos327Conclusion_unconditional",
+     "module": "Erdos327.Analytic.Unconditional",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos327.Analytic.erdos327Conclusion_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos327.Analytic.erdos327SecondConclusion_unconditional",
+     "module": "Erdos327.Analytic.SourceFinalSummation",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos327.Analytic.erdos327SecondConclusion_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "README.md:76-84 and lean/README.md:8-17 name the combined public theorem Erdos327.Analytic.erdos327FullConclusion_unconditional plus erdos327Conclusion_unconditional (the first, formerly open question = this claim) and erdos327SecondConclusion_unconditional. Unconditional.lean is in `namespace Erdos327.Analytic` (line 13): line 22 `theorem erdos327FullConclusion_unconditional :`, line 124 `theorem erdos327Conclusion_unconditional :`; SourceFinalSummation.lean `namespace Erdos327.Analytic` (line 15), line 343 `theorem erdos327SecondConclusion_unconditional :`."
+  },
+  "notes": [
+   "Mathlib is required from a FORK: git https://github.com/teorth/mathlib4.git at da1f94df (lean/lakefile.toml:5-8, lake-manifest.json). `lake exe cache get` may find no cache for this commit; then Mathlib must be compiled from source (several hours, effectively L). Own Lean is only about 1.2 MB (92 files), which alone would be S; size M reflects the cache risk.",
+   "lean/README.md:55: the full build checks 8,757 jobs under Lean 4.33.0-rc1.",
+   "The companion manuscript (k >= 2 variants) has no Lean development (README.md:90-91); only the main manuscript is checked.",
+   "attempt 1 followed the repository's commands: `lake exe cache get` and `lake build` stopped with 'fatal: reference is not a tree: da1f94df976c7cd38117281c57d6ee3046c8d104' (lake cloned the mathlib fork, whose 44 refs do not contain the pinned commit); GitHub serves that commit when it is fetched by SHA (tested from the Mac, 2026-12-02)",
+   "`lake exe cache get` exited 1; the build then compiles what the cache did not give"
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "d83204df63210a5488d2c09262fa3413187fb50f06d195a4908a8dccc52ada9f",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+   "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+  },
+  "isolation": {
+   "user": "j30374eafx6948d4d3bf",
+   "uid": 20000,
+   "id_output": "uid=20000(j30374eafx6948d4d3bf) gid=20000(j30374eafx6948d4d3bf) groups=20000(j30374eafx6948d4d3bf)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "a7201442f71af90a8e7b930f993c8eec69f685cf",
+  "toolchain": "leanprover/lean4:v4.33.0-rc1",
+  "lean_version": "Lean (version 4.33.0-rc1, aarch64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)",
+  "tools": {
+   "lean": "Lean (version 4.33.0-rc1, aarch64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 1,
+   "wall_s": 51.3,
+   "log": "steps/02-cache-get.log"
+  },
+  "prebuild": {
+   "command": "bash -c set -e; [ -d .lake/packages/mathlib/.git ] || git clone -q --no-checkout https://github.com/teorth/mathlib4.git .lake/packages/mathlib; git -C .lake/packages/mathlib fetch -q --depth 1 origin da1f94df976c7cd38117281c57d6ee3046c8d104; git -C .lake/packages/mathlib checkout -q da1f94df976c7cd38117281c57d6ee3046c8d104; lake exe cache get",
+   "why": "lake-manifest.json pins mathlib da1f94df976c7cd38117281c57d6ee3046c8d104 from https://github.com/teorth/mathlib4.git; lake's clone does not contain it, so it is fetched by its SHA",
+   "exit_code": 0,
+   "wall_s": 66.4,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "1min 6.333s",
+    "CPU time consumed": "1min 39.535s",
+    "Memory peak": "3.7M",
+    "Memory swap peak": "0B"
+   },
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lake",
+     "pid": 56809,
+     "peak_rss_kb": 934740
+    },
+    {
+     "comm": "lean",
+     "pid": 57148,
+     "peak_rss_kb": 654820
+    },
+    {
+     "comm": "lean",
+     "pid": 57002,
+     "peak_rss_kb": 424312
+    },
+    {
+     "comm": "lean",
+     "pid": 57001,
+     "peak_rss_kb": 375596
+    },
+    {
+     "comm": "lean",
+     "pid": 57028,
+     "peak_rss_kb": 234168
+    },
+    {
+     "comm": "lean",
+     "pid": 57029,
+     "peak_rss_kb": 165612
+    }
+   ],
+   "log": "steps/03-prebuild.log",
+   "log_sha256": "85b8b9c7cb0d2adfd30574352c886f4f4f8ddb9ea19242a150330db9dc9ee524"
+  },
+  "repo_commands": [],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "46923f6dcf38e0e4b28da4ff37421b71b5f8c1de49551aabd9c75e031518fedd",
+   "steps/06-print-axioms-0.json": "cd8fd3f55c274cf77b1be8b9aab6f10a0a7467adde4702307ed9f0efe9f7bef3",
+   "steps/04-build.log": "fcd85fdd6e30b3c1b4f093b5aa40ea92a6ccc38de90bee7e814088e3384d7241",
+   "steps/05-build-modules.json": "8458a234ff5bf09595d45df2cbf480fd563a6bec29cefc7ae348dd1b6ee0bbc2",
+   "steps/06-print-axioms-0.log": "66aafd2db611c7a23935c21742d20714affb8d98fff7a7cac55ae23faf5d50b5",
+   "steps/02-cache-get.log": "9826a3771de1aacf75d9e53191a7ec7fd491aca6bdbc628fe5f95ed8114e9cec",
+   "steps/03-prebuild.json": "2f2bc57e146b5d311f940d54ba51d91fd072e07b850248fe12fc65d0f9bfb459",
+   "steps/07-print-axioms-1.log": "15f2dafeb2be9cf283d1dd61ced914900d945dc42bc4a246b7f63ef5aec176a8",
+   "steps/05-build-modules.log": "ff5b3e3c756a43303c24d016618ff03938cedf3a8fb654483c25dfcd5504b609",
+   "steps/01-clone.log": "5ca0104f254f1b5a3960ce204ad445e052be0e362530a28f87bd0f41c02e59eb",
+   "steps/03-prebuild.log": "85b8b9c7cb0d2adfd30574352c886f4f4f8ddb9ea19242a150330db9dc9ee524",
+   "steps/02-cache-get.json": "5bc42df630f4e806c75aae34f51298221647e777a7fd08c460ecbe3a56939ae6",
+   "steps/04-build.json": "b0c10f7b8a685646e527153cc3653d1f42a0dc8f04f6853eaecb6787ae46872a",
+   "steps/07-print-axioms-1.json": "ab8641f3fab1e4b839beece92b24b377b6507fbc7d7dadbaadc61dec1464c645",
+   "steps/01-clone.json": "6dc78b393d73038878750b036235f886bb889d0f931851557bb4cf819ff90441"
+  },
+  "_path": "ctl_copy/out/30374eaf.a2"
+ }
+}

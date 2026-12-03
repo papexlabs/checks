@@ -1,0 +1,60 @@
+# Papex check records
+
+Run records behind the "re-run" rows on [papex.org/ai-claims](https://papex.org/ai-claims).
+
+Each row on that page links to two files here: a `result.json` (what was run, at which commit, with which tools, and what each tool answered) and a `progress.log` (the run as it happened). This repository holds those files and nothing else.
+
+## What a record is, and what it is not
+
+- A record is a measurement. A machine cloned a public repository at one commit, ran the commands that repository's own instructions give, and wrote down what the tools printed.
+- It is not peer review, and it does not say that a claim is true or that a formal statement says what the announcement says.
+- A crash, a time limit or a memory kill is recorded as "no answer". It is never recorded as a rejection.
+- When the runner itself failed, that is the runner's fault and no row is shown for the claim until it has been run again.
+
+## Two kinds of run
+
+- **Comparator runs.** The repository ships a Comparator config. Comparator checks the solution against the repository's own Challenge file, checks the axioms against the config's list, and replays the proof in the Lean kernel and, where it ran, in nanoda (a second, separate kernel). "Statement match" and "axiom check" are read from Comparator's order of work; the kernel answers are Comparator's own lines.
+- **Build runs.** The repository ships no Comparator config. The runner ran `lake build` and then `#print axioms` on the theorems the claim names. No statement was compared. A kernel replay is listed only where the repository's own instructions run `leanchecker`; without `--fresh` that replays one module's own declarations, with its imports loaded and not replayed.
+
+Every place where the runner did something other than the repository's instructions is listed under `deviations` in the record.
+
+## Layout
+
+```
+batch1/     the batch of 2 December 2026
+batch1b/    3 December 2026: the claims the batch-1 runner itself spoiled, run again with a fixed runner
+  NOTES*.md       what ran, what went wrong, what was changed
+  summary*.md     one line per claim and per control set (`summary*.json` is the same as data)
+  results/        the latest result per claim
+  out/CLAIM.aN/   attempt N of a claim: result.json, progress.log, steps/ (one log per step)
+  runner/box/     the scripts that ran on the machines, as they ran
+  SHA256SUMS            hashes of the files as published here
+  ORIGINAL-SHA256SUMS   hashes of the files as written on the machines
+```
+
+```
+bressan1/           3 December 2026: one claim (nitromannitol/Bressan-Mixing, three Comparator configs), same files as a batch; start at its README.md
+readings/bressan/   an AI-assisted reading of that repository's Lean statements against the papers; a reading, not a measurement
+```
+
+Batch 1b's notes file is not published yet; its summary and records are. Where both batches hold a claim, the page links to the later one. In batch 1 the summary and notes with `-v2` in the name are the corrected reading; the files without it are kept as originally written.
+
+## Controls
+
+Each batch also ran control sets: small projects with a known outcome (a changed statement, an extra axiom, a `sorry`, `native_decide`, an ill-typed proof added with the kernel check skipped, and plain cases that should pass) under every toolchain and Comparator build the claims used. A control "matches" when the tools answered as its rule expects. That says the tools behaved as expected on those cases; it says nothing about any claim.
+
+## What was changed before publishing
+
+Machine and account identifiers (instance, volume and network ids, private addresses, local folder names) are replaced by placeholders such as `i-REDACTED` and `<papex-checks>`. Nothing else is edited, with one exception: in `bressan1/` one planning note (an internal ticket number and a budget line) is left out of two records. Because replacing a string changes a file's bytes, a SHA-256 that a `result.json` gives for a log is the hash of the file on the machine: look it up in `ORIGINAL-SHA256SUMS`, not in `SHA256SUMS`.
+
+## Reading one record
+
+1. `claim_id`, `repo`, `commit_checked_out`: what was run.
+2. `steps`: each command, its exit code, how long it took, and its log under `steps/`.
+3. `passes`: for Comparator runs, one entry per run of Comparator, with the kernel lines it printed and which nanoda build ran.
+4. `deviations`: where the runner left the repository's instructions, and why.
+5. `runner.job_py_sha256`: which version of the runner script produced the record.
+
+## Found something wrong?
+
+Open an issue here and name the record's path. A record that turns out to misstate what a tool answered is fixed by a new run and a new row; the old files stay.

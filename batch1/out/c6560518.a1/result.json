@@ -1,0 +1,636 @@
+{
+ "schema": "papex-chk1-result/v1",
+ "claim_id": "c6560518",
+ "attempt": 1,
+ "kind": "claim",
+ "title": "Dual Smale mean value conjecture for degree 10",
+ "claim_url": "https://github.com/ivan-fr/dual-smale-n10",
+ "statement_path": null,
+ "cls": "B",
+ "recipe": "build-axioms",
+ "repo": "ivan-fr/dual-smale-n10",
+ "commit_requested": "432fbbcaabd325f67e9206f978d8b9a4808f4c72",
+ "project_dir": "lean",
+ "repo_instructions": "README.md:52-58: `cd lean; lake exe cache get; lake build DualSmaleN10; lake env lean check_axioms.lean`. CI .github/workflows/ci.yml:19-29 does the same in lean/ (cache get with `|| true`), plus a grep for sorry/admit/native_decide/axiom and a grep of the axiom log for sorryAx / Lean.ofReduceBool / Lean.trustCompiler.",
+ "deviations": [
+  "CI ci.yml:27 shell grep for `sorry|admit|native_decide|axiom ` in the sources not run (the runner reports axioms instead)",
+  "CI ci.yml:28-29 grep of axioms.log for sorryAx / Lean.ofReduceBool / Lean.trustCompiler not run as such; the runner's own axiom report covers it",
+  "README.md:60-68 Rust outward-rounded certifier (`cargo test --release`, `cargo run --release`, about 16.6 min) not run: the runner runs only Lean, so the global D^8 covering on which the claim rests is NOT checked",
+  "README.md:70-74 paper build with tectonic not run"
+ ],
+ "config_choice": null,
+ "started_utc": "2026-12-02T19:20:30Z",
+ "finished_utc": "2026-12-02T19:23:35Z",
+ "steps": [
+  {
+   "n": 1,
+   "name": "clone",
+   "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/jc6560518xa43f071529/repo; cd /home/jc6560518xa43f071529/repo; git remote add origin https://github.com/ivan-fr/dual-smale-n10.git; git fetch -q --depth 1 origin 432fbbcaabd325f67e9206f978d8b9a4808f4c72; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+   "wall_s": 0.7,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/01-clone.log",
+   "log_sha256": "1121e508c5b680674d934f67929d1c05a5fe0f864873066f9079143571cf3a4b"
+  },
+  {
+   "n": 2,
+   "name": "cache-get",
+   "command": "lake exe cache get",
+   "wall_s": 91.4,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/02-cache-get.log",
+   "log_sha256": "eb54edaa1ef30ea8177c9a4c12145a5f3f91714a6d4c3fc10c3ea98935281b4d"
+  },
+  {
+   "n": 3,
+   "name": "build",
+   "command": "lake build DualSmaleN10",
+   "wall_s": 51.7,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/03-build.log",
+   "log_sha256": "05ed20fa2740183fd5361d79aa86095a14d01be00abc3df4a2a7f65fa441c157"
+  },
+  {
+   "n": 4,
+   "name": "build-modules",
+   "command": "lake build DualSmaleN10.IntervalSoundness DualSmaleN10.InversionGWS DualSmaleN10.LocalMinimum",
+   "wall_s": 2.0,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/04-build-modules.log",
+   "log_sha256": "25083c2ac05a160d3adf2c466f47c23de9d77ae2c8573f22bdb3db8a9d8cd5c6"
+  },
+  {
+   "n": 5,
+   "name": "repo-cmd-0",
+   "command": "lake env lean check_axioms.lean",
+   "wall_s": 2.7,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/05-repo-cmd-0.log",
+   "log_sha256": "a892a4684c5811ce8e7478cb90f3fec74b591012e735f510a57f4be5714acebc"
+  },
+  {
+   "n": 6,
+   "name": "print-axioms-0",
+   "command": "lake env lean /home/jc6560518xa43f071529/tmp/PapexAxioms0.lean",
+   "wall_s": 2.8,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/06-print-axioms-0.log",
+   "log_sha256": "49f6d42d12544325863e20f8eb948bccc61084909b204721dc65cd5e554ad0a0"
+  },
+  {
+   "n": 7,
+   "name": "print-axioms-1",
+   "command": "lake env lean /home/jc6560518xa43f071529/tmp/PapexAxioms1.lean",
+   "wall_s": 2.7,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/07-print-axioms-1.log",
+   "log_sha256": "2cef424b9eb3dca9ab1dce0c8ae20eaf549e9425d9450b2763886dae51373c7a"
+  },
+  {
+   "n": 8,
+   "name": "print-axioms-2",
+   "command": "lake env lean /home/jc6560518xa43f071529/tmp/PapexAxioms2.lean",
+   "wall_s": 3.4,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/08-print-axioms-2.log",
+   "log_sha256": "742563d8b141043ac3ca94fd9b762b350213e75c450de0c1a7a401f4c58d216a"
+  }
+ ],
+ "passes": [],
+ "build": {
+  "outcome": "built",
+  "command": "lake build DualSmaleN10",
+  "exit_code": 0,
+  "wall_s": 51.7,
+  "killed_by_runner": null,
+  "systemd": {
+   "Finished with result": "success",
+   "Main processes terminated with": "code=exited/status=0",
+   "Service runtime": "51.697s",
+   "CPU time consumed": "1min 33.295s",
+   "Memory peak": "8.6M",
+   "Memory swap peak": "0B"
+  },
+  "warnings_declaration_uses_sorry": 0,
+  "failure_line": null,
+  "peak_rss_kb_per_process": [
+   {
+    "comm": "lean",
+    "pid": 18805,
+    "peak_rss_kb": 4469232
+   },
+   {
+    "comm": "lean",
+    "pid": 18800,
+    "peak_rss_kb": 4004128
+   },
+   {
+    "comm": "lean",
+    "pid": 18802,
+    "peak_rss_kb": 4003096
+   },
+   {
+    "comm": "lean",
+    "pid": 18767,
+    "peak_rss_kb": 3974972
+   },
+   {
+    "comm": "lean",
+    "pid": 18741,
+    "peak_rss_kb": 3923116
+   },
+   {
+    "comm": "lake",
+    "pid": 18579,
+    "peak_rss_kb": 965440
+   }
+  ],
+  "log": "steps/03-build.log",
+  "log_sha256": "05ed20fa2740183fd5361d79aa86095a14d01be00abc3df4a2a7f65fa441c157",
+  "modules_build": {
+   "command": "lake build DualSmaleN10.IntervalSoundness DualSmaleN10.InversionGWS DualSmaleN10.LocalMinimum",
+   "exit_code": 0,
+   "wall_s": 2.0,
+   "killed_by_runner": null,
+   "log": "steps/04-build-modules.log",
+   "log_sha256": "25083c2ac05a160d3adf2c466f47c23de9d77ae2c8573f22bdb3db8a9d8cd5c6",
+   "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+  }
+ },
+ "axioms": {
+  "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+  "runs": [
+   {
+    "module": "DualSmaleN10.IntervalSoundness",
+    "file": "import DualSmaleN10.IntervalSoundness\n\n#print axioms DualSmaleN10.safe_qbox_max_modulus_gws_sound\n",
+    "command": "lake env lean /home/jc6560518xa43f071529/tmp/PapexAxioms0.lean",
+    "exit_code": 0,
+    "wall_s": 2.8,
+    "killed_by_runner": null,
+    "log": "steps/06-print-axioms-0.log",
+    "log_sha256": "49f6d42d12544325863e20f8eb948bccc61084909b204721dc65cd5e554ad0a0"
+   },
+   {
+    "module": "DualSmaleN10.InversionGWS",
+    "file": "import DualSmaleN10.InversionGWS\n\n#print axioms DualSmaleN10.inversion_gws_q2_deg10\n#print axioms DualSmaleN10.stage1d2_thm2_deg10\n",
+    "command": "lake env lean /home/jc6560518xa43f071529/tmp/PapexAxioms1.lean",
+    "exit_code": 0,
+    "wall_s": 2.7,
+    "killed_by_runner": null,
+    "log": "steps/07-print-axioms-1.log",
+    "log_sha256": "2cef424b9eb3dca9ab1dce0c8ae20eaf549e9425d9450b2763886dae51373c7a"
+   },
+   {
+    "module": "DualSmaleN10.LocalMinimum",
+    "file": "import DualSmaleN10.LocalMinimum\n\n#print axioms DualSmaleN10.dual_smale_strict_local_minimum\n#print axioms DualSmaleN10.n_mul_P1Form_shift\n#print axioms DualSmaleN10.dual_smale_strict_local_minimum_strict\n#print axioms DualSmaleN10.universal_local_quadratic_lower_bound\n#print axioms DualSmaleN10.stage0_H10_2_local_ball\n",
+    "command": "lake env lean /home/jc6560518xa43f071529/tmp/PapexAxioms2.lean",
+    "exit_code": 0,
+    "wall_s": 3.4,
+    "killed_by_runner": null,
+    "log": "steps/08-print-axioms-2.log",
+    "log_sha256": "742563d8b141043ac3ca94fd9b762b350213e75c450de0c1a7a401f4c58d216a"
+   }
+  ],
+  "theorems": [
+   {
+    "theorem": "DualSmaleN10.dual_smale_strict_local_minimum",
+    "module": "DualSmaleN10.LocalMinimum",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.dual_smale_strict_local_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "DualSmaleN10.n_mul_P1Form_shift",
+    "module": "DualSmaleN10.LocalMinimum",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.n_mul_P1Form_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "DualSmaleN10.dual_smale_strict_local_minimum_strict",
+    "module": "DualSmaleN10.LocalMinimum",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.dual_smale_strict_local_minimum_strict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "DualSmaleN10.universal_local_quadratic_lower_bound",
+    "module": "DualSmaleN10.LocalMinimum",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.universal_local_quadratic_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "DualSmaleN10.stage0_H10_2_local_ball",
+    "module": "DualSmaleN10.LocalMinimum",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.stage0_H10_2_local_ball' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "DualSmaleN10.inversion_gws_q2_deg10",
+    "module": "DualSmaleN10.InversionGWS",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.inversion_gws_q2_deg10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "DualSmaleN10.stage1d2_thm2_deg10",
+    "module": "DualSmaleN10.InversionGWS",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.stage1d2_thm2_deg10' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "DualSmaleN10.safe_qbox_max_modulus_gws_sound",
+    "module": "DualSmaleN10.IntervalSoundness",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'DualSmaleN10.safe_qbox_max_modulus_gws_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   }
+  ],
+  "theorem_source": "Claim links the repository root (no statementPath). README.md:32 names `n_mul_P1Form_shift` and `dual_smale_strict_local_minimum` (connecting `universal_local_quadratic_lower_bound` to `P1Form`) as the headline Lean results among 30 audited theorems; the other picks are the degree-10 stage lemmas the README describes (README.md:21-23: Stage 0 local ball, Stage 1d inversion GWS / Theorem 2, SafeQBoxes soundness). lean/check_axioms.lean prints axioms for all 30 theorems and runs as a repo command. IMPORTANT: no Lean declaration states the degree-10 conjecture itself; the Lean part proves ingredients and soundness rules, and the covering of the whole closed polydisk D^8 is done by the Rust certifier (README.md:33), which this runner does not run."
+ },
+ "notes": [
+  "SCOPE: a passing run checks only the Lean ingredients (about 150 KB of Lean); the degree-10 statement itself is computer-assisted outside Lean.",
+  "Mathlib pinned in lean/lake-manifest.json at fc4f59e5 (lakefile requires mathlib by scope only, no rev)."
+ ],
+ "limits_s": {
+  "clone": 1800,
+  "cache": 3600,
+  "build": 21600,
+  "kernel1": 57600,
+  "kernel2": 28800,
+  "axioms": 3600,
+  "direct": 28800
+ },
+ "plan_sha256": "dec9bf3a6cbf5d41e5e55f42ddfcaab4b16bbffbd7689ecc3f351b55c0235cd5",
+ "box": {
+  "itype": "r7g.2xlarge",
+  "ami": "ami-REDACTED",
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 24.04.5 LTS",
+  "nproc": 8,
+  "hostname": "ip-REDACTED"
+ },
+ "isolation": {
+  "user": "jc6560518xa43f071529",
+  "uid": 20004,
+  "id_output": "uid=20004(jc6560518xa43f071529) gid=20004(jc6560518xa43f071529) groups=20004(jc6560518xa43f071529)",
+  "sudo": "none",
+  "home_mode": "700",
+  "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+  "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+  "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+  "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+  "one_job_per_user": true
+ },
+ "commit_checked_out": "432fbbcaabd325f67e9206f978d8b9a4808f4c72",
+ "toolchain": "leanprover/lean4:v4.36.0",
+ "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "tools": {
+  "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+ },
+ "cache_get": {
+  "command": "lake exe cache get",
+  "exit_code": 0,
+  "wall_s": 91.4,
+  "log": "steps/02-cache-get.log"
+ },
+ "repo_commands": [
+  {
+   "command": "lake env lean check_axioms.lean",
+   "env_set": null,
+   "stack_unlimited": false,
+   "exit_code": 0,
+   "wall_s": 2.7,
+   "killed_by_runner": null,
+   "print_axioms_lines": [
+    {
+     "theorem": "DualSmaleN10.laguerre_polar_outside_closedUnitDisk",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.grace_walsh_szego_unitDisk",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.grace_walsh_szego_disk",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.grace_walsh_szego_closedDisk",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.dualSmaleQuotient_at_one",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.exact_p1_deg10_integer_identity",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.exact_G10_integer_identity",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.exact_H10_2_integer_identity",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.exact_qj_deg10_zpoly_identity",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.exact_Qdiag_deg10_integer_identity",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.elemSym_mul_prod_inv",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.inv_q2_multiaffine_repr",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.exact_inv_q2_u_factorization",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.inversion_gws_q2_deg10",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.stage1d2_thm2_deg10",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.universal_local_quadratic_lower_bound",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.n_mul_P1Form_shift",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.dual_smale_strict_local_minimum",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.dual_smale_strict_local_minimum_strict",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.stage0_H10_2_local_ball",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.re_dir_mul_le_norm",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.convex_combo_re_le_max",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.weighted_combo_re_le_max",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.polar_reciprocal_norm_bounds",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.reciprocal_linearization_identity",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.reciprocal_linearization_lower_bound",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.sym_multiset_binary_split_cover",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.mccormick_bilinear_lb",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.polar_sector_in_disk_sound",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    },
+    {
+     "theorem": "DualSmaleN10.safe_qbox_max_modulus_gws_sound",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ]
+    }
+   ],
+   "error_lines": [],
+   "log": "steps/05-repo-cmd-0.log",
+   "log_sha256": "a892a4684c5811ce8e7478cb90f3fec74b591012e735f510a57f4be5714acebc"
+  }
+ ],
+ "status": "finished",
+ "cleanup": {
+  "userdel_rc": 0,
+  "home_removed": true,
+  "exports_removed": true
+ },
+ "file_sha256": {
+  "progress.log": "2ce1318eaee709ac42c65d870162113d8fbbfa4aa8fc523611219dce3b4f9fc6",
+  "steps/06-print-axioms-0.json": "f263ca6b722d093e9238a4c7af8dde2ccb4167a561f88ab3084626ca8a880ddc",
+  "steps/05-repo-cmd-0.json": "ab454c93fbe5d35589edba8c6d178cceb3306179abb53faab06e0434b2e57429",
+  "steps/06-print-axioms-0.log": "49f6d42d12544325863e20f8eb948bccc61084909b204721dc65cd5e554ad0a0",
+  "steps/04-build-modules.log": "25083c2ac05a160d3adf2c466f47c23de9d77ae2c8573f22bdb3db8a9d8cd5c6",
+  "steps/02-cache-get.log": "eb54edaa1ef30ea8177c9a4c12145a5f3f91714a6d4c3fc10c3ea98935281b4d",
+  "steps/07-print-axioms-1.log": "2cef424b9eb3dca9ab1dce0c8ae20eaf549e9425d9450b2763886dae51373c7a",
+  "steps/01-clone.log": "1121e508c5b680674d934f67929d1c05a5fe0f864873066f9079143571cf3a4b",
+  "steps/05-repo-cmd-0.log": "a892a4684c5811ce8e7478cb90f3fec74b591012e735f510a57f4be5714acebc",
+  "steps/03-build.json": "e9f3098afcb41900119499a19236d136c1a3f95891297ab79cb117cb457a38c5",
+  "steps/08-print-axioms-2.json": "c2574e6698be7b60d3abf8b0148a9b49c0cb8d9562ad4b935772260385fc822d",
+  "steps/02-cache-get.json": "f00cef83c86cedbec229fa6ded8bf219d869171ce1410336aeebb8f15566267f",
+  "steps/07-print-axioms-1.json": "6198abe3c80bf22ceb9580c1ace1f2f1509ab9181eaee1c9a7f1274c318cfc54",
+  "steps/04-build-modules.json": "65d54df0333f0f8ab8138a9692b4866349687c95fa5a4b225feacb30847c11a1",
+  "steps/03-build.log": "05ed20fa2740183fd5361d79aa86095a14d01be00abc3df4a2a7f65fa441c157",
+  "steps/08-print-axioms-2.log": "742563d8b141043ac3ca94fd9b762b350213e75c450de0c1a7a401f4c58d216a",
+  "steps/01-clone.json": "d6dc79f96897756b5dd89c388c8e9b7a29076a095283176f9d28c72296ac6e5b"
+ }
+}

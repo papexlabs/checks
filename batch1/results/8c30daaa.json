@@ -1,0 +1,1074 @@
+{
+ "claim_id": "8c30daaa",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-3",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T19:39:33Z",
+   "ended": "2026-12-02T19:48:55Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "8c30daaa",
+  "kind": "claim",
+  "title": "Erd\u0151s Problem #1112",
+  "url": "https://github.com/beetree/math_erdos_1112",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "beetree/math_erdos_1112",
+  "commit": "531f06c6f8d4b432f1cffd43a52f6afcc17d4072",
+  "commit_source": "pinned in the claim",
+  "project_dir": "lean",
+  "toolchain_expected": "leanprover/lean4:v4.27.0",
+  "recipe": "build-axioms",
+  "size": "S",
+  "repo_instructions": "README.md:35-38 and lean/README.md:50-55: `cd lean; lake exe cache get; lake build; lake env lean Erdos1112Proof/AxiomsCheck.lean`. CI .github/workflows/verify.yml:31-41 does the same and pipes the audit to `python3 ../paper/scripts/check_axioms.py axioms.txt`.",
+  "deviations": [
+   "paper/scripts/check_axioms.py (verify.yml:41) not run: it requires every #print axioms line of AxiomsCheck.lean and allows only propext/Classical.choice/Quot.sound",
+   "paper/scripts/check_short_proof.py --max 150 and paper/scripts/check_correspondence.py (README.md:33-34, verify.yml:15-19) and `make -C paper` not run"
+  ],
+  "notes": [
+   "Both lean_libs Erdos1112 and Erdos1112Proof are @[default_target] (lakefile.lean:13-21), so plain `lake build` builds the proof; Erdos1112Proof.lean also imports AxiomsCheck, so the build prints the axioms too.",
+   "Mathlib comes transitively through formal_conjectures 75573bb6 (lakefile.lean:10-11), manifest mathlib a3a10db0 (v4.27.0)."
+  ],
+  "lean_bytes_in_project": 544070,
+  "build_targets": [],
+  "theorems": [
+   {
+    "module": "Erdos1112Proof.Final",
+    "name": "Erdos1112.erdos_1112",
+    "where": "lean/Erdos1112Proof/Final.lean:34"
+   },
+   {
+    "module": "Erdos1112Proof.Final",
+    "name": "Erdos1112.erdos_1112_existence_bound",
+    "where": "lean/Erdos1112Proof/Final.lean:15"
+   },
+   {
+    "module": "Erdos1112Proof.Final",
+    "name": "Erdos1112.erdos_1112_strong_nonexistence",
+    "where": "lean/Erdos1112Proof/Final.lean:24"
+   },
+   {
+    "module": "Erdos1112Proof.Final",
+    "name": "Erdos1112.erdos_1112_int",
+    "where": "lean/Erdos1112Proof/Final.lean:53"
+   },
+   {
+    "module": "Erdos1112",
+    "name": "Erdos1112.question_iff_questionInt",
+    "where": "lean/Erdos1112.lean:133"
+   }
+  ],
+  "theorem_note": "lean/README.md:8-19 lists the canonical theorems erdos_1112 (the dichotomy), erdos_1112_existence_bound, erdos_1112_strong_nonexistence, erdos_1112_int and the bridge question_iff_questionInt; lean/Erdos1112Proof/AxiomsCheck.lean:45-49 prints exactly these first. Final.lean `namespace Erdos1112` (line 11), line 34 `theorem erdos_1112 (k d\u2081 d\u2082 : \u2115) ...`; question_iff_questionInt at lean/Erdos1112.lean:133 (namespace Erdos1112, line 37).",
+  "repo_commands": [
+   [
+    "lake",
+    "env",
+    "lean",
+    "Erdos1112Proof/AxiomsCheck.lean"
+   ]
+  ]
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "8c30daaa",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Erd\u0151s Problem #1112",
+  "claim_url": "https://github.com/beetree/math_erdos_1112",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "beetree/math_erdos_1112",
+  "commit_requested": "531f06c6f8d4b432f1cffd43a52f6afcc17d4072",
+  "project_dir": "lean",
+  "repo_instructions": "README.md:35-38 and lean/README.md:50-55: `cd lean; lake exe cache get; lake build; lake env lean Erdos1112Proof/AxiomsCheck.lean`. CI .github/workflows/verify.yml:31-41 does the same and pipes the audit to `python3 ../paper/scripts/check_axioms.py axioms.txt`.",
+  "deviations": [
+   "paper/scripts/check_axioms.py (verify.yml:41) not run: it requires every #print axioms line of AxiomsCheck.lean and allows only propext/Classical.choice/Quot.sound",
+   "paper/scripts/check_short_proof.py --max 150 and paper/scripts/check_correspondence.py (README.md:33-34, verify.yml:15-19) and `make -C paper` not run"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T19:39:33Z",
+  "finished_utc": "2026-12-02T19:47:22Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j8c30daaax14e4ae7fe6/repo; cd /home/j8c30daaax14e4ae7fe6/repo; git remote add origin https://github.com/beetree/math_erdos_1112.git; git fetch -q --depth 1 origin 531f06c6f8d4b432f1cffd43a52f6afcc17d4072; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 0.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "8be8b2bc3a13e61362e699846442d81bd65e8a2a58abb9c2fbbcada18c8cc945"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 207.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "aba93ca13f7387908fd1d31bc35a9938ba1f34d4dd0b0b7c8e7594585e0a37b0"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build",
+    "wall_s": 178.3,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "4dedda5e005334aa0742998cddb265b22c46d21d0c11158ae01cc39e8f65ca88"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build Erdos1112 Erdos1112Proof.Final",
+    "wall_s": 21.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "f3ba17c3cd16bfe404acceddec4ee77a83a9630199873dfa4408fafc10f7c69f"
+   },
+   {
+    "n": 5,
+    "name": "repo-cmd-0",
+    "command": "lake env lean Erdos1112Proof/AxiomsCheck.lean",
+    "wall_s": 27.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "6d12d9678a2c4909f4bdb2260855210bb9d04be9c0e9984831a95fe673026b8b"
+   },
+   {
+    "n": 6,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/j8c30daaax14e4ae7fe6/tmp/PapexAxioms0.lean",
+    "wall_s": 5.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/06-print-axioms-0.log",
+    "log_sha256": "7b0355dde5508c7952ed111e504fb435e0010c115861c327f8ace8765a2b25b9"
+   },
+   {
+    "n": 7,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/j8c30daaax14e4ae7fe6/tmp/PapexAxioms1.lean",
+    "wall_s": 7.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/07-print-axioms-1.log",
+    "log_sha256": "4e2238c4299d7fecfc8ad2555bcce957dc3afff0e36e8763471dcbea3a67a03f"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build",
+   "exit_code": 0,
+   "wall_s": 178.3,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "2min 58.283s",
+    "CPU time consumed": "9min 45.385s",
+    "Memory peak": "476.0K",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 46773,
+     "peak_rss_kb": 6982532
+    },
+    {
+     "comm": "lean",
+     "pid": 46792,
+     "peak_rss_kb": 6888576
+    },
+    {
+     "comm": "lean",
+     "pid": 46623,
+     "peak_rss_kb": 6847480
+    },
+    {
+     "comm": "lean",
+     "pid": 46061,
+     "peak_rss_kb": 6768884
+    },
+    {
+     "comm": "lean",
+     "pid": 46750,
+     "peak_rss_kb": 6755856
+    },
+    {
+     "comm": "lean",
+     "pid": 46065,
+     "peak_rss_kb": 6755192
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "4dedda5e005334aa0742998cddb265b22c46d21d0c11158ae01cc39e8f65ca88",
+   "modules_build": {
+    "command": "lake build Erdos1112 Erdos1112Proof.Final",
+    "exit_code": 0,
+    "wall_s": 21.1,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "f3ba17c3cd16bfe404acceddec4ee77a83a9630199873dfa4408fafc10f7c69f",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "Erdos1112",
+     "file": "import Erdos1112\n\n#print axioms Erdos1112.question_iff_questionInt\n",
+     "command": "lake env lean /home/j8c30daaax14e4ae7fe6/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 5.7,
+     "killed_by_runner": null,
+     "log": "steps/06-print-axioms-0.log",
+     "log_sha256": "7b0355dde5508c7952ed111e504fb435e0010c115861c327f8ace8765a2b25b9"
+    },
+    {
+     "module": "Erdos1112Proof.Final",
+     "file": "import Erdos1112Proof.Final\n\n#print axioms Erdos1112.erdos_1112\n#print axioms Erdos1112.erdos_1112_existence_bound\n#print axioms Erdos1112.erdos_1112_strong_nonexistence\n#print axioms Erdos1112.erdos_1112_int\n",
+     "command": "lake env lean /home/j8c30daaax14e4ae7fe6/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 7.8,
+     "killed_by_runner": null,
+     "log": "steps/07-print-axioms-1.log",
+     "log_sha256": "4e2238c4299d7fecfc8ad2555bcce957dc3afff0e36e8763471dcbea3a67a03f"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "Erdos1112.erdos_1112",
+     "module": "Erdos1112Proof.Final",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos1112.erdos_1112' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos1112.erdos_1112_existence_bound",
+     "module": "Erdos1112Proof.Final",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos1112.erdos_1112_existence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos1112.erdos_1112_strong_nonexistence",
+     "module": "Erdos1112Proof.Final",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos1112.erdos_1112_strong_nonexistence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos1112.erdos_1112_int",
+     "module": "Erdos1112Proof.Final",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos1112.erdos_1112_int' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos1112.question_iff_questionInt",
+     "module": "Erdos1112",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos1112.question_iff_questionInt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "lean/README.md:8-19 lists the canonical theorems erdos_1112 (the dichotomy), erdos_1112_existence_bound, erdos_1112_strong_nonexistence, erdos_1112_int and the bridge question_iff_questionInt; lean/Erdos1112Proof/AxiomsCheck.lean:45-49 prints exactly these first. Final.lean `namespace Erdos1112` (line 11), line 34 `theorem erdos_1112 (k d\u2081 d\u2082 : \u2115) ...`; question_iff_questionInt at lean/Erdos1112.lean:133 (namespace Erdos1112, line 37)."
+  },
+  "notes": [
+   "Both lean_libs Erdos1112 and Erdos1112Proof are @[default_target] (lakefile.lean:13-21), so plain `lake build` builds the proof; Erdos1112Proof.lean also imports AxiomsCheck, so the build prints the axioms too.",
+   "Mathlib comes transitively through formal_conjectures 75573bb6 (lakefile.lean:10-11), manifest mathlib a3a10db0 (v4.27.0)."
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "a9033a0eed3d7f0a8a501c24af395faa4e370a7a9847839a055bfa7d60b6c758",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "isolation": {
+   "user": "j8c30daaax14e4ae7fe6",
+   "uid": 20000,
+   "id_output": "uid=20000(j8c30daaax14e4ae7fe6) gid=20000(j8c30daaax14e4ae7fe6) groups=20000(j8c30daaax14e4ae7fe6)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "531f06c6f8d4b432f1cffd43a52f6afcc17d4072",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "lean_version": "Lean (version 4.27.0, aarch64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)",
+  "tools": {
+   "lean": "Lean (version 4.27.0, aarch64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 207.9,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [
+   {
+    "command": "lake env lean Erdos1112Proof/AxiomsCheck.lean",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 27.9,
+    "killed_by_runner": null,
+    "print_axioms_lines": [
+     {
+      "theorem": "Erdos1112.erdos_1112",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.erdos_1112_existence_bound",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.erdos_1112_strong_nonexistence",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.erdos_1112_int",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.question_iff_questionInt",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.reciprocal_interpolation",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.coprime_rectangle",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.interlacing",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.two_generator_target",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.centered_frame",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.slots_from_run",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.normalize_tail",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.normalized_walk",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.binary_eventual_width",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.binary_tail_covering",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.exists_index_le_of_growth",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.tailCovering_of_eventually_periodic",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.sharpAt_of_funnel",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.spacing_one",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.spacing_two",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.paired_movers",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.binary_dichotomy",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.residue_frame_pos_run",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.residue_frame_neg_run",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.path_K_le",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.even_budget_eta_minus",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.even_budget_eta_plus",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.count_bound_of_growth",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.odd_budget_eta_two",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.odd_budget_eta_neg2_ge3",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.odd_budget_eta_n",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.fair_of_least_choices",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.finite_absorption",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.progression_of_limit",
+      "axioms": [
+       "propext"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.finite_prefix_eventually_deleted",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.arbitrary_progressions_of_pairs",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.transformSequence_fair",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.transformSequence_score",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.transformSequence_sum_subset",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.eta_even",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.lowerDensity_range_ge_inv_of_growth",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.add_lowerDensity_le_twoFoldLowerDensity",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.density_iterate",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.tailCovering_of_growth_lt",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.twoFoldLowerDensity_eTransform_eq",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserMann.mann_count",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.finite_grid_of_pairs",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.bounded_residue_frame",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.realization_of_modular_subset_sums",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.exists_modular_cover",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.exists_stable_residues",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserCompression.compressedSet_add",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserCompression.posCount_compressedSet_eq_add_O1",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.lowerDensity_shiftedDown",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.twoFoldLowerDensity_shiftedDown_both",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.HasAPTail.of_shiftedDown_add",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.sharpTriple_of_paired_movers",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.sharp_all_of_odd",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.eta_odd",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.sharp_all",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.fair_Aseq_Bseq",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.twoFoldLowerDensity_Aseq_Bseq",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.lane_theorem13_absorbed",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.stabilization_bundle",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserCompression.compressed_fair",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserCompression.hasAPTail_of_compressed_cofinite",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.classMin_Aseq_eq_of_multiples",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.interval_of_scaled_cover",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserFiniteRight.twoFoldLowerDensity_eq_lowerDensity_of_finite_right",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.transformSequence_sum_antitone",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensity.exists_frame",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.lowerDensity_eq_liminf_along_mul",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.twoFoldLowerDensity_eq_liminf_along_mul",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.block_sequence_dichotomy",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserSpacing.lowerDensity_le_of_unbounded_spacing",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.all_tailCovering",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.strong_nonexistence",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensityScaling.twoFoldLowerDensity_scaling",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserDensityScaling.lowerDensity_scaling",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.compressed_grid_bundle_unconditional",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.density_shortcut",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.KneserWeak.weak_kneser",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos1112.Proof.Short.bounded_density_or_tail",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     }
+    ],
+    "error_lines": [],
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "6d12d9678a2c4909f4bdb2260855210bb9d04be9c0e9984831a95fe673026b8b"
+   }
+  ],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "60415ccd2c616c021c9e4f554f63b020d71b7117bf4c42d89a46e65cb52bbeca",
+   "steps/06-print-axioms-0.json": "b34b2ba645b8a2fe5290e9c839a9a45ffae694591f3327500b54b362bdc58299",
+   "steps/05-repo-cmd-0.json": "3e29a23685abed1efa803ab19482a797dc7341e0e0af79dd89d21e0666775dd8",
+   "steps/06-print-axioms-0.log": "7b0355dde5508c7952ed111e504fb435e0010c115861c327f8ace8765a2b25b9",
+   "steps/04-build-modules.log": "f3ba17c3cd16bfe404acceddec4ee77a83a9630199873dfa4408fafc10f7c69f",
+   "steps/02-cache-get.log": "aba93ca13f7387908fd1d31bc35a9938ba1f34d4dd0b0b7c8e7594585e0a37b0",
+   "steps/07-print-axioms-1.log": "4e2238c4299d7fecfc8ad2555bcce957dc3afff0e36e8763471dcbea3a67a03f",
+   "steps/01-clone.log": "8be8b2bc3a13e61362e699846442d81bd65e8a2a58abb9c2fbbcada18c8cc945",
+   "steps/05-repo-cmd-0.log": "6d12d9678a2c4909f4bdb2260855210bb9d04be9c0e9984831a95fe673026b8b",
+   "steps/03-build.json": "a7118b00ede3555599cb5d68ebb0810fb9c54630fb00dce7977d8b05a3a1ce24",
+   "steps/02-cache-get.json": "864a212c775c362793c69d3ffa8efe277017d8ad21fe70e221196c2c601afe8e",
+   "steps/07-print-axioms-1.json": "5e8e0e5fa231658afe3af8871a4d35c6b70421fa1a99ab2ec0b779bcbff395df",
+   "steps/04-build-modules.json": "a6e30847a2450543235c3be19e0adf6668da64ad7230a0d4afb7996736a702a4",
+   "steps/03-build.log": "4dedda5e005334aa0742998cddb265b22c46d21d0c11158ae01cc39e8f65ca88",
+   "steps/01-clone.json": "49702a90b6803f36ab25fd8401aae6999c6685c57f9ca9dbeab5312904f93d2a"
+  },
+  "_path": "ctl_copy/out/8c30daaa.a1"
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "schema": "papex-chk1-result/v1",
+ "claim_id": "41c5162b",
+ "attempt": 1,
+ "kind": "claim",
+ "title": "Lean 4 proofs of math conjectures, one folder per project",
+ "claim_url": "https://github.com/senamakel/conjectures-lean/tree/HEAD/conjectures/sun-pi-inequalities",
+ "statement_path": null,
+ "cls": "B",
+ "recipe": "build-axioms",
+ "repo": "senamakel/conjectures-lean",
+ "commit_requested": "f34a5482921096c7f0a7c40e43aca1dc21987635",
+ "project_dir": "conjectures/sun-pi-inequalities",
+ "repo_instructions": "conjectures/sun-pi-inequalities/README.md:145-153: `lake build SunPi SunPiChecks`; README.md:63-64: building SunPiChecks enforces the axiom allow-list with `#guard_msgs` (SunPiChecks/Axioms.lean). No CI workflow in the repository.",
+ "deviations": [],
+ "config_choice": null,
+ "started_utc": "2026-12-02T19:17:19Z",
+ "finished_utc": "2026-12-02T19:21:15Z",
+ "steps": [
+  {
+   "n": 1,
+   "name": "clone",
+   "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j41c5162bxd28c03b0be/repo; cd /home/j41c5162bxd28c03b0be/repo; git remote add origin https://github.com/senamakel/conjectures-lean.git; git fetch -q --depth 1 origin f34a5482921096c7f0a7c40e43aca1dc21987635; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+   "wall_s": 66.9,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/01-clone.log",
+   "log_sha256": "a07969cf470bdd27baae778437b850616f499a473c9d1f3215a1dd1e88f16f69"
+  },
+  {
+   "n": 2,
+   "name": "cache-get",
+   "command": "lake exe cache get",
+   "wall_s": 85.0,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/02-cache-get.log",
+   "log_sha256": "f60acdb703bff018e6be6ec666164f57fd95563b6eaccecd142acfa940d83146"
+  },
+  {
+   "n": 3,
+   "name": "build",
+   "command": "lake build SunPi SunPiChecks",
+   "wall_s": 44.1,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/03-build.log",
+   "log_sha256": "d95bcc9cdaa2924228972718dcdfd21f94577b9195905b73377ae2e7bdf3de45"
+  },
+  {
+   "n": 4,
+   "name": "build-modules",
+   "command": "lake build SunPi.Main",
+   "wall_s": 9.2,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/04-build-modules.log",
+   "log_sha256": "ac15410fbbafc7cd4a3dbc4228265c21cd6879fa30dd2befa9ab8a1dbc44959f"
+  },
+  {
+   "n": 5,
+   "name": "print-axioms-0",
+   "command": "lake env lean /home/j41c5162bxd28c03b0be/tmp/PapexAxioms0.lean",
+   "wall_s": 4.0,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/05-print-axioms-0.log",
+   "log_sha256": "1b20c20e5950c9e1fa53c7f064230769313a28041b58c81d19c623cc7ccf8ea3"
+  }
+ ],
+ "passes": [],
+ "build": {
+  "outcome": "built",
+  "command": "lake build SunPi SunPiChecks",
+  "exit_code": 0,
+  "wall_s": 44.1,
+  "killed_by_runner": null,
+  "systemd": {
+   "Finished with result": "success",
+   "Main processes terminated with": "code=exited/status=0",
+   "Service runtime": "44.122s",
+   "CPU time consumed": "1min 4.090s",
+   "Memory peak": "8.6M",
+   "Memory swap peak": "0B"
+  },
+  "warnings_declaration_uses_sorry": 0,
+  "failure_line": null,
+  "peak_rss_kb_per_process": [
+   {
+    "comm": "lean",
+    "pid": 16267,
+    "peak_rss_kb": 7862196
+   },
+   {
+    "comm": "lean",
+    "pid": 15889,
+    "peak_rss_kb": 7367620
+   },
+   {
+    "comm": "lean",
+    "pid": 16561,
+    "peak_rss_kb": 7278888
+   },
+   {
+    "comm": "lean",
+    "pid": 15887,
+    "peak_rss_kb": 7176092
+   },
+   {
+    "comm": "lean",
+    "pid": 16682,
+    "peak_rss_kb": 6060816
+   },
+   {
+    "comm": "lean",
+    "pid": 15874,
+    "peak_rss_kb": 2045508
+   }
+  ],
+  "log": "steps/03-build.log",
+  "log_sha256": "d95bcc9cdaa2924228972718dcdfd21f94577b9195905b73377ae2e7bdf3de45",
+  "modules_build": {
+   "command": "lake build SunPi.Main",
+   "exit_code": 0,
+   "wall_s": 9.2,
+   "killed_by_runner": null,
+   "log": "steps/04-build-modules.log",
+   "log_sha256": "ac15410fbbafc7cd4a3dbc4228265c21cd6879fa30dd2befa9ab8a1dbc44959f",
+   "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+  }
+ },
+ "axioms": null,
+ "notes": [
+  "EXPECTED NON-STANDARD AXIOM: README.md:70-81 and SunPiChecks/Axioms.lean:23-48 document that sun_2_14_ii, oeis_A038107_i and sun_2_14_ii_nat depend on `SunPi.checkB_ok._native.native_decide.ax_1_1` (one `native_decide` at SunPi/Main.lean:30 for n = 3..699). The runner should report it as such; sun_2_7_i, oeis_A238165_ii and sun_2_7_i_nat use only the standard three.",
+  "README.md:151-152 mentions packages from the repository's shared `.lake/packages` (the authors' local setup); the project lakefile sets no packagesDir, so a fresh clone uses the project's own .lake/packages.",
+  "About 32 KB of project Lean; Mathlib pinned at fc4f59e5.",
+  "the repository has git submodules; they were checked out with `git submodule update --init --recursive --depth 1`"
+ ],
+ "limits_s": {
+  "clone": 1800,
+  "cache": 3600,
+  "build": 21600,
+  "kernel1": 57600,
+  "kernel2": 28800,
+  "axioms": 3600,
+  "direct": 28800
+ },
+ "plan_sha256": "03628995c1825d45b5b5041d39d6560a0a07e02bf0c55e05506f2e3245a85859",
+ "box": {
+  "itype": "r7g.2xlarge",
+  "ami": "ami-REDACTED",
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 24.04.5 LTS",
+  "nproc": 8,
+  "hostname": "ip-REDACTED"
+ },
+ "isolation": {
+  "user": "j41c5162bxd28c03b0be",
+  "uid": 20002,
+  "id_output": "uid=20002(j41c5162bxd28c03b0be) gid=20002(j41c5162bxd28c03b0be) groups=20002(j41c5162bxd28c03b0be)",
+  "sudo": "none",
+  "home_mode": "700",
+  "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+  "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+  "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+  "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+  "one_job_per_user": true
+ },
+ "commit_checked_out": "f34a5482921096c7f0a7c40e43aca1dc21987635",
+ "toolchain": "leanprover/lean4:v4.36.0",
+ "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "tools": {
+  "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+ },
+ "cache_get": {
+  "command": "lake exe cache get",
+  "exit_code": 0,
+  "wall_s": 85.0,
+  "log": "steps/02-cache-get.log"
+ },
+ "repo_commands": [],
+ "status": "runner_error",
+ "runner_error": "Traceback (most recent call last):\n  File \"/opt/chk1/job.py\", line 954, in main\n    recipe_build_axioms()\n  File \"/opt/chk1/job.py\", line 916, in recipe_build_axioms\n    axs = [] if \"does not depend on any axioms\" in ln else [x.strip() for x in re.search(r\"\\[([^\\]]*)\\]\", ln).group(1).split(\",\") if x.strip()]\n                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'\n",
+ "cleanup": {
+  "userdel_rc": 0,
+  "home_removed": true,
+  "exports_removed": true
+ },
+ "file_sha256": {
+  "progress.log": "67982cac31d542eb1bd2bf7a35da50e431eccb307b082d268bfd585cd03c82db",
+  "steps/05-print-axioms-0.log": "1b20c20e5950c9e1fa53c7f064230769313a28041b58c81d19c623cc7ccf8ea3",
+  "steps/05-print-axioms-0.json": "ededcece6622682d5ca7574db10de282372320b6337c914db96c8d7f46f9cc1d",
+  "steps/04-build-modules.log": "ac15410fbbafc7cd4a3dbc4228265c21cd6879fa30dd2befa9ab8a1dbc44959f",
+  "steps/02-cache-get.log": "f60acdb703bff018e6be6ec666164f57fd95563b6eaccecd142acfa940d83146",
+  "steps/01-clone.log": "a07969cf470bdd27baae778437b850616f499a473c9d1f3215a1dd1e88f16f69",
+  "steps/03-build.json": "3d0496bf79eaa6071d7ef9c2bcf0f90fd22d7502094753acfd6ea671eaf6c64d",
+  "steps/02-cache-get.json": "27a8b3b02ee410ec9f6de00aa7818cdaaf0d2cbe6c1385c59e296695d7df8eca",
+  "steps/04-build-modules.json": "85dea9806e9ffb16e1b31697bd194737d64a399f64b54362ac87dbcfe4aca54c",
+  "steps/03-build.log": "d95bcc9cdaa2924228972718dcdfd21f94577b9195905b73377ae2e7bdf3de45",
+  "steps/01-clone.json": "f04b0ca96e5d8ed42a5979b947b8db55714f3e0da4b0b92ddac129e8ee132c0e"
+ }
+}

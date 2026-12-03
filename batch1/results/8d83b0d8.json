@@ -1,0 +1,1270 @@
+{
+ "claim_id": "8d83b0d8",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-4",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T19:42:42Z",
+   "ended": "2026-12-02T19:48:57Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "8d83b0d8",
+  "kind": "claim",
+  "title": "Lean 4 machine-checked upper bound for Erd\u0151s Problem #36 (Minimum Overlap Problem): 9,408-cell rational step function (< 0.38085601258978320592)",
+  "url": "https://github.com/Hallllllll/erdos36-minimum-overlap-lean4",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "Hallllllll/erdos36-minimum-overlap-lean4",
+  "commit": "06476b584422c4826c092654c80cbdc2c6402eb0",
+  "commit_source": "pinned in the claim",
+  "project_dir": ".",
+  "toolchain_expected": "leanprover/lean4:v4.36.0",
+  "recipe": "build-axioms",
+  "size": "S",
+  "repo_instructions": "README.md:70-88 (from the repository root): `lake exe cache get; bash scripts/check_formal_conjectures.sh; lake build; lake build Overlap.Bench; ulimit -s unlimited; export LEAN_NUM_THREADS=1; for module in Tree ... Bench: lake env leanchecker Overlap.$module; lake env lean scripts/paper_axioms.lean; python3 verify.py; python3 audit_verify.py`. CI .github/workflows/verify.yml:34-102 runs the same and also diffs the axiom output against paper/validation/axioms.txt.",
+  "deviations": [
+   "README.md:74 / verify.yml:37-41 `bash scripts/check_formal_conjectures.sh` (byte-for-byte comparison of the four Erdos36 definitions against google-deepmind/formal-conjectures@ea8e3e19) not run: shell script that downloads the upstream file",
+   "README.md:77-78 / verify.yml:14,60 `ulimit -s unlimited` and `LEAN_NUM_THREADS=1` are not applied by the runner; a leanchecker crash (e.g. exit 139 on Overlap.Data) would then be a runner-environment difference, not a proof failure",
+   "verify.yml:49-56 import-only root module check and verify.yml:66-82 replay-list completeness check (shell) not run",
+   "verify.yml:89 `diff -u paper/validation/axioms.txt` of the axiom output not run as such (compare the runner's report with README.md:107-130 by hand)",
+   "README.md:86-87 / verify.yml:91-94 Python verifiers `verify.py` and `audit_verify.py` not run; verify.yml:96-102 `paper/metrics.py --check` and `scripts/generate.py` + git diff not run",
+   "README.md:90-94 optional full replay `lake env leanchecker --fresh Overlap` (528 s, needs `ulimit -s 131072`) not included"
+  ],
+  "notes": [
+   "README.md:58-64: clean build 62.8 s and per-module replays about 111 s on an AMD EPYC 7513; Overlap/Data.lean is a 1.36 MB literal file.",
+   "README.md:70: plain `lake build` builds the default target Overlap; `lake build Overlap.Bench` is placed first in repo_commands because the replay loop needs it.",
+   "README.md:18 states the 9,408-cell bound was superseded on 2026-11-27 by another public construction; this does not affect the check.",
+   "the repository's replay commands run with LEAN_NUM_THREADS=1 and an unlimited stack, as its README sets (`ulimit -s unlimited`)"
+  ],
+  "lean_bytes_in_project": 1829591,
+  "build_targets": [],
+  "theorems": [
+   {
+    "module": "Overlap.FormalConjecturesBridge",
+    "name": "Overlap.erdos36_discrete_upper_bound",
+    "where": "Overlap/FormalConjecturesBridge.lean:90 `theorem erdos36_discrete_upper_bound :`"
+   },
+   {
+    "module": "Overlap.DiscreteUpper",
+    "name": "Overlap.discrete_upper_bound",
+    "where": "Overlap/DiscreteUpper.lean:79 `theorem discrete_upper_bound :`"
+   },
+   {
+    "module": "Overlap.DiscreteUpper",
+    "name": "Overlap.whiteBridge",
+    "where": "Overlap/DiscreteUpper.lean:87 `theorem whiteBridge : WhiteBridge := by`"
+   },
+   {
+    "module": "Overlap.DiscreteUpper",
+    "name": "Overlap.discrete_limsup_le_continuous",
+    "where": "Overlap/DiscreteUpper.lean:67 `theorem discrete_limsup_le_continuous :`"
+   },
+   {
+    "module": "Overlap.Main",
+    "name": "Overlap.witness_supremum_exact",
+    "where": "Overlap/Main.lean:98 `theorem witness_supremum_exact : sSup (range (overlap h (complement h))) = U := by`"
+   },
+   {
+    "module": "Overlap.Main",
+    "name": "Overlap.continuous_upper_bound",
+    "where": "Overlap/Main.lean:119 `theorem continuous_upper_bound : continuousConstant \u2264`"
+   },
+   {
+    "module": "Overlap.FormalConjecturesBridge",
+    "name": "Overlap.minimumOverlap_eq_erdos36",
+    "where": "Overlap/FormalConjecturesBridge.lean:56 `theorem minimumOverlap_eq_erdos36 (n : \u2115) : minimumOverlap n = Erdos36.M n := by`"
+   }
+  ],
+  "theorem_note": "Claim links the repository root. README.md:30-40 tables the Lean declarations; `Overlap.erdos36_discrete_upper_bound` (README.md:39: limsup Erdos36.MinOverlapQuotient \u2264 U in the Formal Conjectures definitions) is the claim's bound, with `Overlap.discrete_upper_bound` (README.md:35), `Overlap.whiteBridge` (README.md:36), `Overlap.witness_supremum_exact` and `Overlap.continuous_upper_bound` (README.md:32-33) and the definition bridge `Overlap.minimumOverlap_eq_erdos36` (README.md:38). scripts/paper_axioms.lean (a repo command) prints axioms for these and the supporting declarations.",
+  "repo_commands": [
+   [
+    "lake",
+    "build",
+    "Overlap.Bench"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Tree"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.PackedConvolution"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.ConvolutionExample"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Data"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Numerical"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Algebra"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.AffineBridge"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Profile"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Spec"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Main"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.QuarticRounding"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.CellApprox"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.GridLower"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.LagRounding"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.DiscreteUpper"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.FormalConjecturesDefs"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.FormalConjecturesBridge"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "Overlap.Bench"
+   ],
+   [
+    "lake",
+    "env",
+    "lean",
+    "scripts/paper_axioms.lean"
+   ]
+  ],
+  "repo_env": {
+   "LEAN_NUM_THREADS": "1"
+  },
+  "repo_stack_unlimited": true
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "8d83b0d8",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Lean 4 machine-checked upper bound for Erd\u0151s Problem #36 (Minimum Overlap Problem): 9,408-cell rational step function (< 0.38085601258978320592)",
+  "claim_url": "https://github.com/Hallllllll/erdos36-minimum-overlap-lean4",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "Hallllllll/erdos36-minimum-overlap-lean4",
+  "commit_requested": "06476b584422c4826c092654c80cbdc2c6402eb0",
+  "project_dir": ".",
+  "repo_instructions": "README.md:70-88 (from the repository root): `lake exe cache get; bash scripts/check_formal_conjectures.sh; lake build; lake build Overlap.Bench; ulimit -s unlimited; export LEAN_NUM_THREADS=1; for module in Tree ... Bench: lake env leanchecker Overlap.$module; lake env lean scripts/paper_axioms.lean; python3 verify.py; python3 audit_verify.py`. CI .github/workflows/verify.yml:34-102 runs the same and also diffs the axiom output against paper/validation/axioms.txt.",
+  "deviations": [
+   "README.md:74 / verify.yml:37-41 `bash scripts/check_formal_conjectures.sh` (byte-for-byte comparison of the four Erdos36 definitions against google-deepmind/formal-conjectures@ea8e3e19) not run: shell script that downloads the upstream file",
+   "README.md:77-78 / verify.yml:14,60 `ulimit -s unlimited` and `LEAN_NUM_THREADS=1` are not applied by the runner; a leanchecker crash (e.g. exit 139 on Overlap.Data) would then be a runner-environment difference, not a proof failure",
+   "verify.yml:49-56 import-only root module check and verify.yml:66-82 replay-list completeness check (shell) not run",
+   "verify.yml:89 `diff -u paper/validation/axioms.txt` of the axiom output not run as such (compare the runner's report with README.md:107-130 by hand)",
+   "README.md:86-87 / verify.yml:91-94 Python verifiers `verify.py` and `audit_verify.py` not run; verify.yml:96-102 `paper/metrics.py --check` and `scripts/generate.py` + git diff not run",
+   "README.md:90-94 optional full replay `lake env leanchecker --fresh Overlap` (528 s, needs `ulimit -s 131072`) not included"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T19:42:42Z",
+  "finished_utc": "2026-12-02T19:47:24Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j8d83b0d8xc587a597e8/repo; cd /home/j8d83b0d8xc587a597e8/repo; git remote add origin https://github.com/Hallllllll/erdos36-minimum-overlap-lean4.git; git fetch -q --depth 1 origin 06476b584422c4826c092654c80cbdc2c6402eb0; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 0.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "ccd2f6bc3f3bac646e4c41c0524a4fbbae8708646be8bd5edbe99f871c722ede"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 97.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "f5ce62ac4d2f7b748561936007e2cd68d0ffa4eadb5bb9b9e35af11e5daf6bd8"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build",
+    "wall_s": 42.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "b8ce153047f6c5a16f6c84ecf893e046ea804e0406a1aba233ae7b45d515307e"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build Overlap.DiscreteUpper Overlap.FormalConjecturesBridge Overlap.Main",
+    "wall_s": 1.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "80c847c309a6ff7218e373adba11eaeb12c5a5bf27bd9ae06c04b421e96832c4"
+   },
+   {
+    "n": 5,
+    "name": "repo-cmd-0",
+    "command": "lake build Overlap.Bench",
+    "wall_s": 1.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "988cf311e5008a55ee550b8387507f181011b723a75fcda50d369f0192a1dec2"
+   },
+   {
+    "n": 6,
+    "name": "repo-cmd-1",
+    "command": "lake env leanchecker Overlap.Tree",
+    "wall_s": 4.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/06-repo-cmd-1.log",
+    "log_sha256": "8b951cc9fad2aa6ff247e1680f01d60678658a85a598043c5f9601944b18744e"
+   },
+   {
+    "n": 7,
+    "name": "repo-cmd-2",
+    "command": "lake env leanchecker Overlap.PackedConvolution",
+    "wall_s": 5.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/07-repo-cmd-2.log",
+    "log_sha256": "5e042192ade6d3c7d341b72f8ea9cdca2a7a7c88dea11f28c4271d52ad5821e8"
+   },
+   {
+    "n": 8,
+    "name": "repo-cmd-3",
+    "command": "lake env leanchecker Overlap.ConvolutionExample",
+    "wall_s": 5.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/08-repo-cmd-3.log",
+    "log_sha256": "be4ecd48e2da57a3ce693c9e65bcfcb7f2574f5d7943a2d357fa3527c39d89cc"
+   },
+   {
+    "n": 9,
+    "name": "repo-cmd-4",
+    "command": "lake env leanchecker Overlap.Data",
+    "wall_s": 4.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/09-repo-cmd-4.log",
+    "log_sha256": "f956f84072d54d4e9d005ee130e4172587fc893f4327cfd0e7e10db11eef4c6c"
+   },
+   {
+    "n": 10,
+    "name": "repo-cmd-5",
+    "command": "lake env leanchecker Overlap.Numerical",
+    "wall_s": 14.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/10-repo-cmd-5.log",
+    "log_sha256": "f3c64ff1252d5a691460edc67d99b871950c62a9152571fdd9946a6e191f6ab9"
+   },
+   {
+    "n": 11,
+    "name": "repo-cmd-6",
+    "command": "lake env leanchecker Overlap.Algebra",
+    "wall_s": 5.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/11-repo-cmd-6.log",
+    "log_sha256": "a4bfb559d270fd36500fc7018bee60a8689f3b6846683dd579b7c54091d848ac"
+   },
+   {
+    "n": 12,
+    "name": "repo-cmd-7",
+    "command": "lake env leanchecker Overlap.AffineBridge",
+    "wall_s": 5.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/12-repo-cmd-7.log",
+    "log_sha256": "bf8c9442bf0be3a54af0c23bf7925384e28c69b2ce3831025728015b76076f1c"
+   },
+   {
+    "n": 13,
+    "name": "repo-cmd-8",
+    "command": "lake env leanchecker Overlap.Profile",
+    "wall_s": 5.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/13-repo-cmd-8.log",
+    "log_sha256": "3f09c9e99588ed1a0db3cce2ca8f871c3d50cef92ebd1c9176a6b2c2c4dc51a9"
+   },
+   {
+    "n": 14,
+    "name": "repo-cmd-9",
+    "command": "lake env leanchecker Overlap.Spec",
+    "wall_s": 5.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/14-repo-cmd-9.log",
+    "log_sha256": "14c5c06c6e94caec06d913a2ed3dcdbd15655066e669a68933669abb5c8f29f3"
+   },
+   {
+    "n": 15,
+    "name": "repo-cmd-10",
+    "command": "lake env leanchecker Overlap.Main",
+    "wall_s": 14.3,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/15-repo-cmd-10.log",
+    "log_sha256": "eccc9ec95c98b07f9c6703fabb1c4d08af499c3eed14f1baf35ed4ec0eabd8a7"
+   },
+   {
+    "n": 16,
+    "name": "repo-cmd-11",
+    "command": "lake env leanchecker Overlap.QuarticRounding",
+    "wall_s": 5.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/16-repo-cmd-11.log",
+    "log_sha256": "af04cb991a310e3ca532b287d6e4e0113a5732cadd0ddba73cd0d1d8b835ac33"
+   },
+   {
+    "n": 17,
+    "name": "repo-cmd-12",
+    "command": "lake env leanchecker Overlap.CellApprox",
+    "wall_s": 5.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/17-repo-cmd-12.log",
+    "log_sha256": "80d93e263170a1dc74daf00377428531e1ed659cab1a760e55fad479d2440839"
+   },
+   {
+    "n": 18,
+    "name": "repo-cmd-13",
+    "command": "lake env leanchecker Overlap.GridLower",
+    "wall_s": 5.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/18-repo-cmd-13.log",
+    "log_sha256": "9729b1bab752ff2d90c42b74dee86976a22e13cfa06c53b5ef26a361d7451bcd"
+   },
+   {
+    "n": 19,
+    "name": "repo-cmd-14",
+    "command": "lake env leanchecker Overlap.LagRounding",
+    "wall_s": 6.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/19-repo-cmd-14.log",
+    "log_sha256": "a02af3ea1859cebefdab7cd5f7d7362cde64f4df5341f841b7d79f917d30d8b7"
+   },
+   {
+    "n": 20,
+    "name": "repo-cmd-15",
+    "command": "lake env leanchecker Overlap.DiscreteUpper",
+    "wall_s": 5.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/20-repo-cmd-15.log",
+    "log_sha256": "3820cdd6a6964f7e59f6f2c7a90c005f22f8b33237585e0ba94ef4a5c1408844"
+   },
+   {
+    "n": 21,
+    "name": "repo-cmd-16",
+    "command": "lake env leanchecker Overlap.FormalConjecturesDefs",
+    "wall_s": 4.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/21-repo-cmd-16.log",
+    "log_sha256": "83cd1c7ae944bf422b589d40f473d48cc4cbcda01df80c906ce947f546221dd9"
+   },
+   {
+    "n": 22,
+    "name": "repo-cmd-17",
+    "command": "lake env leanchecker Overlap.FormalConjecturesBridge",
+    "wall_s": 5.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/22-repo-cmd-17.log",
+    "log_sha256": "6821cd24ff127b856214f8e8b9427a7bfac8c2408c8cf098f00cd953c2d521ad"
+   },
+   {
+    "n": 23,
+    "name": "repo-cmd-18",
+    "command": "lake env leanchecker Overlap.Bench",
+    "wall_s": 4.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/23-repo-cmd-18.log",
+    "log_sha256": "72d712b57058f4df52e0c2e4c5a0b7360209422fc04f2b982018ef5a2cb8f7a6"
+   },
+   {
+    "n": 24,
+    "name": "repo-cmd-19",
+    "command": "lake env lean scripts/paper_axioms.lean",
+    "wall_s": 2.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/24-repo-cmd-19.log",
+    "log_sha256": "2e077323f9ebdc900eeb35b3d2f4e80fe90a79b32ddf1ad5c889ef4334ce90a6"
+   },
+   {
+    "n": 25,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/j8d83b0d8xc587a597e8/tmp/PapexAxioms0.lean",
+    "wall_s": 2.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/25-print-axioms-0.log",
+    "log_sha256": "a45e33b17a764103aaeebfbb877b416133af98812367c3713c9b14e646c1d503"
+   },
+   {
+    "n": 26,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/j8d83b0d8xc587a597e8/tmp/PapexAxioms1.lean",
+    "wall_s": 2.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/26-print-axioms-1.log",
+    "log_sha256": "a4a7591a0284f584eba3c1fc78fbd4498f7e4224880b458f3bbd923bd7705382"
+   },
+   {
+    "n": 27,
+    "name": "print-axioms-2",
+    "command": "lake env lean /home/j8d83b0d8xc587a597e8/tmp/PapexAxioms2.lean",
+    "wall_s": 2.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/27-print-axioms-2.log",
+    "log_sha256": "d95d46f168679edeb8489605160027720ca02584bbc16d7f41f5a0793c187ac9"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build",
+   "exit_code": 0,
+   "wall_s": 42.1,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "42.069s",
+    "CPU time consumed": "1min 25.651s",
+    "Memory peak": "10.8M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 47376,
+     "peak_rss_kb": 3984876
+    },
+    {
+     "comm": "lean",
+     "pid": 47316,
+     "peak_rss_kb": 3404892
+    },
+    {
+     "comm": "lean",
+     "pid": 47390,
+     "peak_rss_kb": 3400448
+    },
+    {
+     "comm": "lean",
+     "pid": 47224,
+     "peak_rss_kb": 3396892
+    },
+    {
+     "comm": "lean",
+     "pid": 47341,
+     "peak_rss_kb": 3388040
+    },
+    {
+     "comm": "lean",
+     "pid": 47404,
+     "peak_rss_kb": 3385828
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "b8ce153047f6c5a16f6c84ecf893e046ea804e0406a1aba233ae7b45d515307e",
+   "modules_build": {
+    "command": "lake build Overlap.DiscreteUpper Overlap.FormalConjecturesBridge Overlap.Main",
+    "exit_code": 0,
+    "wall_s": 1.8,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "80c847c309a6ff7218e373adba11eaeb12c5a5bf27bd9ae06c04b421e96832c4",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "Overlap.DiscreteUpper",
+     "file": "import Overlap.DiscreteUpper\n\n#print axioms Overlap.discrete_upper_bound\n#print axioms Overlap.whiteBridge\n#print axioms Overlap.discrete_limsup_le_continuous\n",
+     "command": "lake env lean /home/j8d83b0d8xc587a597e8/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 2.4,
+     "killed_by_runner": null,
+     "log": "steps/25-print-axioms-0.log",
+     "log_sha256": "a45e33b17a764103aaeebfbb877b416133af98812367c3713c9b14e646c1d503"
+    },
+    {
+     "module": "Overlap.FormalConjecturesBridge",
+     "file": "import Overlap.FormalConjecturesBridge\n\n#print axioms Overlap.erdos36_discrete_upper_bound\n#print axioms Overlap.minimumOverlap_eq_erdos36\n",
+     "command": "lake env lean /home/j8d83b0d8xc587a597e8/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 2.4,
+     "killed_by_runner": null,
+     "log": "steps/26-print-axioms-1.log",
+     "log_sha256": "a4a7591a0284f584eba3c1fc78fbd4498f7e4224880b458f3bbd923bd7705382"
+    },
+    {
+     "module": "Overlap.Main",
+     "file": "import Overlap.Main\n\n#print axioms Overlap.witness_supremum_exact\n#print axioms Overlap.continuous_upper_bound\n",
+     "command": "lake env lean /home/j8d83b0d8xc587a597e8/tmp/PapexAxioms2.lean",
+     "exit_code": 0,
+     "wall_s": 2.6,
+     "killed_by_runner": null,
+     "log": "steps/27-print-axioms-2.log",
+     "log_sha256": "d95d46f168679edeb8489605160027720ca02584bbc16d7f41f5a0793c187ac9"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "Overlap.erdos36_discrete_upper_bound",
+     "module": "Overlap.FormalConjecturesBridge",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Overlap.erdos36_discrete_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Overlap.discrete_upper_bound",
+     "module": "Overlap.DiscreteUpper",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Overlap.discrete_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Overlap.whiteBridge",
+     "module": "Overlap.DiscreteUpper",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Overlap.whiteBridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Overlap.discrete_limsup_le_continuous",
+     "module": "Overlap.DiscreteUpper",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Overlap.discrete_limsup_le_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Overlap.witness_supremum_exact",
+     "module": "Overlap.Main",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Overlap.witness_supremum_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Overlap.continuous_upper_bound",
+     "module": "Overlap.Main",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Overlap.continuous_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Overlap.minimumOverlap_eq_erdos36",
+     "module": "Overlap.FormalConjecturesBridge",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Overlap.minimumOverlap_eq_erdos36' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "Claim links the repository root. README.md:30-40 tables the Lean declarations; `Overlap.erdos36_discrete_upper_bound` (README.md:39: limsup Erdos36.MinOverlapQuotient \u2264 U in the Formal Conjectures definitions) is the claim's bound, with `Overlap.discrete_upper_bound` (README.md:35), `Overlap.whiteBridge` (README.md:36), `Overlap.witness_supremum_exact` and `Overlap.continuous_upper_bound` (README.md:32-33) and the definition bridge `Overlap.minimumOverlap_eq_erdos36` (README.md:38). scripts/paper_axioms.lean (a repo command) prints axioms for these and the supporting declarations."
+  },
+  "notes": [
+   "README.md:58-64: clean build 62.8 s and per-module replays about 111 s on an AMD EPYC 7513; Overlap/Data.lean is a 1.36 MB literal file.",
+   "README.md:70: plain `lake build` builds the default target Overlap; `lake build Overlap.Bench` is placed first in repo_commands because the replay loop needs it.",
+   "README.md:18 states the 9,408-cell bound was superseded on 2026-11-27 by another public construction; this does not affect the check.",
+   "the repository's replay commands run with LEAN_NUM_THREADS=1 and an unlimited stack, as its README sets (`ulimit -s unlimited`)"
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "9ce0ec8ac07827401f74c68d64d61bb9e2b196c7dafaa28a0ae43d5bc55fd8d2",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+   "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+  },
+  "isolation": {
+   "user": "j8d83b0d8xc587a597e8",
+   "uid": 20003,
+   "id_output": "uid=20003(j8d83b0d8xc587a597e8) gid=20003(j8d83b0d8xc587a597e8) groups=20003(j8d83b0d8xc587a597e8)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "06476b584422c4826c092654c80cbdc2c6402eb0",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "tools": {
+   "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 97.0,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [
+   {
+    "command": "lake build Overlap.Bench",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 1.2,
+    "killed_by_runner": null,
+    "print_axioms_lines": [
+     {
+      "theorem": "Overlap.sample_product",
+      "axioms": []
+     }
+    ],
+    "error_lines": [],
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "988cf311e5008a55ee550b8387507f181011b723a75fcda50d369f0192a1dec2"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Tree",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 4.1,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/06-repo-cmd-1.log",
+    "log_sha256": "8b951cc9fad2aa6ff247e1680f01d60678658a85a598043c5f9601944b18744e"
+   },
+   {
+    "command": "lake env leanchecker Overlap.PackedConvolution",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.5,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/07-repo-cmd-2.log",
+    "log_sha256": "5e042192ade6d3c7d341b72f8ea9cdca2a7a7c88dea11f28c4271d52ad5821e8"
+   },
+   {
+    "command": "lake env leanchecker Overlap.ConvolutionExample",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.5,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/08-repo-cmd-3.log",
+    "log_sha256": "be4ecd48e2da57a3ce693c9e65bcfcb7f2574f5d7943a2d357fa3527c39d89cc"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Data",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 4.1,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/09-repo-cmd-4.log",
+    "log_sha256": "f956f84072d54d4e9d005ee130e4172587fc893f4327cfd0e7e10db11eef4c6c"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Numerical",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 14.2,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/10-repo-cmd-5.log",
+    "log_sha256": "f3c64ff1252d5a691460edc67d99b871950c62a9152571fdd9946a6e191f6ab9"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Algebra",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.4,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/11-repo-cmd-6.log",
+    "log_sha256": "a4bfb559d270fd36500fc7018bee60a8689f3b6846683dd579b7c54091d848ac"
+   },
+   {
+    "command": "lake env leanchecker Overlap.AffineBridge",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.9,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/12-repo-cmd-7.log",
+    "log_sha256": "bf8c9442bf0be3a54af0c23bf7925384e28c69b2ce3831025728015b76076f1c"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Profile",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.5,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/13-repo-cmd-8.log",
+    "log_sha256": "3f09c9e99588ed1a0db3cce2ca8f871c3d50cef92ebd1c9176a6b2c2c4dc51a9"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Spec",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.5,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/14-repo-cmd-9.log",
+    "log_sha256": "14c5c06c6e94caec06d913a2ed3dcdbd15655066e669a68933669abb5c8f29f3"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Main",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 14.3,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/15-repo-cmd-10.log",
+    "log_sha256": "eccc9ec95c98b07f9c6703fabb1c4d08af499c3eed14f1baf35ed4ec0eabd8a7"
+   },
+   {
+    "command": "lake env leanchecker Overlap.QuarticRounding",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.5,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/16-repo-cmd-11.log",
+    "log_sha256": "af04cb991a310e3ca532b287d6e4e0113a5732cadd0ddba73cd0d1d8b835ac33"
+   },
+   {
+    "command": "lake env leanchecker Overlap.CellApprox",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.6,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/17-repo-cmd-12.log",
+    "log_sha256": "80d93e263170a1dc74daf00377428531e1ed659cab1a760e55fad479d2440839"
+   },
+   {
+    "command": "lake env leanchecker Overlap.GridLower",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.7,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/18-repo-cmd-13.log",
+    "log_sha256": "9729b1bab752ff2d90c42b74dee86976a22e13cfa06c53b5ef26a361d7451bcd"
+   },
+   {
+    "command": "lake env leanchecker Overlap.LagRounding",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 6.0,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/19-repo-cmd-14.log",
+    "log_sha256": "a02af3ea1859cebefdab7cd5f7d7362cde64f4df5341f841b7d79f917d30d8b7"
+   },
+   {
+    "command": "lake env leanchecker Overlap.DiscreteUpper",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.6,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/20-repo-cmd-15.log",
+    "log_sha256": "3820cdd6a6964f7e59f6f2c7a90c005f22f8b33237585e0ba94ef4a5c1408844"
+   },
+   {
+    "command": "lake env leanchecker Overlap.FormalConjecturesDefs",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 4.8,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/21-repo-cmd-16.log",
+    "log_sha256": "83cd1c7ae944bf422b589d40f473d48cc4cbcda01df80c906ce947f546221dd9"
+   },
+   {
+    "command": "lake env leanchecker Overlap.FormalConjecturesBridge",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 5.6,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/22-repo-cmd-17.log",
+    "log_sha256": "6821cd24ff127b856214f8e8b9427a7bfac8c2408c8cf098f00cd953c2d521ad"
+   },
+   {
+    "command": "lake env leanchecker Overlap.Bench",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 4.1,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/23-repo-cmd-18.log",
+    "log_sha256": "72d712b57058f4df52e0c2e4c5a0b7360209422fc04f2b982018ef5a2cb8f7a6"
+   },
+   {
+    "command": "lake env lean scripts/paper_axioms.lean",
+    "env_set": {
+     "LEAN_NUM_THREADS": "1"
+    },
+    "stack_unlimited": true,
+    "exit_code": 0,
+    "wall_s": 2.4,
+    "killed_by_runner": null,
+    "print_axioms_lines": [
+     {
+      "theorem": "Overlap.height_count",
+      "axioms": []
+     },
+     {
+      "theorem": "Overlap.height_box",
+      "axioms": []
+     },
+     {
+      "theorem": "Overlap.height_mass",
+      "axioms": []
+     },
+     {
+      "theorem": "Overlap.event_count",
+      "axioms": []
+     },
+     {
+      "theorem": "Overlap.event_peak",
+      "axioms": []
+     },
+     {
+      "theorem": "Overlap.packed_certificate",
+      "axioms": []
+     },
+     {
+      "theorem": "Overlap.peak_digit",
+      "axioms": [
+       "propext"
+      ]
+     },
+     {
+      "theorem": "Overlap.digits_certified",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.affine",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.grid_supremum",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.witness_supremum_exact",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.continuous_upper_bound",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.discrete_upper_bound_of_white",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.PackedConvolution.certified",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.ConvolutionExample.rectangular_convolution",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.exists_cellApprox",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.round_cube_fourth",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.exists_balanced_lag_rounding",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.continuousConstant_le_minimumOverlap_div",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.discrete_limsup_le_continuous",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.discrete_upper_bound",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.whiteBridge",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.minimumOverlap_eq_erdos36",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Overlap.erdos36_discrete_upper_bound",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     }
+    ],
+    "error_lines": [],
+    "log": "steps/24-repo-cmd-19.log",
+    "log_sha256": "2e077323f9ebdc900eeb35b3d2f4e80fe90a79b32ddf1ad5c889ef4334ce90a6"
+   }
+  ],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "02c8645d0b9f8caf5aafaa0a4f495fdacb66ada55fa3637a05c65baf68fb25f1",
+   "steps/22-repo-cmd-17.json": "2222a4739b9dbe611a3d26772dc4204fbf2bbcbabee2e5c3ac90a990ddd9aa34",
+   "steps/13-repo-cmd-8.log": "3f09c9e99588ed1a0db3cce2ca8f871c3d50cef92ebd1c9176a6b2c2c4dc51a9",
+   "steps/24-repo-cmd-19.json": "38688be3de75f8ab50f5b240446576e565fe165f0ea262277affaad8f0c689af",
+   "steps/12-repo-cmd-7.log": "bf8c9442bf0be3a54af0c23bf7925384e28c69b2ce3831025728015b76076f1c",
+   "steps/26-print-axioms-1.log": "a4a7591a0284f584eba3c1fc78fbd4498f7e4224880b458f3bbd923bd7705382",
+   "steps/12-repo-cmd-7.json": "c59e9e4d156cf4973eb2c9a353f3134d0ba1126a405f484cb3be622ccf648f6e",
+   "steps/21-repo-cmd-16.log": "83cd1c7ae944bf422b589d40f473d48cc4cbcda01df80c906ce947f546221dd9",
+   "steps/18-repo-cmd-13.log": "9729b1bab752ff2d90c42b74dee86976a22e13cfa06c53b5ef26a361d7451bcd",
+   "steps/05-repo-cmd-0.json": "a4560525f9d24ee705cb85abcaa17eec9b8ac6acdbc28a45802e17279cf9c3fc",
+   "steps/09-repo-cmd-4.log": "f956f84072d54d4e9d005ee130e4172587fc893f4327cfd0e7e10db11eef4c6c",
+   "steps/20-repo-cmd-15.json": "5cc3b441c23e7521331a4cbf785370307f099b852c69fa1173a5cae4e139b202",
+   "steps/23-repo-cmd-18.json": "d585482ccd0df1bb31f25fdce6c568e18dbb4ed816e6d63cf9a98b2896d8d5a8",
+   "steps/23-repo-cmd-18.log": "72d712b57058f4df52e0c2e4c5a0b7360209422fc04f2b982018ef5a2cb8f7a6",
+   "steps/27-print-axioms-2.log": "d95d46f168679edeb8489605160027720ca02584bbc16d7f41f5a0793c187ac9",
+   "steps/15-repo-cmd-10.log": "eccc9ec95c98b07f9c6703fabb1c4d08af499c3eed14f1baf35ed4ec0eabd8a7",
+   "steps/19-repo-cmd-14.json": "fe6342745c449d1e28ba68996a0a9af86f6638509e3a6b1fffaa083e03445d28",
+   "steps/26-print-axioms-1.json": "165b36108adc637662adb7722cef3a0b9bad4dd8d54c37b8ec0eae65bb28bf99",
+   "steps/25-print-axioms-0.log": "a45e33b17a764103aaeebfbb877b416133af98812367c3713c9b14e646c1d503",
+   "steps/04-build-modules.log": "80c847c309a6ff7218e373adba11eaeb12c5a5bf27bd9ae06c04b421e96832c4",
+   "steps/02-cache-get.log": "f5ce62ac4d2f7b748561936007e2cd68d0ffa4eadb5bb9b9e35af11e5daf6bd8",
+   "steps/24-repo-cmd-19.log": "2e077323f9ebdc900eeb35b3d2f4e80fe90a79b32ddf1ad5c889ef4334ce90a6",
+   "steps/11-repo-cmd-6.log": "a4bfb559d270fd36500fc7018bee60a8689f3b6846683dd579b7c54091d848ac",
+   "steps/19-repo-cmd-14.log": "a02af3ea1859cebefdab7cd5f7d7362cde64f4df5341f841b7d79f917d30d8b7",
+   "steps/13-repo-cmd-8.json": "09e428ad4300df21aae31a1483499cc522bc60ce349e72abf86ca1034b6673ec",
+   "steps/11-repo-cmd-6.json": "6fa61fe5285bbb4cadb65788aad944f6aa0a3244fc2004b41ddf57ed74986f8d",
+   "steps/07-repo-cmd-2.log": "5e042192ade6d3c7d341b72f8ea9cdca2a7a7c88dea11f28c4271d52ad5821e8",
+   "steps/14-repo-cmd-9.log": "14c5c06c6e94caec06d913a2ed3dcdbd15655066e669a68933669abb5c8f29f3",
+   "steps/16-repo-cmd-11.json": "89ae00b1b15768a67fb0ebf540aa8bf30e93a3cdf3491334401e1a8ded8aa80f",
+   "steps/17-repo-cmd-12.json": "e73d408a7bf3245b4e21fff2144cd6f76aa79a87f144b2e7111a80c8e00c0358",
+   "steps/01-clone.log": "ccd2f6bc3f3bac646e4c41c0524a4fbbae8708646be8bd5edbe99f871c722ede",
+   "steps/16-repo-cmd-11.log": "af04cb991a310e3ca532b287d6e4e0113a5732cadd0ddba73cd0d1d8b835ac33",
+   "steps/20-repo-cmd-15.log": "3820cdd6a6964f7e59f6f2c7a90c005f22f8b33237585e0ba94ef4a5c1408844",
+   "steps/10-repo-cmd-5.log": "f3c64ff1252d5a691460edc67d99b871950c62a9152571fdd9946a6e191f6ab9",
+   "steps/17-repo-cmd-12.log": "80d93e263170a1dc74daf00377428531e1ed659cab1a760e55fad479d2440839",
+   "steps/14-repo-cmd-9.json": "e18f25266c0488dd1d9cca025df480617f518722da7a8ed5f08eb3cc17e40e19",
+   "steps/27-print-axioms-2.json": "d3affe10fbec035408b319039f759227983f46e8f6367f9dce8da19d82396a39",
+   "steps/05-repo-cmd-0.log": "988cf311e5008a55ee550b8387507f181011b723a75fcda50d369f0192a1dec2",
+   "steps/08-repo-cmd-3.json": "1fd0fc9a3594d7734f2d4f4fa0e585a5e83f577af33d94bd467768ecbeeae0b6",
+   "steps/03-build.json": "8c5f0a4dbdfded5081875cd74b7552244708b8fa812b1fd96698e6ffd999a09a",
+   "steps/15-repo-cmd-10.json": "6e1fe7bd658fa71bee5209c86d1a5432272d178b7f8eb83c849a766216c94d1c",
+   "steps/02-cache-get.json": "847d9e8bd9287c1d4f401309a0e5baf3c56aad8c265eeb0413feb5faf6297e6a",
+   "steps/10-repo-cmd-5.json": "29831266a0ed1422584205e358d7223a161c6bd48308bbb0e3efe2fd8132efd9",
+   "steps/06-repo-cmd-1.json": "f7ecaf28c30748ab21fb8126628fda84e453f348417b2c6e4d2e8530cc8600aa",
+   "steps/25-print-axioms-0.json": "f6110e3e40f4869c537c212e9b09c76789bdadc0c68b115fee747b8103b44be6",
+   "steps/04-build-modules.json": "371024375eed8ee68cf345fd11c616cbcff7325ba0de130481e9b62ecc7d0fe5",
+   "steps/06-repo-cmd-1.log": "8b951cc9fad2aa6ff247e1680f01d60678658a85a598043c5f9601944b18744e",
+   "steps/03-build.log": "b8ce153047f6c5a16f6c84ecf893e046ea804e0406a1aba233ae7b45d515307e",
+   "steps/08-repo-cmd-3.log": "be4ecd48e2da57a3ce693c9e65bcfcb7f2574f5d7943a2d357fa3527c39d89cc",
+   "steps/22-repo-cmd-17.log": "6821cd24ff127b856214f8e8b9427a7bfac8c2408c8cf098f00cd953c2d521ad",
+   "steps/18-repo-cmd-13.json": "2b6ec8873db81d97e9b3812750ed1d8b162a34d686859ed324f157d61f664fdf",
+   "steps/01-clone.json": "7342e65546d9c5757ca2203dfd263799308b924ce02dd406ba5932f33c955bd1",
+   "steps/07-repo-cmd-2.json": "e0550587edc62a914bcd5fe5cc2783afd16f4b7f114035a8882fb0ee15159328",
+   "steps/21-repo-cmd-16.json": "5c186d17192c2098385fabd6bc269e29ea0b8e1cc74341e48f56bc4c2712a3b7",
+   "steps/09-repo-cmd-4.json": "fd54886f0f74293df5ed08a1626948bbd3fe8fd07f91dc58cdae868acd1ed4f4"
+  },
+  "_path": "ctl_copy/out/8d83b0d8.a1"
+ }
+}

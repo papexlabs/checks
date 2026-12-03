@@ -1,0 +1,142 @@
+{
+ "schema": "papex-chk1-result/v1",
+ "claim_id": "c2e49398",
+ "attempt": 1,
+ "kind": "claim",
+ "title": "Improved short gaps between primes",
+ "claim_url": "https://github.com/openai/PrimeGaps186",
+ "statement_path": "Challenge.lean",
+ "cls": "A",
+ "recipe": "standalone-comparator",
+ "repo": "openai/PrimeGaps186",
+ "commit_requested": "61340d0b74163003b32756bb16e91d9209a5e330",
+ "project_dir": ".",
+ "repo_instructions": "README.md:95-115: `lake exe cache get`, `lake build PrimeGaps186`; comparator/README.md:1-12: follow upstream comparator@19e111e2 setup, landrun, lean4export and nanoda_bin on PATH, then `lake exe cache get`, `lake exe comparator comparator/main.json`. No CI.",
+ "deviations": [
+  "the repo runs Comparator as a Lake exe of the project; the runner builds comparator 19e111e2 standalone with its own lean-toolchain",
+  "the repo pins no nanoda and no landrun: pass 1 uses nanoda 7aa17cf6 (enable_nanoda=true), so pass 2 repeats pass 1",
+  "the Python numerical certificate (README.md:76-93) is not run"
+ ],
+ "config_choice": "the only Comparator config (Challenge/PrimeGaps186, theorems PrimeGap186.dhl_40_2, infinite_two_prime_translates_admissibleTuple, primeGapLiminf_le_186; enable_nanoda=true); README.md:105-115",
+ "started_utc": "2026-12-02T19:14:08Z",
+ "finished_utc": null,
+ "steps": [
+  {
+   "n": 1,
+   "name": "clone",
+   "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/jc2e49398x4576a126ac/repo; cd /home/jc2e49398x4576a126ac/repo; git remote add origin https://github.com/openai/PrimeGaps186.git; git fetch -q --depth 1 origin 61340d0b74163003b32756bb16e91d9209a5e330; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+   "wall_s": 1.4,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/01-clone.log",
+   "log_sha256": "e45a559c72de4c035850e96fb0bcd52b33bb3c792c6a895716bab9589f2c58e2"
+  },
+  {
+   "n": 2,
+   "name": "cache-get",
+   "command": "lake exe cache get",
+   "wall_s": 86.4,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/02-cache-get.log",
+   "log_sha256": "b4911fd8934782089c8105727e8d713b8edae0ac822e49e1d090bf7b66a1b9e3"
+  },
+  {
+   "n": 3,
+   "name": "copy-for-pass2",
+   "command": "cp -a /home/jc2e49398x4576a126ac/repo /home/jc2e49398x4576a126ac/repo-pass2",
+   "wall_s": 8.9,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/03-copy-for-pass2.log",
+   "log_sha256": "42532d15140a290950b65c3f12f2b0de4404ca23a8a99c9123f39067c4a318a9"
+  }
+ ],
+ "passes": [],
+ "build": {
+  "outcome": "not_run"
+ },
+ "axioms": null,
+ "notes": [
+  "sized L although .lean = 10.35 MB: almost all of it is ONE module, PrimeGaps186.lean (10.3 MB), which elaborates serially",
+  "doubt: permitted_axioms include three project axioms (PrimeGap186.kloosterman3_bound, kloosterman2_correlation_bound, physical_integral_bounds); a pass shows the proofs are correct CONDITIONAL on them (README.md:3-6, :105-110)"
+ ],
+ "limits_s": {
+  "clone": 1800,
+  "cache": 3600,
+  "build": 28800,
+  "kernel1": 57600,
+  "kernel2": 28800,
+  "axioms": 3600,
+  "direct": 28800
+ },
+ "plan_sha256": "f42a02c33c37162a33247b4306adb7d08bd41e3e329d32bbce73539926aae1b2",
+ "box": {
+  "itype": "r7g.4xlarge",
+  "ami": "ami-REDACTED",
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 24.04.5 LTS",
+  "nproc": 16,
+  "hostname": "ip-REDACTED"
+ },
+ "isolation": {
+  "user": "jc2e49398x4576a126ac",
+  "uid": 20000,
+  "id_output": "uid=20000(jc2e49398x4576a126ac) gid=20000(jc2e49398x4576a126ac) groups=20000(jc2e49398x4576a126ac)",
+  "sudo": "none",
+  "home_mode": "700",
+  "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+  "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+  "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+  "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+  "one_job_per_user": true
+ },
+ "commit_checked_out": "61340d0b74163003b32756bb16e91d9209a5e330",
+ "toolchain": "leanprover/lean4:v4.34.0-rc2",
+ "lean_version": "Lean (version 4.34.0-rc2, aarch64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+ "tools": {
+  "nanoda_pass2": {
+   "repo": "https://github.com/ammkrn/nanoda_lib.git",
+   "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+   "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+   "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6"
+  },
+  "comparator": {
+   "repo": "https://github.com/leanprover/comparator.git",
+   "commit": "19e111e2141cf333c7daff0f64c5f24acc91dd2e",
+   "tag": null,
+   "binary": "/opt/chk1/bin/comparator-19e111e214/.lake/build/bin/comparator",
+   "sha256": "6b36c7d582bb5ef787f5855b1d9824886e4555f968cd91fb074515af79d65b97",
+   "built_with_toolchain": "leanprover/lean4:v4.34.0-rc2",
+   "built_with_lean": "Lean (version 4.34.0-rc2, aarch64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+   "source_of_pin": "the repository's own pin: lakefile.toml:21-23 (Comparator Lake dependency); comparator/README.md:3 links the upstream README at the same commit"
+  },
+  "lean4export": {
+   "repo": "https://github.com/leanprover/lean4export.git",
+   "commit": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+   "tag": null,
+   "binary": "/opt/chk1/bin/lean4export-cacf989bd7-v4.34.0-rc2/.lake/build/bin/lean4export",
+   "sha256": "17eba67c91573593bae5ebe92526b67432cab8d03e9aead07b950ade49c0023f",
+   "built_with_toolchain": "leanprover/lean4:v4.34.0-rc2",
+   "own_toolchain_file": "leanprover/lean4:v4.34.0-rc2",
+   "source_of_pin": "the repository's own pin: lakefile.toml:26-30 ('Pin the exporter's revision directly as well as in the lock file'); built by Lake with the project toolchain"
+  },
+  "landrun": {
+   "commit": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+   "binary": "/opt/chk1/bin/landrun-811cfff",
+   "sha256": "6c8f25b9533b09e3f290bd3c3b12d273009a7a4f3e7af70bda77b6dfdc23eba5"
+  },
+  "nanoda_pass1": {
+   "repo": "https://github.com/ammkrn/nanoda_lib.git",
+   "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+   "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+   "note": "used only if the shipped config enables nanoda"
+  }
+ },
+ "cache_get": {
+  "command": "lake exe cache get",
+  "exit_code": 0,
+  "wall_s": 86.4,
+  "log": "steps/02-cache-get.log"
+ }
+}

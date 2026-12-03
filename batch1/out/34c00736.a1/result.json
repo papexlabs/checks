@@ -1,0 +1,273 @@
+{
+ "schema": "papex-chk1-result/v1",
+ "claim_id": "34c00736",
+ "attempt": 1,
+ "kind": "claim",
+ "title": "No regular icosahedron has a rational point on every face: a proof checked in Lean",
+ "claim_url": "https://github.com/MikhailLevit1987/icosahedron-rational-faces",
+ "statement_path": null,
+ "cls": "B",
+ "recipe": "build-axioms",
+ "repo": "MikhailLevit1987/icosahedron-rational-faces",
+ "commit_requested": "f2539dbc4000b5168711fa2155bf1d13a2bf2a33",
+ "project_dir": "lean",
+ "repo_instructions": "README.md:49-77: `cd lean; lake exe cache get; cd ..; sh tools/build-certs.sh; cd lean; lake env lean CheckAxioms.lean`, expected output at README.md:71-77. tools/build-certs.sh:12-25 builds the 12 real (`lake build Icosahedron.CertR.R<ch><sg>`) and 36 complex (`lake build Icosahedron.CertC.P<i><j>`) certificates one at a time, then `lake build`; about 1.5 h. No CI workflow.",
+ "deviations": [
+  "tools/build-certs.sh (serial per-certificate builds) not used: the runner runs one plain `lake build`, which checks certificates in parallel (see the memory note)",
+  "tools/check_faces.py (Python check that faceIdx lists exactly the 20 faces) not run",
+  "verification/ (a prompt for checking that the Lean statement matches the theorem) not used"
+ ],
+ "config_choice": null,
+ "started_utc": "2026-12-02T19:07:39Z",
+ "finished_utc": "2026-12-02T19:11:08Z",
+ "steps": [
+  {
+   "n": 1,
+   "name": "clone",
+   "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j34c00736x03af803965/repo; cd /home/j34c00736x03af803965/repo; git remote add origin https://github.com/MikhailLevit1987/icosahedron-rational-faces.git; git fetch -q --depth 1 origin f2539dbc4000b5168711fa2155bf1d13a2bf2a33; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+   "wall_s": 1.1,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/01-clone.log",
+   "log_sha256": "3eaa335defa109897eeb0135de510d21dbd6f572ba8962331aeb9163d9bb189b"
+  },
+  {
+   "n": 2,
+   "name": "cache-get",
+   "command": "lake exe cache get",
+   "wall_s": 99.6,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/02-cache-get.log",
+   "log_sha256": "c68d473830d4e6ade0f38d8e7d36cbf3797c03e0231510ab6916770f3c9ce527"
+  },
+  {
+   "n": 3,
+   "name": "build",
+   "command": "lake build",
+   "wall_s": 68.2,
+   "exit_code": 1,
+   "killed_by_runner": null,
+   "log": "steps/03-build.log",
+   "log_sha256": "3d5ad36ac521ae759a713bafe800199282925fef37cc64694e71793c135580f5"
+  },
+  {
+   "n": 4,
+   "name": "print-axioms-0",
+   "command": "lake env lean /home/j34c00736x03af803965/tmp/PapexAxioms0.lean",
+   "wall_s": 2.8,
+   "exit_code": 1,
+   "killed_by_runner": null,
+   "log": "steps/04-print-axioms-0.log",
+   "log_sha256": "ad279af1321de083d519ae1089ee1a2591bdbfe8a8afb0e03d62cc3eaa691b28"
+  },
+  {
+   "n": 5,
+   "name": "print-axioms-1",
+   "command": "lake env lean /home/j34c00736x03af803965/tmp/PapexAxioms1.lean",
+   "wall_s": 1.1,
+   "exit_code": 1,
+   "killed_by_runner": null,
+   "log": "steps/05-print-axioms-1.log",
+   "log_sha256": "67eae349c2f572df32487cb87021a5dea6398fcd5bca53885769521e4d065f47"
+  },
+  {
+   "n": 6,
+   "name": "print-axioms-2",
+   "command": "lake env lean /home/j34c00736x03af803965/tmp/PapexAxioms2.lean",
+   "wall_s": 0.9,
+   "exit_code": 1,
+   "killed_by_runner": null,
+   "log": "steps/06-print-axioms-2.log",
+   "log_sha256": "a312fb2953588a07f8ace3f250449ff6d161036aae521dad676e61c31bd95eb5"
+  }
+ ],
+ "passes": [],
+ "build": {
+  "outcome": "build_failed",
+  "command": "lake build",
+  "exit_code": 1,
+  "wall_s": 68.2,
+  "killed_by_runner": null,
+  "systemd": {
+   "Finished with result": "oom-kill",
+   "Main processes terminated with": "code=killed/status=TERM",
+   "Service runtime": "1min 8.188s",
+   "CPU time consumed": "17min 5.101s",
+   "Memory peak": "111.1G",
+   "Memory swap peak": "0B"
+  },
+  "warnings_declaration_uses_sorry": 0,
+  "failure_line": "Memory swap peak: 0B",
+  "peak_rss_kb_per_process": [
+   {
+    "comm": "lean",
+    "pid": 17445,
+    "peak_rss_kb": 7778732
+   },
+   {
+    "comm": "lean",
+    "pid": 17441,
+    "peak_rss_kb": 7738640
+   },
+   {
+    "comm": "lean",
+    "pid": 17428,
+    "peak_rss_kb": 7736408
+   },
+   {
+    "comm": "lean",
+    "pid": 17484,
+    "peak_rss_kb": 7722704
+   },
+   {
+    "comm": "lean",
+    "pid": 17459,
+    "peak_rss_kb": 7720276
+   },
+   {
+    "comm": "lean",
+    "pid": 17500,
+    "peak_rss_kb": 7712196
+   }
+  ],
+  "log": "steps/03-build.log",
+  "log_sha256": "3d5ad36ac521ae759a713bafe800199282925fef37cc64694e71793c135580f5"
+ },
+ "axioms": {
+  "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+  "runs": [
+   {
+    "module": "Icosahedron.Main",
+    "file": "import Icosahedron.Main\n\n#print axioms Icosahedron.no_rational_point_on_every_face\n",
+    "command": "lake env lean /home/j34c00736x03af803965/tmp/PapexAxioms0.lean",
+    "exit_code": 1,
+    "wall_s": 2.8,
+    "killed_by_runner": null,
+    "log": "steps/04-print-axioms-0.log",
+    "log_sha256": "ad279af1321de083d519ae1089ee1a2591bdbfe8a8afb0e03d62cc3eaa691b28"
+   },
+   {
+    "module": "Icosahedron.Reduction",
+    "file": "import Icosahedron.Reduction\n\n#print axioms Icosahedron.reduction\n",
+    "command": "lake env lean /home/j34c00736x03af803965/tmp/PapexAxioms1.lean",
+    "exit_code": 1,
+    "wall_s": 1.1,
+    "killed_by_runner": null,
+    "log": "steps/05-print-axioms-1.log",
+    "log_sha256": "67eae349c2f572df32487cb87021a5dea6398fcd5bca53885769521e4d065f47"
+   },
+   {
+    "module": "Icosahedron.Separation",
+    "file": "import Icosahedron.Separation\n\n#print axioms Icosahedron.separation\n",
+    "command": "lake env lean /home/j34c00736x03af803965/tmp/PapexAxioms2.lean",
+    "exit_code": 1,
+    "wall_s": 0.9,
+    "killed_by_runner": null,
+    "log": "steps/06-print-axioms-2.log",
+    "log_sha256": "a312fb2953588a07f8ace3f250449ff6d161036aae521dad676e61c31bd95eb5"
+   }
+  ],
+  "theorems": [
+   {
+    "theorem": "Icosahedron.no_rational_point_on_every_face",
+    "module": "Icosahedron.Main",
+    "outcome": "not_run",
+    "reason": "no `#print axioms` line for this name",
+    "line": null
+   },
+   {
+    "theorem": "Icosahedron.separation",
+    "module": "Icosahedron.Separation",
+    "outcome": "not_run",
+    "reason": "no `#print axioms` line for this name",
+    "line": null
+   },
+   {
+    "theorem": "Icosahedron.reduction",
+    "module": "Icosahedron.Reduction",
+    "outcome": "not_run",
+    "reason": "no `#print axioms` line for this name",
+    "line": null
+   }
+  ],
+  "theorem_source": "Claim links the repository root. README.md:41 names the main theorem `Icosahedron.no_rational_point_on_every_face` in lean/Icosahedron/Main.lean; separation and reduction are the two halves it combines (Main.lean:17-18) and are printed by lean/CheckAxioms.lean (with K.real_all and K.complex_all), which runs as a repo command."
+ },
+ "notes": [
+  "MEMORY: README.md:54-57 and build-certs.sh:4-6: the kernel needs up to about 7 GB per real certificate and 8-13 GB per complex certificate (Icosahedron.CertC.P*, 36 modules); a plain parallel `lake build` can exhaust a 32 GB machine. Use a box with about 13 GB per concurrent Lean job (e.g. 128 GB for 8 jobs), or limit parallelism / prebuild the 48 certificate modules one at a time before the plain build.",
+  "Expected axioms (README.md:72-76): standard three; K.real_all uses [propext, Quot.sound]; no Lean.ofReduceBool (certificates use `decide +kernel`).",
+  "Own Lean is small (about 230 KB) but the kernel certificate checks dominate: about 1.5 h serially per README.md:63.",
+  "size raised to L by the runner: the repository says each complex certificate needs 8-13 GB of RAM while the kernel checks it, so it runs alone on a 128 GB box"
+ ],
+ "limits_s": {
+  "clone": 1800,
+  "cache": 3600,
+  "build": 28800,
+  "kernel1": 57600,
+  "kernel2": 28800,
+  "axioms": 3600,
+  "direct": 28800
+ },
+ "plan_sha256": "bf4ac6993468f596c17f718378bfe9c40c124b6fd5a726c80c3a32d1ce3c478d",
+ "box": {
+  "itype": "r7g.4xlarge",
+  "ami": "ami-REDACTED",
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 24.04.5 LTS",
+  "nproc": 16,
+  "hostname": "ip-REDACTED"
+ },
+ "isolation": {
+  "user": "j34c00736x03af803965",
+  "uid": 20000,
+  "id_output": "uid=20000(j34c00736x03af803965) gid=20000(j34c00736x03af803965) groups=20000(j34c00736x03af803965)",
+  "sudo": "none",
+  "home_mode": "700",
+  "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+  "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+  "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+  "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+  "one_job_per_user": true
+ },
+ "commit_checked_out": "f2539dbc4000b5168711fa2155bf1d13a2bf2a33",
+ "toolchain": "leanprover/lean4:v4.34.0-rc2",
+ "lean_version": "Lean (version 4.34.0-rc2, aarch64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+ "tools": {
+  "lean": "Lean (version 4.34.0-rc2, aarch64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)",
+  "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+ },
+ "cache_get": {
+  "command": "lake exe cache get",
+  "exit_code": 0,
+  "wall_s": 99.6,
+  "log": "steps/02-cache-get.log"
+ },
+ "repo_commands": [
+  {
+   "command": "lake env lean CheckAxioms.lean",
+   "outcome": "not_run",
+   "reason": "build_failed"
+  }
+ ],
+ "status": "finished",
+ "cleanup": {
+  "userdel_rc": 0,
+  "home_removed": true,
+  "exports_removed": true
+ },
+ "file_sha256": {
+  "progress.log": "c7ca8c56fee5afe4f5e154899584f3f689b60a6f7d8ce47f662dace318419fae",
+  "steps/06-print-axioms-2.json": "395291bd06653e8d0ab514f659e838d66ebff8e8dd0eefbb6269a44a84ea8f3c",
+  "steps/05-print-axioms-1.json": "9bcaab0ee7c0ced4fd0a378e39fbab3325ff40d5d3ea170f9172af6f5513ee3f",
+  "steps/05-print-axioms-1.log": "67eae349c2f572df32487cb87021a5dea6398fcd5bca53885769521e4d065f47",
+  "steps/02-cache-get.log": "c68d473830d4e6ade0f38d8e7d36cbf3797c03e0231510ab6916770f3c9ce527",
+  "steps/04-print-axioms-0.json": "4ca562d46a7376f0366892d0a816a0d23ee286835436be639f00035bd4b4756d",
+  "steps/01-clone.log": "3eaa335defa109897eeb0135de510d21dbd6f572ba8962331aeb9163d9bb189b",
+  "steps/03-build.json": "7a58fde448b4c2334eb816981a3f0fac077a28453bf49c5a9c85d38ccfbfe4e0",
+  "steps/02-cache-get.json": "c655c527901b16bc24fb72b6b760ea0343d691f66c2728e2c5788f61b9876d08",
+  "steps/06-print-axioms-2.log": "a312fb2953588a07f8ace3f250449ff6d161036aae521dad676e61c31bd95eb5",
+  "steps/03-build.log": "3d5ad36ac521ae759a713bafe800199282925fef37cc64694e71793c135580f5",
+  "steps/04-print-axioms-0.log": "ad279af1321de083d519ae1089ee1a2591bdbfe8a8afb0e03d62cc3eaa691b28",
+  "steps/01-clone.json": "d31aa744e899f9de1bbb940c60cb6afeab6c841ddcc488d591d7d289cb09ce34"
+ }
+}

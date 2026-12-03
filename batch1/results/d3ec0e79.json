@@ -1,0 +1,903 @@
+{
+ "claim_id": "d3ec0e79",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-big-2",
+   "iid": "i-REDACTED",
+   "type": "r7g.4xlarge",
+   "started": "2026-12-02T23:19:02Z",
+   "ended": "2026-12-03T01:01:07Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "d3ec0e79",
+  "kind": "claim",
+  "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+  "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+  "statementPath": null,
+  "cls": "A",
+  "repo": "anthropics/formal-math",
+  "commit": "487d55985d80f85f6b749248c513ec43eae38336",
+  "commit_source": "pinned in the claim",
+  "project_dir": "lattices",
+  "toolchain_expected": "leanprover/lean4:v4.34.1",
+  "recipe": "standalone-comparator",
+  "size": "L",
+  "repo_instructions": "lattices/README.md:46-58: `lake exe cache get`, `lake build`, `lake env lean scripts/PrintAxioms.lean`; fuller check `bash ../.github/scripts/comparator-check.sh` (Linux). README.md:13: lattices is verified only by a manual CI run at its own pins (.github/pins/lattices.env:1-11, SPLIT_JOBS=1, MANUAL_ONLY=1); CI step .github/workflows/lean-projects.yml:322-328.",
+  "deviations": [
+   "the repo checks all three lattices configs in one CI run (comparator-check.sh:61); only comparator-paper1.json is run here",
+   "comparator-check.sh:131-136 rejects configs whose permitted_axioms exceed the standard three and forces enable_nanoda=true; the shipped config already satisfies both, so pass 1 equals the repo's run",
+   "the runner always uses landrun 811cfff (same as the repo default)",
+   "nanoda: the repository pins https://github.com/ammkrn/nanoda_lib.git 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 (.github/pins/lattices.env:4-6 ('nanoda_lib 0.4.32')); pass 1 uses that build only if the shipped config enables nanoda; pass 2 uses ammkrn/nanoda_lib 7aa17cf6 as this batch specifies"
+  ],
+  "notes": [
+   "lattices/.lean = 49.2 MB (proof/ 47.95 MB); lattices/README.md:56: build a little over an hour on 12 cores, 12 GB RAM, 21 GB disk; lattices.env:10: the whole Comparator check (all three configs) takes three to four hours",
+   "optional, not chosen: comparator-papers2to4.json (papers 2-4, 137 theorems) and comparator-machine.json (63 theorems on the machine model, Challenge.Machine); add machine.json if the run should also cover the machine-model sanity theorems",
+   "candidate for a long time limit; the repo's own CI splits build and each config into separate jobs because together they approach the 6 h job limit (lattices.env:7-8)"
+  ],
+  "lean_bytes_in_project": 49219974,
+  "configs": [
+   "comparator-paper1.json"
+  ],
+  "config_choice": "claim title = paper 1 'Galactic quasi-polynomial quantum algorithms for integral and module lattices' (lattices/README.md:13); comparator-paper1.json has challenge_module Challenge.Paper1, solution_module Solution.Paper1, 185 theorems QL.P01.* (main + further statements of paper 1), enable_nanoda=true",
+  "tools": {
+   "comparator": {
+    "commit": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+    "tag": null,
+    "stated_as": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+    "source": "the repository's own pin: .github/pins/lattices.env:2-3 ('leanprover/comparator v4.34.0'), read by .github/scripts/read-pins.sh"
+   },
+   "lean4export": {
+    "commit": "076e8e57707e813375e8f9da8bf989799ace9680",
+    "tag": "v4.34.0",
+    "stated_as": "v4.34.0",
+    "source": "the repository's own pin: comparator-check.sh:43-58 and 92-99: lean4export at the release tag named after the toolchain; a stable patch release without its own tag falls back to the vX.Y.0 tag, built with the project's toolchain; lean4export_tags.json has no v4.34.1",
+    "build_toolchain_stated": "leanprover/lean4:v4.34.1"
+   },
+   "nanoda_pass1": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "stated_as": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "source": "the repository's own pin: .github/pins/lattices.env:4-6 ('nanoda_lib 0.4.32')"
+   },
+   "landrun_stated_by_repo": {
+    "commit": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "source": ".github/scripts/comparator-check.sh:32 default (not overridden in lattices.env)"
+   },
+   "landrun": {
+    "commit": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "why": "the repository's pin: .github/scripts/comparator-check.sh:32 default (not overridden in lattices.env)"
+   }
+  },
+  "tools_from_repo": {
+   "comparator": {
+    "commit": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+    "source": ".github/pins/lattices.env:2-3 ('leanprover/comparator v4.34.0'), read by .github/scripts/read-pins.sh"
+   },
+   "lean4export": {
+    "commit_or_tag": "v4.34.0",
+    "build_toolchain": "leanprover/lean4:v4.34.1",
+    "source": "comparator-check.sh:43-58 and 92-99: lean4export at the release tag named after the toolchain; a stable patch release without its own tag falls back to the vX.Y.0 tag, built with the project's toolchain; lean4export_tags.json has no v4.34.1"
+   },
+   "nanoda": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "source": ".github/pins/lattices.env:4-6 ('nanoda_lib 0.4.32')"
+   },
+   "landrun": {
+    "commit": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "source": ".github/scripts/comparator-check.sh:32 default (not overridden in lattices.env)"
+   }
+  },
+  "limits": {
+   "build": 28800
+  }
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "d3ec0e79",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+  "claim_url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+  "statement_path": null,
+  "cls": "A",
+  "recipe": "standalone-comparator",
+  "repo": "anthropics/formal-math",
+  "commit_requested": "487d55985d80f85f6b749248c513ec43eae38336",
+  "project_dir": "lattices",
+  "repo_instructions": "lattices/README.md:46-58: `lake exe cache get`, `lake build`, `lake env lean scripts/PrintAxioms.lean`; fuller check `bash ../.github/scripts/comparator-check.sh` (Linux). README.md:13: lattices is verified only by a manual CI run at its own pins (.github/pins/lattices.env:1-11, SPLIT_JOBS=1, MANUAL_ONLY=1); CI step .github/workflows/lean-projects.yml:322-328.",
+  "deviations": [
+   "the repo checks all three lattices configs in one CI run (comparator-check.sh:61); only comparator-paper1.json is run here",
+   "comparator-check.sh:131-136 rejects configs whose permitted_axioms exceed the standard three and forces enable_nanoda=true; the shipped config already satisfies both, so pass 1 equals the repo's run",
+   "the runner always uses landrun 811cfff (same as the repo default)",
+   "nanoda: the repository pins https://github.com/ammkrn/nanoda_lib.git 0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929 (.github/pins/lattices.env:4-6 ('nanoda_lib 0.4.32')); pass 1 uses that build only if the shipped config enables nanoda; pass 2 uses ammkrn/nanoda_lib 7aa17cf6 as this batch specifies"
+  ],
+  "config_choice": "claim title = paper 1 'Galactic quasi-polynomial quantum algorithms for integral and module lattices' (lattices/README.md:13); comparator-paper1.json has challenge_module Challenge.Paper1, solution_module Solution.Paper1, 185 theorems QL.P01.* (main + further statements of paper 1), enable_nanoda=true",
+  "started_utc": "2026-12-02T23:19:02Z",
+  "finished_utc": "2026-12-03T00:59:26Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/jd3ec0e79xbda1402e71/repo; cd /home/jd3ec0e79xbda1402e71/repo; git remote add origin https://github.com/anthropics/formal-math.git; git fetch -q --depth 1 origin 487d55985d80f85f6b749248c513ec43eae38336; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 4.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "5ec34c1242937d627d76df85dc9b2304c0ac664a84392c1cdec5d96a5f936865"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 69.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "4f6dde8e4e098327267523f6dcaf758a46cf2c8844901c2095230142877fafec"
+   },
+   {
+    "n": 3,
+    "name": "copy-for-pass2",
+    "command": "cp -a /home/jd3ec0e79xbda1402e71/repo /home/jd3ec0e79xbda1402e71/repo-pass2",
+    "wall_s": 9.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-copy-for-pass2.log",
+    "log_sha256": "a4665e8c28dc3c1799672b2f3bd72002a346fdf84e7ae46db6c433d0f8ce98e7"
+   },
+   {
+    "n": 4,
+    "name": "pass1-0",
+    "command": "lake env /opt/chk1/bin/comparator-d03acab154/.lake/build/bin/comparator /home/jd3ec0e79xbda1402e71/repo/lattices/comparator-paper1.json",
+    "wall_s": 2937.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-pass1-0.log",
+    "log_sha256": "4bd8fb6eb8772b96fb4fc00436012749cd35aed307b75943cbc7e70fbd1f8ecf"
+   },
+   {
+    "n": 5,
+    "name": "pass2-0",
+    "command": "lake env /opt/chk1/bin/comparator-d03acab154/.lake/build/bin/comparator /home/jd3ec0e79xbda1402e71/tmp/pass2-0.json",
+    "wall_s": 2910.7,
+    "exit_code": 0,
+    "killed_by_runner": "stopped by the runner 5 s after the line 'Running Lean default kernel on solution.' (the remaining kernels of this pass are not waited for)",
+    "log": "steps/05-pass2-0.log",
+    "log_sha256": "50d8823977524a922717a6b6718b9fb278f881aae45e04b9875f9bc2a4ab07b6"
+   }
+  ],
+  "passes": [
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "accepts",
+      "line": "nanoda kernel accepts the solution"
+     },
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "nanoda",
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "48min 57.122s",
+     "CPU time consumed": "5h 53min 57.950s",
+     "Memory peak": "8.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 2937.1,
+    "killed_by_runner": null,
+    "phases": [
+     {
+      "t_utc": "2026-12-02T23:21:45Z",
+      "t_s": 1.0,
+      "line": "Building Challenge.Paper1"
+     },
+     {
+      "t_utc": "2026-12-02T23:22:26Z",
+      "t_s": 42.2,
+      "line": "Build completed successfully (4099 jobs)."
+     },
+     {
+      "t_utc": "2026-12-02T23:22:44Z",
+      "t_s": 60.3,
+      "line": "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QL.P01.theorem_1_1, QL.P01.theorem_1_4a, QL.P01.theorem_1_4b, QL.P01.theorem_1_4c, QL.P01.theorem_1_4d, QL.P01.corollary_1_5, QL.P01.remark_1_6b, QL.P01.theorem_A, QL.P01.gaussianOraclesExist, QL.P01.corollary_9_9, QL.P01.corollary_24_8, QL.P01.corollary_24_9, QL.P01.theorem_Ba, QL.P01.theorem_Bb, QL.P01.theorem_Bc, QL.P01.theorem_Bd, QL.P01.theorem_"
+     },
+     {
+      "t_utc": "2026-12-02T23:22:44Z",
+      "t_s": 60.3,
+      "line": "Building Solution.Paper1"
+     },
+     {
+      "t_utc": "2026-12-02T23:43:42Z",
+      "t_s": 1317.6,
+      "line": "Build completed successfully (8034 jobs)."
+     },
+     {
+      "t_utc": "2026-12-02T23:49:07Z",
+      "t_s": 1642.8,
+      "line": "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QL.P01.theorem_1_1, QL.P01.theorem_1_4a, QL.P01.theorem_1_4b, QL.P01.theorem_1_4c, QL.P01.theorem_1_4d, QL.P01.corollary_1_5, QL.P01.remark_1_6b, QL.P01.theorem_A, QL.P01.gaussianOraclesExist, QL.P01.corollary_9_9, QL.P01.corollary_24_8, QL.P01.corollary_24_9, QL.P01.theorem_Ba, QL.P01.theorem_Bb, QL.P01.theorem_Bc, QL.P01.theorem_Bd, QL.P01.theorem_"
+     },
+     {
+      "t_utc": "2026-12-02T23:49:07Z",
+      "t_s": 1642.8,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T00:10:41Z",
+      "t_s": 2937.1,
+      "line": "nanoda kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T00:10:41Z",
+      "t_s": 2937.1,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T00:10:41Z",
+      "t_s": 2937.1,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T00:10:41Z",
+      "t_s": 2937.1,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "comparator",
+      "pid": 59052,
+      "peak_rss_kb": 11575412
+     },
+     {
+      "comm": "lean4export",
+      "pid": 116277,
+      "peak_rss_kb": 11193920
+     },
+     {
+      "comm": "lean",
+      "pid": 116266,
+      "peak_rss_kb": 7842528
+     },
+     {
+      "comm": "lean",
+      "pid": 115544,
+      "peak_rss_kb": 7831264
+     },
+     {
+      "comm": "lean",
+      "pid": 115060,
+      "peak_rss_kb": 7711396
+     },
+     {
+      "comm": "lean",
+      "pid": 115869,
+      "peak_rss_kb": 7394344
+     },
+     {
+      "comm": "lean",
+      "pid": 115871,
+      "peak_rss_kb": 7386360
+     },
+     {
+      "comm": "lean",
+      "pid": 112150,
+      "peak_rss_kb": 7386276
+     },
+     {
+      "comm": "lean",
+      "pid": 114686,
+      "peak_rss_kb": 7353904
+     },
+     {
+      "comm": "lean",
+      "pid": 113742,
+      "peak_rss_kb": 7276956
+     },
+     {
+      "comm": "lean",
+      "pid": 113766,
+      "peak_rss_kb": 7248044
+     },
+     {
+      "comm": "lean",
+      "pid": 112621,
+      "peak_rss_kb": 6867216
+     }
+    ],
+    "process_exit_status": [
+     "lean pid=59132 ppid=59063 started=2026-12-02T23:21:46Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9895936",
+     "lean pid=59191 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16220160",
+     "iou-sqp-59196 pid=59196 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13901824",
+     "lean pid=59204 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14028800",
+     "lean pid=59175 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11853824",
+     "iou-sqp-59193 pid=59193 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13996032",
+     "iou-sqp-59162 pid=59162 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.8 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16044032",
+     "lean pid=59209 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16236544",
+     "iou-sqp-59173 pid=59173 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11812864",
+     "lean pid=59280 ppid=59063 started=2026-12-02T23:21:48Z elapsed_s=0.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12124160",
+     "lean pid=59214 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11780096",
+     "lean pid=59236 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14249984",
+     "lean pid=59229 ppid=59063 started=2026-12-02T23:21:48Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12009472",
+     "lean pid=59243 ppid=59063 started=2026-12-02T23:21:48Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12849152",
+     "lean pid=59168 ppid=59063 started=2026-12-02T23:21:47Z elapsed_s=2.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=23281664",
+     "lean pid=59457 ppid=59063 started=2026-12-02T23:21:49Z elapsed_s=1.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14311424",
+     "lean pid=59156 ppid=59063 started=2026-12-02T23:21:46Z elapsed_s=4.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15065088",
+     "lean pid=59587 ppid=59063 started=2026-12-02T23:21:51Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12701696",
+     "lean pid=59592 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=1.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=10473472",
+     "lean pid=59526 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12021760",
+     "lean pid=59505 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15601664",
+     "lean pid=59530 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16302080",
+     "lean pid=59548 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13295616",
+     "lean pid=59573 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16596992",
+     "lean pid=59618 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=1.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15482880",
+     "lean pid=59544 ppid=59063 started=2026-12-02T23:21:50Z elapsed_s=2.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=22167552",
+     "lean pid=59435 ppid=59063 started=2026-12-02T23:21:49Z elapsed_s=4.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=18841600",
+     "iou-sqp-59759 pid=59759 ppid=59063 started=2026-12-02T23:21:53Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12701696",
+     "lean pid=59757 ppid=59063 started=2026-12-02T23:21:52Z elapsed_s=1.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11587584",
+     "lean pid=59765 ppid=59063 started=2026-12-02T23:21:52Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14983168",
+     "lean pid=59779 ppid=59063 started=2026-12-02T23:21:52Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13955072",
+     "lean pid=59781 ppid=59063 started=2026-12-02T23:21:52Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12840960",
+     "lean pid=59785 ppid=59063 started=2026-12-02T23:21:52Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12840960",
+     "lean pid=59773 ppid=59063 started=2026-12-02T23:21:52Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14311424",
+     "lean pid=59900 ppid=59063 started=2026-12-02T23:21:53Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=18448384",
+     "lean pid=59852 ppid=59063 started=2026-12-02T23:21:53Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14385152",
+     "lean pid=59843 ppid=59063 started=2026-12-02T23:21:53Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14385152",
+     "lean pid=59855 ppid=59063 started=2026-12-02T23:21:53Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13316096",
+     "lean pid=59936 ppid=59063 started=2026-12-02T23:21:53Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11726848",
+     "lean pid=59836 ppid=59063 started=2026-12-02T23:21:53Z elapsed_s=1.7 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14385152"
+    ],
+    "command": "lake env /opt/chk1/bin/comparator-d03acab154/.lake/build/bin/comparator /home/jd3ec0e79xbda1402e71/repo/lattices/comparator-paper1.json",
+    "log": "steps/04-pass1-0.log",
+    "log_sha256": "4bd8fb6eb8772b96fb4fc00436012749cd35aed307b75943cbc7e70fbd1f8ecf",
+    "config_used": "comparator-paper1.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": true,
+    "external_kernels_in_config": null,
+    "config_sha256": "72b845a02476e67f2e80c8adc7a3f55c6d952b5393da983097406d3cc795bdc3",
+    "challenge_file": "lattices/Challenge/Paper1.lean",
+    "challenge_sha256": "8721154260b4327419482a9bdf924b6c2c267355e1e2dd28b53a660f75838f43",
+    "solution_file": "lattices/Solution/Paper1.lean",
+    "solution_sha256": "f10ddc147895600032eb3b7be43829eefe8798fb286e2d3c80af2ecadcef39f9"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "accepts",
+      "line": "nanoda kernel accepts the solution"
+     },
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "nanoda",
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "48min 30.634s",
+     "CPU time consumed": "5h 53min 31.606s",
+     "Memory peak": "8.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 2910.7,
+    "killed_by_runner": "stopped by the runner 5 s after the line 'Running Lean default kernel on solution.' (the remaining kernels of this pass are not waited for)",
+    "phases": [
+     {
+      "t_utc": "2026-12-03T00:10:44Z",
+      "t_s": 2.3,
+      "line": "Building Challenge.Paper1"
+     },
+     {
+      "t_utc": "2026-12-03T00:11:25Z",
+      "t_s": 43.5,
+      "line": "Build completed successfully (4099 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T00:11:43Z",
+      "t_s": 61.7,
+      "line": "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QL.P01.theorem_1_1, QL.P01.theorem_1_4a, QL.P01.theorem_1_4b, QL.P01.theorem_1_4c, QL.P01.theorem_1_4d, QL.P01.corollary_1_5, QL.P01.remark_1_6b, QL.P01.theorem_A, QL.P01.gaussianOraclesExist, QL.P01.corollary_9_9, QL.P01.corollary_24_8, QL.P01.corollary_24_9, QL.P01.theorem_Ba, QL.P01.theorem_Bb, QL.P01.theorem_Bc, QL.P01.theorem_Bd, QL.P01.theorem_"
+     },
+     {
+      "t_utc": "2026-12-03T00:11:43Z",
+      "t_s": 61.7,
+      "line": "Building Solution.Paper1"
+     },
+     {
+      "t_utc": "2026-12-03T00:32:35Z",
+      "t_s": 1313.7,
+      "line": "Build completed successfully (8034 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T00:38:01Z",
+      "t_s": 1639.4,
+      "line": "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, QL.P01.theorem_1_1, QL.P01.theorem_1_4a, QL.P01.theorem_1_4b, QL.P01.theorem_1_4c, QL.P01.theorem_1_4d, QL.P01.corollary_1_5, QL.P01.remark_1_6b, QL.P01.theorem_A, QL.P01.gaussianOraclesExist, QL.P01.corollary_9_9, QL.P01.corollary_24_8, QL.P01.corollary_24_9, QL.P01.theorem_Ba, QL.P01.theorem_Bb, QL.P01.theorem_Bc, QL.P01.theorem_Bd, QL.P01.theorem_"
+     },
+     {
+      "t_utc": "2026-12-03T00:38:01Z",
+      "t_s": 1639.4,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T00:59:12Z",
+      "t_s": 2910.6,
+      "line": "nanoda kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T00:59:12Z",
+      "t_s": 2910.6,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T00:59:12Z",
+      "t_s": 2910.6,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T00:59:12Z",
+      "t_s": 2910.6,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "comparator",
+      "pid": 117892,
+      "peak_rss_kb": 11575420
+     },
+     {
+      "comm": "lean4export",
+      "pid": 175190,
+      "peak_rss_kb": 11025352
+     },
+     {
+      "comm": "lean",
+      "pid": 174378,
+      "peak_rss_kb": 7645960
+     },
+     {
+      "comm": "lean",
+      "pid": 175179,
+      "peak_rss_kb": 7599008
+     },
+     {
+      "comm": "lean",
+      "pid": 173846,
+      "peak_rss_kb": 7520480
+     },
+     {
+      "comm": "lean",
+      "pid": 170960,
+      "peak_rss_kb": 7276660
+     },
+     {
+      "comm": "lean",
+      "pid": 174734,
+      "peak_rss_kb": 7191976
+     },
+     {
+      "comm": "lean",
+      "pid": 174736,
+      "peak_rss_kb": 7174660
+     },
+     {
+      "comm": "lean",
+      "pid": 173187,
+      "peak_rss_kb": 7164572
+     },
+     {
+      "comm": "lean",
+      "pid": 172373,
+      "peak_rss_kb": 7084620
+     },
+     {
+      "comm": "lean",
+      "pid": 172336,
+      "peak_rss_kb": 7081940
+     },
+     {
+      "comm": "lean",
+      "pid": 171445,
+      "peak_rss_kb": 6664144
+     }
+    ],
+    "process_exit_status": [
+     "git pid=117874 ppid=117824 started=2026-12-03T00:10:43Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=10528",
+     "lean pid=117986 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=10387456",
+     "lean pid=118027 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13787136",
+     "lean pid=118031 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11767808",
+     "lean pid=118046 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=10559488",
+     "iou-sqp-118002 pid=118002 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.7 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14929920",
+     "lean pid=118015 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11853824",
+     "lean pid=118033 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13991936",
+     "lean pid=118040 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=10686464",
+     "lean pid=118013 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16269312",
+     "lean pid=118037 ppid=117903 started=2026-12-03T00:10:45Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15122432",
+     "lean pid=118055 ppid=117903 started=2026-12-03T00:10:46Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12894208",
+     "lean pid=118223 ppid=117903 started=2026-12-03T00:10:46Z elapsed_s=1.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11587584",
+     "lean pid=118168 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14049280",
+     "lean pid=118242 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14929920",
+     "lean pid=118218 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11587584",
+     "lean pid=118222 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12701696",
+     "lean pid=118008 ppid=117903 started=2026-12-03T00:10:46Z elapsed_s=2.7 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=23281664",
+     "lean pid=118214 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16044032",
+     "lean pid=118257 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13996032",
+     "lean pid=118261 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=17383424",
+     "lean pid=118288 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11751424",
+     "lean pid=118294 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13979648",
+     "lean pid=118282 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15425536",
+     "lean pid=117996 ppid=117903 started=2026-12-03T00:10:46Z elapsed_s=4.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13950976",
+     "lean pid=118308 ppid=117903 started=2026-12-03T00:10:48Z elapsed_s=1.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15425536",
+     "lean pid=118389 ppid=117903 started=2026-12-03T00:10:48Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14413824",
+     "lean pid=118437 ppid=117903 started=2026-12-03T00:10:48Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=14045184",
+     "iou-sqp-118410 pid=118410 ppid=117903 started=2026-12-03T00:10:48Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15482880",
+     "lean pid=118491 ppid=117903 started=2026-12-03T00:10:49Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12701696",
+     "lean pid=118387 ppid=117903 started=2026-12-03T00:10:48Z elapsed_s=2.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=23281664",
+     "lean pid=118484 ppid=117903 started=2026-12-03T00:10:49Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12840960",
+     "lean pid=118478 ppid=117903 started=2026-12-03T00:10:49Z elapsed_s=1.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=18411520",
+     "iou-sqp-118472 pid=118472 ppid=117903 started=2026-12-03T00:10:49Z elapsed_s=1.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15482880",
+     "lean pid=118266 ppid=117903 started=2026-12-03T00:10:47Z elapsed_s=4.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=18841600",
+     "lean pid=118599 ppid=117903 started=2026-12-03T00:10:50Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=16539648",
+     "iou-sqp-118663 pid=118663 ppid=117903 started=2026-12-03T00:10:51Z elapsed_s=1.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=18448384",
+     "iou-sqp-118693 pid=118693 ppid=117903 started=2026-12-03T00:10:51Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15499264",
+     "lean pid=118634 ppid=117903 started=2026-12-03T00:10:50Z elapsed_s=2.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=17715200",
+     "lean pid=118677 ppid=117903 started=2026-12-03T00:10:51Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11042816"
+    ],
+    "command": "lake env /opt/chk1/bin/comparator-d03acab154/.lake/build/bin/comparator /home/jd3ec0e79xbda1402e71/tmp/pass2-0.json",
+    "log": "steps/05-pass2-0.log",
+    "log_sha256": "50d8823977524a922717a6b6718b9fb278f881aae45e04b9875f9bc2a4ab07b6",
+    "config_used": "tmp/pass2-0.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "Challenge.Paper1",
+     "solution_module": "Solution.Paper1",
+     "theorem_names": [
+      "QL.P01.theorem_1_1",
+      "QL.P01.theorem_1_4a",
+      "QL.P01.theorem_1_4b",
+      "QL.P01.theorem_1_4c",
+      "QL.P01.theorem_1_4d",
+      "QL.P01.corollary_1_5",
+      "QL.P01.remark_1_6b",
+      "QL.P01.theorem_A",
+      "QL.P01.gaussianOraclesExist",
+      "QL.P01.corollary_9_9",
+      "QL.P01.corollary_24_8",
+      "QL.P01.corollary_24_9",
+      "QL.P01.theorem_Ba",
+      "QL.P01.theorem_Bb",
+      "QL.P01.theorem_Bc",
+      "QL.P01.theorem_Bd",
+      "QL.P01.theorem_9_1",
+      "QL.P01.theorem_C",
+      "QL.P01.theorem_C_invertible",
+      "QL.P01.theorem_Da",
+      "QL.P01.theorem_Db",
+      "QL.P01.theorem_D_NTRU",
+      "QL.P01.abstract_smallRanks",
+      "QL.P01.abstract_allNoiseRates",
+      "QL.P01.abstract_densestSubmodule",
+      "QL.P01.abstract_moduleLWE",
+      "QL.P01.abstract_moduleSIS",
+      "QL.P01.theorem_10_1",
+      "QL.P01.corollary_11_4c",
+      "QL.P01.exists_filtrationOracle",
+      "QL.P01.statement_listDecoding",
+      "QL.P01.corollary_12_2",
+      "QL.P01.proposition_13_5a",
+      "QL.P01.proposition_13_5b",
+      "QL.P01.theorem_14_1",
+      "QL.P01.theorem_25_1a",
+      "QL.P01.theorem_25_1b",
+      "QL.P01.corollary_15_14",
+      "QL.P01.remark_24_10a",
+      "QL.P01.corollary_25_17",
+      "QL.P01.theorem_26_1a",
+      "QL.P01.theorem_26_1b",
+      "QL.P01.elementaryGatesExist",
+      "QL.P01.theorem_26_3",
+      "QL.P01.abstract_ideals",
+      "QL.P01.proposition_30_5",
+      "QL.P01.proposition_30_6",
+      "QL.P01.theorem_31_1",
+      "QL.P01.theorem_31_2a",
+      "QL.P01.theorem_31_2b",
+      "QL.P01.theorem_31_4",
+      "QL.P01.theorem_31_5",
+      "QL.P01.abstract_moduleIsometries",
+      "QL.P01.corollary_39_8",
+      "QL.P01.theorem_31_7a",
+      "QL.P01.theorem_31_7b",
+      "QL.P01.theorem_31_7c",
+      "QL.P01.barnesWallLatticesExist",
+      "QL.P01.abstract_barnesWall",
+      "QL.P01.theorem_38_3a",
+      "QL.P01.theorem_38_3b",
+      "QL.P01.theorem_38_3c",
+      "QL.P01.theorem_38_3d",
+      "QL.P01.corollary_38_4",
+      "QL.P01.theorem_38_5",
+      "QL.P01.abstract_lowerBoundsFail",
+      "QL.P01.statement_smallerBounds",
+      "QL.P01.theorem_40_3a",
+      "QL.P01.theorem_40_3b",
+      "QL.P01.theorem_40_3c",
+      "QL.P01.proposition_42_1",
+      "QL.P01.corollary_42_4",
+      "QL.P01.corollary_42_6a",
+      "QL.Minimal.rotation",
+      "QL.Minimal.unitVectorsFromGram",
+      "QL.Minimal.moduleSIS_exists",
+      "QL.Minimal.ModuleLWEGeneral.allRanks",
+      "QL.Minimal.moduleLWE_exists",
+      "QL.Minimal.MLDSALike.keyRecoveryInFamilies",
+      "QL.Minimal.MLKEMLike.keyRecoveryInFamilies",
+      "QL.Minimal.MLKEMLike.messageRecoveryInFamilies",
+      "QL.P01.proposition_2_1",
+      "QL.P01.proposition_2_3",
+      "QL.P01.theorem_3_5",
+      "QL.P01.proposition_3_8",
+      "QL.P01.theorem_4_11",
+      "QL.P01.theorem_5_2",
+      "QL.P01.proposition_6_3",
+      "QL.P01.proposition_7_3",
+      "QL.P01.proposition_7_4",
+      "QL.P01.proposition_7_5",
+      "QL.P01.section_1_4_iterativeStep",
+      "QL.P01.statement_countedQubits",
+      "QL.P01.theorem_10_1_detailed",
+      "QL.P01.theorem_10_7",
+      "QL.P01.corollary_10_8",
+      "QL.P01.equation_11_1",
+      "QL.P01.proposition_11_11",
+      "QL.P01.proposition_12_7",
+      "QL.P01.corollary_9_9_detailed",
+      "QL.P01.corollary_24_8_detailed",
+      "QL.P01.corollary_9_11",
+      "QL.P01.theorem_11_14",
+      "QL.P01.corollary_11_15",
+      "QL.P01.corollary_11_17",
+      "QL.P01.theorem_Ba_detailed",
+      "QL.P01.corollary_12_2_detailed",
+      "QL.P01.theorem_C_detailed",
+      "QL.P01.remark_9_2_inequalities",
+      "QL.P01.remark_9_2_probability",
+      "QL.P01.corollary_12_10",
+      "QL.P01.lemma_12_13",
+      "QL.P01.statement_parameterFamilies",
+      "QL.P01.statement_parameterSets",
+      "QL.P01.statement_familiesBeyondNormalForm",
+      "QL.P01.corollary_13_2a",
+      "QL.P01.corollary_13_2b",
+      "QL.P01.proposition_13_5a_detailed",
+      "QL.P01.corollary_13_6",
+      "QL.P01.corollary_13_6c",
+      "QL.P01.corollary_13_8",
+      "QL.P01.theorem_Db_detailed",
+      "QL.P01.theorem_D_NTRU_detailed",
+      "QL.P01.abstract_moduleSIS_detailed",
+      "QL.P01.statement_afterEveryHistory",
+      "QL.P01.corollary_10_8_terms",
+      "QL.P01.statement_flagSpace",
+      "QL.P01.theorem_15_12",
+      "QL.P01.proposition_16_6",
+      "QL.P01.theorem_17_16",
+      "QL.P01.theorem_20_16",
+      "QL.P01.theorem_21_2a",
+      "QL.P01.theorem_21_2b",
+      "QL.P01.theorem_21_2c",
+      "QL.P01.proposition_21_14",
+      "QL.P01.theorem_22_4",
+      "QL.P01.proposition_23_5",
+      "QL.P01.theorem_24_5",
+      "QL.P01.remark_24_10b",
+      "QL.P01.theorem_25_1a_detailed",
+      "QL.P01.statement_after_26_1",
+      "QL.P01.theorem_26_1b_detailed",
+      "QL.P01.theorem_38_3c_detailed",
+      "QL.P01.remark_26_4",
+      "QL.P01.abstract_ideals_detailed",
+      "QL.P01.remark_26_4_fields",
+      "QL.P01.remark_26_4b",
+      "QL.P01.remark_26_4d",
+      "QL.P01.remark_26_4_samples",
+      "QL.P01.remark_26_4_widths",
+      "QL.P01.abstract_moduleIsometries_detailed",
+      "QL.P01.abstract_barnesWall_detailed",
+      "QL.P01.abstract_conjecturesImplyBounds",
+      "QL.P01.statement_searchBoundFails",
+      "QL.P01.statement_distinguishingBoundFails",
+      "QL.P01.statement_randomCodes",
+      "QL.P01.statement_invariantsAreGenus",
+      "QL.P01.statement_leastScale",
+      "QL.P01.theorem_32_16",
+      "QL.P01.theorem_32_16_applications",
+      "QL.P01.theorem_33_2",
+      "QL.P01.theorem_33_7",
+      "QL.P01.lemma_A_1",
+      "QL.P01.theorem_34_3",
+      "QL.P01.proposition_35_3",
+      "QL.P01.proposition_35_3_automorphisms",
+      "QL.P01.theorem_36_3",
+      "QL.P01.corollary_36_5",
+      "QL.P01.theorem_37_13",
+      "QL.P01.theorem_37_13_applications",
+      "QL.P01.theorem_37_14",
+      "QL.P01.proposition_38_1a",
+      "QL.P01.proposition_38_1b",
+      "QL.P01.proposition_38_2a",
+      "QL.P01.proposition_38_2b",
+      "QL.P01.proposition_38_2c",
+      "QL.P01.proposition_39_3",
+      "QL.P01.theorem_39_6",
+      "QL.P01.theorem_41_3a",
+      "QL.P01.theorem_41_3b",
+      "QL.P01.corollary_41_6",
+      "QL.P01.remark_42_2",
+      "QL.P01.corollary_42_6b",
+      "QL.Minimal.IntegralLattice.unitVectors",
+      "QL.Minimal.IntegralLattice.summands"
+     ],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "a839a73c9f8ff744cc83658e6e3c00f8b0974d6a849f608ab4a54c324f332797"
+   }
+  ],
+  "build": {
+   "outcome": "built",
+   "how": "the builds Comparator runs in its sandbox in pass 1 (no `lake build` before Comparator, see deviations)"
+  },
+  "axioms": null,
+  "notes": [
+   "lattices/.lean = 49.2 MB (proof/ 47.95 MB); lattices/README.md:56: build a little over an hour on 12 cores, 12 GB RAM, 21 GB disk; lattices.env:10: the whole Comparator check (all three configs) takes three to four hours",
+   "optional, not chosen: comparator-papers2to4.json (papers 2-4, 137 theorems) and comparator-machine.json (63 theorems on the machine model, Challenge.Machine); add machine.json if the run should also cover the machine-model sanity theorems",
+   "candidate for a long time limit; the repo's own CI splits build and each config into separate jobs because together they approach the 6 h job limit (lattices.env:7-8)"
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 28800,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "55ec17b3b10e6b46399cfb76c1f225a818bf363845a4f3d38b2a19fbee52c9eb",
+  "box": {
+   "itype": "r7g.4xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 16,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+   "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+  },
+  "isolation": {
+   "user": "jd3ec0e79xbda1402e71",
+   "uid": 20000,
+   "id_output": "uid=20000(jd3ec0e79xbda1402e71) gid=20000(jd3ec0e79xbda1402e71) groups=20000(jd3ec0e79xbda1402e71)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "487d55985d80f85f6b749248c513ec43eae38336",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "lean_version": "Lean (version 4.34.1, aarch64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "tools": {
+   "nanoda_pass2": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+    "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6"
+   },
+   "comparator": {
+    "repo": "https://github.com/leanprover/comparator.git",
+    "commit": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+    "tag": null,
+    "binary": "/opt/chk1/bin/comparator-d03acab154/.lake/build/bin/comparator",
+    "sha256": "33e3a03de3c869f76245d27c0ef2a533d8b53ad383f1f4a340268715506ca60d",
+    "built_with_toolchain": "leanprover/lean4:v4.34.0",
+    "built_with_lean": "Lean (version 4.34.0, aarch64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "source_of_pin": "the repository's own pin: .github/pins/lattices.env:2-3 ('leanprover/comparator v4.34.0'), read by .github/scripts/read-pins.sh"
+   },
+   "lean4export": {
+    "repo": "https://github.com/leanprover/lean4export.git",
+    "commit": "076e8e57707e813375e8f9da8bf989799ace9680",
+    "tag": "v4.34.0",
+    "binary": "/opt/chk1/bin/lean4export-076e8e5770-v4.34.1/.lake/build/bin/lean4export",
+    "sha256": "cf5d18bcb62e92bf3446a7f88c1d709dae77ba2ddca9cd049dfd46e94e84904f",
+    "built_with_toolchain": "leanprover/lean4:v4.34.1",
+    "own_toolchain_file": "leanprover/lean4:v4.34.0",
+    "source_of_pin": "the repository's own pin: comparator-check.sh:43-58 and 92-99: lean4export at the release tag named after the toolchain; a stable patch release without its own tag falls back to the vX.Y.0 tag, built with the project's toolchain; lean4export_tags.json has no v4.34.1"
+   },
+   "landrun": {
+    "commit": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "binary": "/opt/chk1/bin/landrun-811cfff",
+    "sha256": "6c8f25b9533b09e3f290bd3c3b12d273009a7a4f3e7af70bda77b6dfdc23eba5",
+    "why": "the repository's pin: .github/scripts/comparator-check.sh:32 default (not overridden in lattices.env)"
+   },
+   "nanoda_pass1": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "stated_as": "0da9f98feadd3a0a2ef4b3dbcf52a298a6fef929",
+    "source": "the repository's own pin: .github/pins/lattices.env:4-6 ('nanoda_lib 0.4.32')",
+    "binary": "/opt/chk1/bin/nanoda_bin-0da9f98f",
+    "sha256": "725dcbd5c010f7f64e911b85f02d2220f753b8a280dd9bac55df7ab348e87bed",
+    "note": "used only if the shipped config enables nanoda"
+   }
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 69.2,
+   "log": "steps/02-cache-get.log"
+  },
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "e9fa4710b84977dee6232db97882860a1881c64f9d4adb3ba1e71daf1a0bfa50",
+   "steps/05-pass2-0.log": "50d8823977524a922717a6b6718b9fb278f881aae45e04b9875f9bc2a4ab07b6",
+   "steps/02-cache-get.log": "4f6dde8e4e098327267523f6dcaf758a46cf2c8844901c2095230142877fafec",
+   "steps/04-pass1-0.log": "4bd8fb6eb8772b96fb4fc00436012749cd35aed307b75943cbc7e70fbd1f8ecf",
+   "steps/01-clone.log": "5ec34c1242937d627d76df85dc9b2304c0ac664a84392c1cdec5d96a5f936865",
+   "steps/02-cache-get.json": "4a79bcb0b7c7c55c0bf2d9591a776e0f037194c7386bd8df322092cf2edab62c",
+   "steps/03-copy-for-pass2.log": "a4665e8c28dc3c1799672b2f3bd72002a346fdf84e7ae46db6c433d0f8ce98e7",
+   "steps/03-copy-for-pass2.json": "5af220d7bd0f2b27d6c7f9ee1211c8df1196c953df97b6324ed2f67e2024b3e6",
+   "steps/04-pass1-0.json": "2b91a7fe64a949e9e9081699a0c394e7ef96b485abc1847abaaf2ae7ca876fd0",
+   "steps/01-clone.json": "ff656c747ae6452eea49fc1d6f00cbbe53dbaa39ae52817d1e3acbdcd5aa3469",
+   "steps/05-pass2-0.json": "7894a21c093229053829739342f55093eb428526d0cc518331e24be4bdefff74"
+  },
+  "_path": "ctl_copy/out/d3ec0e79.a1"
+ }
+}

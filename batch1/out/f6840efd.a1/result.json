@@ -1,0 +1,355 @@
+{
+ "schema": "papex-chk1-result/v1",
+ "claim_id": "f6840efd",
+ "attempt": 1,
+ "kind": "claim",
+ "title": "Ten Advances: Connes\u2019s rigidity conjecture",
+ "claim_url": "https://github.com/openai/ten-proofs/blob/main/ConnesRigidity.lean",
+ "statement_path": null,
+ "cls": "A",
+ "recipe": "standalone-comparator",
+ "repo": "openai/ten-proofs",
+ "commit_requested": "94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6",
+ "project_dir": ".",
+ "repo_instructions": "README.md:44-64 (`lake exe cache get`, `lake build All`, Comparator instructions in ComparatorChallenges/README.md); ComparatorChallenges/README.md:3-12: install landrun, lean4export and nanoda_bin on PATH, then from the repo root `lake exe cache get` and `lake exe comparator ComparatorChallenges/<challenge>.json`. No CI workflow.",
+ "deviations": [
+  "the repo runs Comparator as `lake exe comparator` (the Comparator Lake dependency at v4.32.0 = 07bc4ea4, built with the project toolchain); the runner builds the same commit 07bc4ea4 standalone with its own lean-toolchain and calls it as `lake env COMPARATOR CFG`",
+  "the repo pins no nanoda and no landrun: pass 1 uses nanoda 7aa17cf6 (the shipped config already has enable_nanoda=true), so pass 2 repeats pass 1 with the same nanoda; landrun is 5ed4a3db (tools.landrun.why)"
+ ],
+ "config_choice": "claim 'Connes's rigidity conjecture' (README.md:20-22); E_ConnesRigidity.json: solution ConnesRigidity, theorems ConnesRigidity.exists_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors and exists_infinite_pairwise_...",
+ "started_utc": "2026-12-02T22:32:08Z",
+ "finished_utc": "2026-12-02T22:53:46Z",
+ "steps": [
+  {
+   "n": 1,
+   "name": "clone",
+   "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/jf6840efdxabfabb4545/repo; cd /home/jf6840efdxabfabb4545/repo; git remote add origin https://github.com/openai/ten-proofs.git; git fetch -q --depth 1 origin 94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+   "wall_s": 1.3,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/01-clone.log",
+   "log_sha256": "93d9cb97caf4aae6edbfe467dac85c3e645ab4f13dee0e159401ff685454711d"
+  },
+  {
+   "n": 2,
+   "name": "cache-get",
+   "command": "lake exe cache get",
+   "wall_s": 93.9,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/02-cache-get.log",
+   "log_sha256": "a6a22a665ec1ae96ad09953a6520a5bcb9c9a2ff2bd609ed8caf35520a552ebc"
+  },
+  {
+   "n": 3,
+   "name": "copy-for-pass2",
+   "command": "cp -a /home/jf6840efdxabfabb4545/repo /home/jf6840efdxabfabb4545/repo-pass2",
+   "wall_s": 38.5,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/03-copy-for-pass2.log",
+   "log_sha256": "dc49360566ddc0513abf3b03c67bacd2f6ade71d82f7b23eb96a4e9c5700eb12"
+  },
+  {
+   "n": 4,
+   "name": "pass1-0",
+   "command": "lake env /opt/chk1/bin/comparator-07bc4ea40f/.lake/build/bin/comparator /home/jf6840efdxabfabb4545/repo/ComparatorChallenges/E_ConnesRigidity.json",
+   "wall_s": 1154.6,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/04-pass1-0.log",
+   "log_sha256": "4640dd6d36fcaa99d48264e304ea280e7518b817a463d7c0ba1288b3c8720046"
+  }
+ ],
+ "passes": [
+  {
+   "build": "built",
+   "build_failure_line": null,
+   "statement_match": "pass",
+   "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+   "axiom_check": "pass",
+   "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+   "kernels": {
+    "nanoda": {
+     "outcome": "accepts",
+     "line": "Nanoda kernel accepts the solution"
+    },
+    "Lean default": {
+     "outcome": "accepts",
+     "line": "Lean default kernel accepts the solution"
+    }
+   },
+   "kernel_order": [
+    "nanoda",
+    "Lean default"
+   ],
+   "okay_lines": 1,
+   "exit_code": 0,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "19min 14.579s",
+    "CPU time consumed": "29min 27.229s",
+    "Memory peak": "6.4M",
+    "Memory swap peak": "0B"
+   },
+   "wall_s": 1154.6,
+   "killed_by_runner": null,
+   "phases": [
+    {
+     "t_utc": "2026-12-02T22:34:24Z",
+     "t_s": 0.9,
+     "line": "Building ComparatorChallenges.E_ConnesRigidity"
+    },
+    {
+     "t_utc": "2026-12-02T22:35:04Z",
+     "t_s": 41.3,
+     "line": "Build completed successfully (8655 jobs)."
+    },
+    {
+     "t_utc": "2026-12-02T22:35:15Z",
+     "t_s": 52.0,
+     "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, ConnesRigidity.exists_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors, ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Na"
+    },
+    {
+     "t_utc": "2026-12-02T22:35:15Z",
+     "t_s": 52.0,
+     "line": "Building ConnesRigidity"
+    },
+    {
+     "t_utc": "2026-12-02T22:45:17Z",
+     "t_s": 653.8,
+     "line": "Build completed successfully (8656 jobs)."
+    },
+    {
+     "t_utc": "2026-12-02T22:53:37Z",
+     "t_s": 1154.5,
+     "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, ConnesRigidity.exists_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors, ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Na"
+    },
+    {
+     "t_utc": "2026-12-02T22:53:37Z",
+     "t_s": 1154.5,
+     "line": "Running nanoda kernel on solution"
+    },
+    {
+     "t_utc": "2026-12-02T22:53:37Z",
+     "t_s": 1154.5,
+     "line": "Nanoda kernel accepts the solution"
+    },
+    {
+     "t_utc": "2026-12-02T22:53:37Z",
+     "t_s": 1154.5,
+     "line": "Running Lean default kernel on solution."
+    },
+    {
+     "t_utc": "2026-12-02T22:53:37Z",
+     "t_s": 1154.5,
+     "line": "Lean default kernel accepts the solution"
+    },
+    {
+     "t_utc": "2026-12-02T22:53:37Z",
+     "t_s": 1154.5,
+     "line": "Your solution is okay!"
+    }
+   ],
+   "exports": [],
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 112046,
+     "peak_rss_kb": 11177120
+    },
+    {
+     "comm": "lean4export",
+     "pid": 112650,
+     "peak_rss_kb": 7286160
+    },
+    {
+     "comm": "lean",
+     "pid": 111764,
+     "peak_rss_kb": 7098724
+    },
+    {
+     "comm": "lean4export",
+     "pid": 111778,
+     "peak_rss_kb": 6886084
+    },
+    {
+     "comm": "comparator",
+     "pid": 111680,
+     "peak_rss_kb": 4799768
+    },
+    {
+     "comm": "lake",
+     "pid": 111972,
+     "peak_rss_kb": 947628
+    },
+    {
+     "comm": "lake",
+     "pid": 111690,
+     "peak_rss_kb": 943708
+    },
+    {
+     "comm": "lake",
+     "pid": 111623,
+     "peak_rss_kb": 801492
+    },
+    {
+     "comm": "nanoda_bin-7aa1",
+     "pid": 112667,
+     "peak_rss_kb": 692360
+    },
+    {
+     "comm": "landrun-5ed4a3d",
+     "pid": 111972,
+     "peak_rss_kb": 88844
+    }
+   ],
+   "process_exit_status": [
+    "lean pid=111764 ppid=111690 started=2026-12-02T22:34:29Z elapsed_s=35.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=17477632",
+    "lake pid=111690 ppid=111680 started=2026-12-02T22:34:24Z elapsed_s=40.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3912704",
+    "lean4export pid=111778 ppid=111680 started=2026-12-02T22:35:05Z elapsed_s=10.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12185600",
+    "lean pid=112046 ppid=111972 started=2026-12-02T22:35:19Z elapsed_s=597.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=28499968",
+    "lake pid=111972 ppid=111680 started=2026-12-02T22:35:16Z elapsed_s=601.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3912704",
+    "lean4export pid=112650 ppid=111680 started=2026-12-02T22:45:17Z elapsed_s=34.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=12242944",
+    "nanoda_bin-7aa1 pid=112667 ppid=111680 started=2026-12-02T22:46:21Z elapsed_s=137.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=138432",
+    "comparator pid=111680 ppid=111623 started=2026-12-02T22:34:24Z elapsed_s=1153.7 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=15237120",
+    "lake pid=111623 ppid=1 started=2026-12-02T22:34:23Z elapsed_s=1154.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3322880"
+   ],
+   "command": "lake env /opt/chk1/bin/comparator-07bc4ea40f/.lake/build/bin/comparator /home/jf6840efdxabfabb4545/repo/ComparatorChallenges/E_ConnesRigidity.json",
+   "log": "steps/04-pass1-0.log",
+   "log_sha256": "4640dd6d36fcaa99d48264e304ea280e7518b817a463d7c0ba1288b3c8720046",
+   "config_used": "ComparatorChallenges/E_ConnesRigidity.json",
+   "label": "pass1: config as shipped",
+   "pass_no": 1,
+   "enable_nanoda_in_config": true,
+   "external_kernels_in_config": null,
+   "config_sha256": "ca2bdd2752cc9839a63d8d5217408c1ae934eb0c93dc241580a18bf16fd36f6c",
+   "challenge_file": "ComparatorChallenges/E_ConnesRigidity.lean",
+   "challenge_sha256": "e03bbc49c0576b35dee3dcd527853567abe49ac2522fdb0c450b6a1aa0ec0a90",
+   "solution_file": "ConnesRigidity.lean",
+   "solution_sha256": "31f6c419f341ee6aa5b03bc15800a9d8ee2c654c344aab90bdef0639353ccc91"
+  },
+  {
+   "label": "pass2: not run separately: the shipped config already enables nanoda and pass 1 ran ammkrn/nanoda_lib 7aa17cf6, so a second pass would repeat pass 1; the nanoda cell is pass 1's",
+   "pass_no": 2,
+   "config": "ComparatorChallenges/E_ConnesRigidity.json",
+   "same_as_pass1": true,
+   "kernels": {
+    "nanoda": {
+     "outcome": "accepts",
+     "line": "Nanoda kernel accepts the solution"
+    }
+   }
+  }
+ ],
+ "build": {
+  "outcome": "built",
+  "how": "the builds Comparator runs in its sandbox in pass 1 (no `lake build` before Comparator, see deviations)"
+ },
+ "axioms": null,
+ "notes": [
+  "repo total 21.6 MB of .lean in single-file modules; Comparator builds only this config's challenge module and its solution module (plus Mathlib from the cache)",
+  "ConnesRigidity.lean = 1.45 MB, one module"
+ ],
+ "limits_s": {
+  "clone": 1800,
+  "cache": 3600,
+  "build": 21600,
+  "kernel1": 57600,
+  "kernel2": 28800,
+  "axioms": 3600,
+  "direct": 28800
+ },
+ "plan_sha256": "9f1bfb59dd70e877874fe5c716e59fbb0c7bf564a2ffa56889705f3a636ad9e8",
+ "box": {
+  "itype": "r7g.2xlarge",
+  "ami": "ami-REDACTED",
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 24.04.5 LTS",
+  "nproc": 8,
+  "hostname": "ip-REDACTED"
+ },
+ "runner": {
+  "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+  "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+ },
+ "isolation": {
+  "user": "jf6840efdxabfabb4545",
+  "uid": 20000,
+  "id_output": "uid=20000(jf6840efdxabfabb4545) gid=20000(jf6840efdxabfabb4545) groups=20000(jf6840efdxabfabb4545)",
+  "sudo": "none",
+  "home_mode": "700",
+  "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+  "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+  "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+  "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+  "one_job_per_user": true
+ },
+ "commit_checked_out": "94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6",
+ "toolchain": "leanprover/lean4:v4.32.0",
+ "lean_version": "Lean (version 4.32.0, aarch64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)",
+ "tools": {
+  "nanoda_pass2": {
+   "repo": "https://github.com/ammkrn/nanoda_lib.git",
+   "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+   "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+   "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6"
+  },
+  "comparator": {
+   "repo": "https://github.com/leanprover/comparator.git",
+   "commit": "07bc4ea40f2266dcb861820a2ec1fa3244ed307f",
+   "tag": "v4.32.0",
+   "binary": "/opt/chk1/bin/comparator-07bc4ea40f/.lake/build/bin/comparator",
+   "sha256": "ce794dcc1e6dba963288dd12ce0b246eeb51b8f729ff817101a1c73bdfe6f572",
+   "built_with_toolchain": "leanprover/lean4:v4.32.0",
+   "built_with_lean": "Lean (version 4.32.0, aarch64-unknown-linux-gnu, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)",
+   "source_of_pin": "the repository's own pin: lakefile.toml:24-26 requires Comparator at rev v4.32.0 (lake-manifest.json: 07bc4ea40f2266dcb861820a2ec1fa3244ed307f); the repo runs it as `lake exe comparator`"
+  },
+  "lean4export": {
+   "repo": "https://github.com/leanprover/lean4export.git",
+   "commit": "4e7915201d3f9f04470d9eae002fa695f7cdc589",
+   "tag": null,
+   "binary": "/opt/chk1/bin/lean4export-4e7915201d-v4.32.0/.lake/build/bin/lean4export",
+   "sha256": "07f027214782863413437993b0d195a12ad903be104c27aac561a4bf42d2b5ed",
+   "built_with_toolchain": "leanprover/lean4:v4.32.0",
+   "own_toolchain_file": "leanprover/lean4:v4.32.0",
+   "source_of_pin": "the repository's own pin: lake-manifest.json: lean4export 4e791520 (inputRev master), a dependency of the Comparator package, built by Lake with the project toolchain"
+  },
+  "landrun": {
+   "commit": "5ed4a3db3a4ad930d577215c6b9abaa19df7f99f",
+   "binary": "/opt/chk1/bin/landrun-5ed4a3d",
+   "sha256": "f23950e115e8b18e823904a2763384991c83bc34285c274bc55aabf38ccaa01e",
+   "why": "this Comparator passes the command to landrun without a `--` in front; landrun 811cfff then swallows the command's own `--` (tested on a chk1 box: `landrun ... echo A -- B` prints `A B`), landrun 5ed4a3db passes it through (prints `A -- B`)"
+  },
+  "nanoda_pass1": {
+   "repo": "https://github.com/ammkrn/nanoda_lib.git",
+   "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+   "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+   "note": "used only if the shipped config enables nanoda"
+  }
+ },
+ "cache_get": {
+  "command": "lake exe cache get",
+  "exit_code": 0,
+  "wall_s": 93.9,
+  "log": "steps/02-cache-get.log"
+ },
+ "status": "finished",
+ "cleanup": {
+  "userdel_rc": 0,
+  "home_removed": true,
+  "exports_removed": true
+ },
+ "file_sha256": {
+  "progress.log": "4dfa5a511ce18109175c38c921798d40096009b7038ad5703c2282503e8e67e3",
+  "steps/02-cache-get.log": "a6a22a665ec1ae96ad09953a6520a5bcb9c9a2ff2bd609ed8caf35520a552ebc",
+  "steps/04-pass1-0.log": "4640dd6d36fcaa99d48264e304ea280e7518b817a463d7c0ba1288b3c8720046",
+  "steps/01-clone.log": "93d9cb97caf4aae6edbfe467dac85c3e645ab4f13dee0e159401ff685454711d",
+  "steps/02-cache-get.json": "3322116516e878bab9b2ed46863d7d3161a17a45be22bcd74860588204cca171",
+  "steps/03-copy-for-pass2.log": "dc49360566ddc0513abf3b03c67bacd2f6ade71d82f7b23eb96a4e9c5700eb12",
+  "steps/03-copy-for-pass2.json": "1bd2ed9ab2e8d276f9772df35d4b0bc2310b43ca3b0c3ac8ea60f620e553c937",
+  "steps/04-pass1-0.json": "befcaf3fc36de94567a0c8b81cc29555d5e25bd1916fc9a8799f8b88738f401b",
+  "steps/01-clone.json": "411b0c7ca191bd8e90be9a5d9e17c58a57e7ffd029a4c805fa2ac0749e69fa0e"
+ }
+}

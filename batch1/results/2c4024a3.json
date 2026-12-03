@@ -1,0 +1,76 @@
+{
+ "claim_id": "2c4024a3",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": null,
+   "started": "2026-12-02T19:01:07Z",
+   "ended": "2026-12-02T19:01:07Z",
+   "why": "not-run plan"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "2c4024a3",
+  "kind": "claim",
+  "title": "Lean proofs of the Formal Conjectures bounds for Erd\u0151s Problem #535",
+  "url": "https://github.com/KitaKen1/erdos535-equal-pairwise-gcds",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "KitaKen1/erdos535-equal-pairwise-gcds",
+  "commit": "e98df24dbb6033eaf4ba4e90153ed12931607a04",
+  "commit_source": "pinned in the claim",
+  "project_dir": "lean",
+  "toolchain_expected": "leanprover/lean4:v4.34.1",
+  "recipe": "not-run",
+  "size": "L",
+  "repo_instructions": "README.md:90-100: unconditional check = build leanprover/comparator@fd5d5bc with `lake +leanprover/lean4:v4.34.1 build Comparator lean4export`, then in a clean openai/math checkout at 3344da5 (lean/): `python3 .../verification/openai_packet/install.py .; lake update; lake exe cache get Mathlib; lake build +OAI.Combinatorics.Sunflower.FixedBase:olean; lake env bash .../verification/verify.sh --comparator <comparator>`. README.md:102-108: reduction only = `cd lean; lake exe cache get Mathlib; lake env bash ../verification/verify.sh --reduction`. CI: .github/workflows/lean.yml (reduction job + frontier.yml / registered-packet.yml / comparator.yml with 255-minute build budgets and up to 8 resumed stages).",
+  "deviations": [
+   "The unconditional proof (README.md:90-100, comparator.yml, frontier.yml, registered-packet.yml) is not reproducible by the runner: it needs a second repository (openai/math@3344da5) patched by verification/openai_packet/install.py, a `lake update`, and a multi-hour build of the OpenAI sunflower development",
+   "verification/verify.sh (bash) and verification/check_against_fc.py (Python: generates Audit.lean / Comparator challenge files from the pinned FC source and checks the types by rfl) not run",
+   "Lean Comparator comparison of the three FC declarations (verify.sh:59-81) and the leanchecker replays it runs not done"
+  ],
+  "notes": [
+   "PARTIAL OPTION: switching recipe to build-axioms (project_dir lean, build_targets [], the three theorems above, size S) would check only the conditional reduction from the sunflower theorem (6 small modules, Mathlib d13f23b7). The repo's own log verification/logs/reduction-lean-4.34.1.txt reports the standard three axioms for them. This would NOT check the claim's unconditional bounds.",
+   "lean/lakefile.toml globs `Erdos535.+` select only the submodules (the reduction), not the root module lean/Erdos535.lean, so a plain `lake build` succeeds without the OpenAI package (verification/logs/reduction-lake-build.txt)."
+  ],
+  "lean_bytes_in_project": 27886,
+  "not_run_reason": "The claimed unconditional theorems are in lean/Erdos535.lean, which imports OAI.Combinatorics.Sunflower.FixedBase from openai/math@3344da5; that package is not a dependency of lean/lakefile.toml, so `lake build` in the claim's own project cannot build them. The repository's CI builds them inside a separate openai/math checkout modified by verification/openai_packet/install.py, with 255-minute build budgets and up to 8 resumed stages (comparator.yml, lean.yml:52-116). Clone + `lake build` + `#print axioms` cannot reproduce this."
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "2c4024a3",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Lean proofs of the Formal Conjectures bounds for Erd\u0151s Problem #535",
+  "url": "https://github.com/KitaKen1/erdos535-equal-pairwise-gcds",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "KitaKen1/erdos535-equal-pairwise-gcds",
+  "commit_planned": "e98df24dbb6033eaf4ba4e90153ed12931607a04",
+  "project_dir": "lean",
+  "recipe": "not-run",
+  "not_run_reason": "The claimed unconditional theorems are in lean/Erdos535.lean, which imports OAI.Combinatorics.Sunflower.FixedBase from openai/math@3344da5; that package is not a dependency of lean/lakefile.toml, so `lake build` in the claim's own project cannot build them. The repository's CI builds them inside a separate openai/math checkout modified by verification/openai_packet/install.py, with 255-minute build budgets and up to 8 resumed stages (comparator.yml, lean.yml:52-116). Clone + `lake build` + `#print axioms` cannot reproduce this.",
+  "build": {
+   "outcome": "not_run",
+   "reason": "The claimed unconditional theorems are in lean/Erdos535.lean, which imports OAI.Combinatorics.Sunflower.FixedBase from openai/math@3344da5; that package is not a dependency of lean/lakefile.toml, so `lake build` in the claim's own project cannot build them. The repository's CI builds them inside a separate openai/math checkout modified by verification/openai_packet/install.py, with 255-minute build budgets and up to 8 resumed stages (comparator.yml, lean.yml:52-116). Clone + `lake build` + `#print axioms` cannot reproduce this."
+  },
+  "repo_instructions": "README.md:90-100: unconditional check = build leanprover/comparator@fd5d5bc with `lake +leanprover/lean4:v4.34.1 build Comparator lean4export`, then in a clean openai/math checkout at 3344da5 (lean/): `python3 .../verification/openai_packet/install.py .; lake update; lake exe cache get Mathlib; lake build +OAI.Combinatorics.Sunflower.FixedBase:olean; lake env bash .../verification/verify.sh --comparator <comparator>`. README.md:102-108: reduction only = `cd lean; lake exe cache get Mathlib; lake env bash ../verification/verify.sh --reduction`. CI: .github/workflows/lean.yml (reduction job + frontier.yml / registered-packet.yml / comparator.yml with 255-minute build budgets and up to 8 resumed stages).",
+  "deviations": [
+   "The unconditional proof (README.md:90-100, comparator.yml, frontier.yml, registered-packet.yml) is not reproducible by the runner: it needs a second repository (openai/math@3344da5) patched by verification/openai_packet/install.py, a `lake update`, and a multi-hour build of the OpenAI sunflower development",
+   "verification/verify.sh (bash) and verification/check_against_fc.py (Python: generates Audit.lean / Comparator challenge files from the pinned FC source and checks the types by rfl) not run",
+   "Lean Comparator comparison of the three FC declarations (verify.sh:59-81) and the leanchecker replays it runs not done"
+  ],
+  "notes": [
+   "PARTIAL OPTION: switching recipe to build-axioms (project_dir lean, build_targets [], the three theorems above, size S) would check only the conditional reduction from the sunflower theorem (6 small modules, Mathlib d13f23b7). The repo's own log verification/logs/reduction-lean-4.34.1.txt reports the standard three axioms for them. This would NOT check the claim's unconditional bounds.",
+   "lean/lakefile.toml globs `Erdos535.+` select only the submodules (the reduction), not the root module lean/Erdos535.lean, so a plain `lake build` succeeds without the OpenAI package (verification/logs/reduction-lake-build.txt)."
+  ],
+  "written_by": "controller: plan recipe not-run, no box used",
+  "started_utc": "2026-12-02T19:01:07Z",
+  "finished_utc": "2026-12-02T19:01:07Z",
+  "status": "finished",
+  "_path": "ctl_copy/out/2c4024a3.a1"
+ }
+}

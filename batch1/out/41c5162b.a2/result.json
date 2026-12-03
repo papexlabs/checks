@@ -1,0 +1,306 @@
+{
+ "schema": "papex-chk1-result/v1",
+ "claim_id": "41c5162b",
+ "attempt": 2,
+ "kind": "claim",
+ "title": "Lean 4 proofs of math conjectures, one folder per project",
+ "claim_url": "https://github.com/senamakel/conjectures-lean/tree/HEAD/conjectures/sun-pi-inequalities",
+ "statement_path": null,
+ "cls": "B",
+ "recipe": "build-axioms",
+ "repo": "senamakel/conjectures-lean",
+ "commit_requested": "f34a5482921096c7f0a7c40e43aca1dc21987635",
+ "project_dir": "conjectures/sun-pi-inequalities",
+ "repo_instructions": "conjectures/sun-pi-inequalities/README.md:145-153: `lake build SunPi SunPiChecks`; README.md:63-64: building SunPiChecks enforces the axiom allow-list with `#guard_msgs` (SunPiChecks/Axioms.lean). No CI workflow in the repository.",
+ "deviations": [],
+ "config_choice": null,
+ "started_utc": "2026-12-02T19:36:24Z",
+ "finished_utc": "2026-12-02T19:40:22Z",
+ "steps": [
+  {
+   "n": 1,
+   "name": "clone",
+   "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j41c5162bx15362dfc82/repo; cd /home/j41c5162bx15362dfc82/repo; git remote add origin https://github.com/senamakel/conjectures-lean.git; git fetch -q --depth 1 origin f34a5482921096c7f0a7c40e43aca1dc21987635; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+   "wall_s": 97.0,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/01-clone.log",
+   "log_sha256": "12983d27da2de5c43d31af46b2f17fdb78551ddee02342af65676b39911bbdea"
+  },
+  {
+   "n": 2,
+   "name": "cache-get",
+   "command": "lake exe cache get",
+   "wall_s": 73.9,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/02-cache-get.log",
+   "log_sha256": "5b4a1b3f8290d44be4c1b30c3ac6173215d4edb544a6d28e4b77299660f8cf22"
+  },
+  {
+   "n": 3,
+   "name": "build",
+   "command": "lake build SunPi SunPiChecks",
+   "wall_s": 43.1,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/03-build.log",
+   "log_sha256": "1bf3b8ce26f01907bb1380eacc6082a4f11707ef0b9e2f2033f841d54917ee25"
+  },
+  {
+   "n": 4,
+   "name": "build-modules",
+   "command": "lake build SunPi.Main",
+   "wall_s": 9.2,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/04-build-modules.log",
+   "log_sha256": "f0126e527a9c470718b9b42a66143305120e8a7bb4ac76dcbde13472c8f1393c"
+  },
+  {
+   "n": 5,
+   "name": "print-axioms-0",
+   "command": "lake env lean /home/j41c5162bx15362dfc82/tmp/PapexAxioms0.lean",
+   "wall_s": 3.6,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/05-print-axioms-0.log",
+   "log_sha256": "19f79c045e166c38f2e5a93fa8077ef37bad3fcadab8f798bb274ea508e435b2"
+  }
+ ],
+ "passes": [],
+ "build": {
+  "outcome": "built",
+  "command": "lake build SunPi SunPiChecks",
+  "exit_code": 0,
+  "wall_s": 43.1,
+  "killed_by_runner": null,
+  "systemd": {
+   "Finished with result": "success",
+   "Main processes terminated with": "code=exited/status=0",
+   "Service runtime": "42.992s",
+   "CPU time consumed": "1min 1.450s",
+   "Memory peak": "988.0K",
+   "Memory swap peak": "0B"
+  },
+  "warnings_declaration_uses_sorry": 0,
+  "failure_line": null,
+  "peak_rss_kb_per_process": [
+   {
+    "comm": "lean",
+    "pid": 43981,
+    "peak_rss_kb": 7376804
+   },
+   {
+    "comm": "lean",
+    "pid": 43792,
+    "peak_rss_kb": 6924944
+   },
+   {
+    "comm": "lean",
+    "pid": 44113,
+    "peak_rss_kb": 6797404
+   },
+   {
+    "comm": "lean",
+    "pid": 43790,
+    "peak_rss_kb": 6608256
+   },
+   {
+    "comm": "lean",
+    "pid": 44091,
+    "peak_rss_kb": 6482364
+   },
+   {
+    "comm": "lean",
+    "pid": 43777,
+    "peak_rss_kb": 1600244
+   }
+  ],
+  "log": "steps/03-build.log",
+  "log_sha256": "1bf3b8ce26f01907bb1380eacc6082a4f11707ef0b9e2f2033f841d54917ee25",
+  "modules_build": {
+   "command": "lake build SunPi.Main",
+   "exit_code": 0,
+   "wall_s": 9.2,
+   "killed_by_runner": null,
+   "log": "steps/04-build-modules.log",
+   "log_sha256": "f0126e527a9c470718b9b42a66143305120e8a7bb4ac76dcbde13472c8f1393c",
+   "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+  }
+ },
+ "axioms": {
+  "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+  "runs": [
+   {
+    "module": "SunPi.Main",
+    "file": "import SunPi.Main\n\n#print axioms SunPi.sun_2_7_i\n#print axioms SunPi.oeis_A238165_ii\n#print axioms SunPi.sun_2_14_ii\n#print axioms SunPi.oeis_A038107_i\n#print axioms SunPi.sun_2_7_i_nat\n#print axioms SunPi.sun_2_14_ii_nat\n",
+    "command": "lake env lean /home/j41c5162bx15362dfc82/tmp/PapexAxioms0.lean",
+    "exit_code": 0,
+    "wall_s": 3.6,
+    "killed_by_runner": null,
+    "log": "steps/05-print-axioms-0.log",
+    "log_sha256": "19f79c045e166c38f2e5a93fa8077ef37bad3fcadab8f798bb274ea508e435b2"
+   }
+  ],
+  "theorems": [
+   {
+    "theorem": "SunPi.sun_2_7_i",
+    "module": "SunPi.Main",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'SunPi.sun_2_7_i' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "SunPi.oeis_A238165_ii",
+    "module": "SunPi.Main",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'SunPi.oeis_A238165_ii' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "SunPi.sun_2_14_ii",
+    "module": "SunPi.Main",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "SunPi.checkB_ok._native.native_decide.ax_1_1"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [
+     "SunPi.checkB_ok._native.native_decide.ax_1_1"
+    ],
+    "line": "'SunPi.sun_2_14_ii' depends on axioms: [propext, Classical.choice, Quot.sound, SunPi.checkB_ok._native.native_decide.ax_1_1]",
+    "outcome": "axioms outside propext / Quot.sound / Classical.choice: SunPi.checkB_ok._native.native_decide.ax_1_1"
+   },
+   {
+    "theorem": "SunPi.oeis_A038107_i",
+    "module": "SunPi.Main",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "SunPi.checkB_ok._native.native_decide.ax_1_1"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [
+     "SunPi.checkB_ok._native.native_decide.ax_1_1"
+    ],
+    "line": "'SunPi.oeis_A038107_i' depends on axioms: [propext, Classical.choice, Quot.sound, SunPi.checkB_ok._native.native_decide.ax_1_1]",
+    "outcome": "axioms outside propext / Quot.sound / Classical.choice: SunPi.checkB_ok._native.native_decide.ax_1_1"
+   },
+   {
+    "theorem": "SunPi.sun_2_7_i_nat",
+    "module": "SunPi.Main",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'SunPi.sun_2_7_i_nat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "SunPi.sun_2_14_ii_nat",
+    "module": "SunPi.Main",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound",
+     "SunPi.checkB_ok._native.native_decide.ax_1_1"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [
+     "SunPi.checkB_ok._native.native_decide.ax_1_1"
+    ],
+    "line": "'SunPi.sun_2_14_ii_nat' depends on axioms: [propext, Classical.choice, Quot.sound, SunPi.checkB_ok._native.native_decide.ax_1_1]",
+    "outcome": "axioms outside propext / Quot.sound / Classical.choice: SunPi.checkB_ok._native.native_decide.ax_1_1"
+   }
+  ],
+  "theorem_source": "Claim links conjectures/sun-pi-inequalities (the repository holds one Lean project per folder; this folder has its own lakefile.toml and lean-toolchain). Its README.md:14-27 lists the four headline theorems and the two integer forms; statements in SunPi/Statement.lean. Same list is pinned by `#guard_msgs` in SunPiChecks/Axioms.lean."
+ },
+ "notes": [
+  "EXPECTED NON-STANDARD AXIOM: README.md:70-81 and SunPiChecks/Axioms.lean:23-48 document that sun_2_14_ii, oeis_A038107_i and sun_2_14_ii_nat depend on `SunPi.checkB_ok._native.native_decide.ax_1_1` (one `native_decide` at SunPi/Main.lean:30 for n = 3..699). The runner should report it as such; sun_2_7_i, oeis_A238165_ii and sun_2_7_i_nat use only the standard three.",
+  "README.md:151-152 mentions packages from the repository's shared `.lake/packages` (the authors' local setup); the project lakefile sets no packagesDir, so a fresh clone uses the project's own .lake/packages.",
+  "About 32 KB of project Lean; Mathlib pinned at fc4f59e5.",
+  "the repository has git submodules; they were checked out with `git submodule update --init --recursive --depth 1`"
+ ],
+ "limits_s": {
+  "clone": 1800,
+  "cache": 3600,
+  "build": 21600,
+  "kernel1": 57600,
+  "kernel2": 28800,
+  "axioms": 3600,
+  "direct": 28800
+ },
+ "plan_sha256": "350ca02e219232fb91096c80f3d7dce1df751722c8f01fad10e25947c796dd1c",
+ "box": {
+  "itype": "r7g.2xlarge",
+  "ami": "ami-REDACTED",
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 24.04.5 LTS",
+  "nproc": 8,
+  "hostname": "ip-REDACTED"
+ },
+ "isolation": {
+  "user": "j41c5162bx15362dfc82",
+  "uid": 20003,
+  "id_output": "uid=20003(j41c5162bx15362dfc82) gid=20003(j41c5162bx15362dfc82) groups=20003(j41c5162bx15362dfc82)",
+  "sudo": "none",
+  "home_mode": "700",
+  "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+  "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+  "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+  "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+  "one_job_per_user": true
+ },
+ "commit_checked_out": "f34a5482921096c7f0a7c40e43aca1dc21987635",
+ "toolchain": "leanprover/lean4:v4.36.0",
+ "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+ "tools": {
+  "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+ },
+ "cache_get": {
+  "command": "lake exe cache get",
+  "exit_code": 0,
+  "wall_s": 73.9,
+  "log": "steps/02-cache-get.log"
+ },
+ "repo_commands": [],
+ "status": "finished",
+ "cleanup": {
+  "userdel_rc": 0,
+  "home_removed": true,
+  "exports_removed": true
+ },
+ "file_sha256": {
+  "progress.log": "f05fe0939fd96f09cf5ee10cfce52f9c149f8864e71aa5c21de45b3d87b8a8de",
+  "steps/05-print-axioms-0.log": "19f79c045e166c38f2e5a93fa8077ef37bad3fcadab8f798bb274ea508e435b2",
+  "steps/05-print-axioms-0.json": "ca9640a653f7512d66be31d0b42b780c73f9cc12cbe3135ae3c1cae7b3911b25",
+  "steps/04-build-modules.log": "f0126e527a9c470718b9b42a66143305120e8a7bb4ac76dcbde13472c8f1393c",
+  "steps/02-cache-get.log": "5b4a1b3f8290d44be4c1b30c3ac6173215d4edb544a6d28e4b77299660f8cf22",
+  "steps/01-clone.log": "12983d27da2de5c43d31af46b2f17fdb78551ddee02342af65676b39911bbdea",
+  "steps/03-build.json": "bd93c450d2a3271552e1b63a16e56c037429f935fee6a279f13e10b298c346ce",
+  "steps/02-cache-get.json": "7fb42aea7bd4a9deb08f32e8f48093ec1c6a36fa7f25f4ee0d94daa7a10eeee1",
+  "steps/04-build-modules.json": "a5b53dd0be9a514c458360470297744462dd63e63b0467b2a6d94c89237f8b04",
+  "steps/03-build.log": "1bf3b8ce26f01907bb1380eacc6082a4f11707ef0b9e2f2033f841d54917ee25",
+  "steps/01-clone.json": "de86cb7abc7f8d19ae0cc575acbe724c8391ac3508fb9f8ad82a99fc0a80a5aa"
+ }
+}

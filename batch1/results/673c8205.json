@@ -1,0 +1,912 @@
+{
+ "claim_id": "673c8205",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-4",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T19:42:42Z",
+   "ended": "2026-12-02T19:48:57Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "673c8205",
+  "kind": "claim",
+  "title": "Proofs and counterexamples to published mathematical conjectures, with Lean 4 formalizations and reproducible research notes.",
+  "url": "https://github.com/aliromman/math/blob/HEAD/conjectures/CFPLogDensity/Solution.lean",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "aliromman/math",
+  "commit": "6316731b7a3707f5a207e0c983188d60c34a20df",
+  "commit_source": "pinned in the claim",
+  "project_dir": ".",
+  "toolchain_expected": "leanprover/lean4:v4.36.0",
+  "recipe": "build-axioms",
+  "size": "S",
+  "repo_instructions": "conjectures/CFPLogDensity/README.md:56-63: from the repository root, at the merge commit of PR #59, run `python3 scripts/verify.py --base HEAD^ --fetch-cache`. scripts/verify.py:158-177 then runs `lake exe cache get <Mathlib modules>`, `lake build ResearchLint:shared`, `lake build +<module>:olean` for the changed group (or plain `lake build` in full mode), and under `lake env`: `leanchecker --verbose <module>` per module and `lean --run scripts/Audit.lean <group>/axioms <files>`. CI .github/workflows/lean.yml:41-47 runs the same script plus Python tests.",
+  "deviations": [
+   "scripts/verify.py (Python orchestration: git-diff scope selection, import-graph check, `replaying <module>` stdout check) not run; its Lean steps are reproduced as build_targets + theorem-module build + repo_commands (reconstructed from verify.py:127, 164, 169, 177, not quoted verbatim from a README)",
+   "README asks to run at the merge commit of PR #59 with `--base HEAD^`; the runner checks the CFPLogDensity group at the claim's pinned commit 6316731b instead",
+   "verify.py:166 full mode (plain `lake build` of all 104 notes, about 3.3 MB of Lean) not run: only ResearchLint:shared and the import closure of conjectures.CFPLogDensity.Solution (which covers all 17 files of the group) are built",
+   "verify.py:161 fetches only the needed Mathlib modules; the runner's `lake exe cache get` fetches all of Mathlib (no effect on the proof)",
+   "CI lean.yml:44-47 Python tests scripts/test_verify.py and scripts/test_selection.py not run"
+  ],
+  "notes": [
+   "The `conjectures` lib loads the plugin ResearchLint:shared (lakefile.toml:16); verify.py:163-164 builds it first in its own `lake build` because otherwise independent targets can build the shared plugin concurrently, hence build_targets = [\"ResearchLint:shared\"] alone.",
+   "These files use the Lean module system (`module`, `public import`). The runner's generated `import conjectures.CFPLogDensity.Solution` + `#print axioms` file is a non-module file; the repo's own reference checks are the in-file `#guard_msgs` at Solution.lean:26-28 (part of the build) and scripts/Audit.lean (imports with importAll and requires the .olean.server / .olean.private parts).",
+   "lakefile.toml sets warningAsError = true."
+  ],
+  "lean_bytes_in_project": 3338736,
+  "build_targets": [
+   "ResearchLint:shared"
+  ],
+  "theorems": [
+   {
+    "module": "conjectures.CFPLogDensity.Solution",
+    "name": "CFPLogDensity.resolution",
+    "where": "conjectures/CFPLogDensity/Solution.lean:10 `theorem resolution : Conjecture := by`"
+   },
+   {
+    "module": "conjectures.CFPLogDensity.Dense",
+    "name": "CFPLogDensity.dense_interval",
+    "where": "conjectures/CFPLogDensity/Dense.lean:21 `theorem dense_interval (r : \u2115) (hr : 0<r) : \u2203 C : \u2115, 0<C \u2227`"
+   }
+  ],
+  "theorem_note": "Claim links conjectures/CFPLogDensity/Solution.lean, whose only theorem `resolution : Conjecture` (namespace CFPLogDensity, Solution.lean:7-10) proves `CFPLogDensity.Conjecture` (Statement.lean:45-50, Conlon-Fox-Pham Conjecture 10); Solution.lean:26-28 pins its axioms with `#guard_msgs`. The group's axiom contract conjectures/CFPLogDensity/axioms lists exactly `CFPLogDensity.dense_interval` and `CFPLogDensity.resolution`.",
+  "repo_commands": [
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Constant"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Dense"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.DenseGrowth"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.DenseInterval"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.DensePairs"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.DenseShape"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.DenseSpan"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.DenseStock"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Intervals"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.LowerTransfer"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Optimum"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Schedule"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Solution"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Statement"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.Upper"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.UpperColor"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--verbose",
+    "conjectures.CFPLogDensity.UpperMass"
+   ],
+   [
+    "lake",
+    "env",
+    "lean",
+    "--run",
+    "scripts/Audit.lean",
+    "conjectures/CFPLogDensity/axioms",
+    "conjectures/CFPLogDensity/Constant.lean",
+    "conjectures/CFPLogDensity/Dense.lean",
+    "conjectures/CFPLogDensity/DenseGrowth.lean",
+    "conjectures/CFPLogDensity/DenseInterval.lean",
+    "conjectures/CFPLogDensity/DensePairs.lean",
+    "conjectures/CFPLogDensity/DenseShape.lean",
+    "conjectures/CFPLogDensity/DenseSpan.lean",
+    "conjectures/CFPLogDensity/DenseStock.lean",
+    "conjectures/CFPLogDensity/Intervals.lean",
+    "conjectures/CFPLogDensity/LowerTransfer.lean",
+    "conjectures/CFPLogDensity/Optimum.lean",
+    "conjectures/CFPLogDensity/Schedule.lean",
+    "conjectures/CFPLogDensity/Solution.lean",
+    "conjectures/CFPLogDensity/Statement.lean",
+    "conjectures/CFPLogDensity/Upper.lean",
+    "conjectures/CFPLogDensity/UpperColor.lean",
+    "conjectures/CFPLogDensity/UpperMass.lean"
+   ]
+  ]
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "673c8205",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Proofs and counterexamples to published mathematical conjectures, with Lean 4 formalizations and reproducible research notes.",
+  "claim_url": "https://github.com/aliromman/math/blob/HEAD/conjectures/CFPLogDensity/Solution.lean",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "aliromman/math",
+  "commit_requested": "6316731b7a3707f5a207e0c983188d60c34a20df",
+  "project_dir": ".",
+  "repo_instructions": "conjectures/CFPLogDensity/README.md:56-63: from the repository root, at the merge commit of PR #59, run `python3 scripts/verify.py --base HEAD^ --fetch-cache`. scripts/verify.py:158-177 then runs `lake exe cache get <Mathlib modules>`, `lake build ResearchLint:shared`, `lake build +<module>:olean` for the changed group (or plain `lake build` in full mode), and under `lake env`: `leanchecker --verbose <module>` per module and `lean --run scripts/Audit.lean <group>/axioms <files>`. CI .github/workflows/lean.yml:41-47 runs the same script plus Python tests.",
+  "deviations": [
+   "scripts/verify.py (Python orchestration: git-diff scope selection, import-graph check, `replaying <module>` stdout check) not run; its Lean steps are reproduced as build_targets + theorem-module build + repo_commands (reconstructed from verify.py:127, 164, 169, 177, not quoted verbatim from a README)",
+   "README asks to run at the merge commit of PR #59 with `--base HEAD^`; the runner checks the CFPLogDensity group at the claim's pinned commit 6316731b instead",
+   "verify.py:166 full mode (plain `lake build` of all 104 notes, about 3.3 MB of Lean) not run: only ResearchLint:shared and the import closure of conjectures.CFPLogDensity.Solution (which covers all 17 files of the group) are built",
+   "verify.py:161 fetches only the needed Mathlib modules; the runner's `lake exe cache get` fetches all of Mathlib (no effect on the proof)",
+   "CI lean.yml:44-47 Python tests scripts/test_verify.py and scripts/test_selection.py not run"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T19:42:42Z",
+  "finished_utc": "2026-12-02T19:47:43Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j673c8205x534e5e31b7/repo; cd /home/j673c8205x534e5e31b7/repo; git remote add origin https://github.com/aliromman/math.git; git fetch -q --depth 1 origin 6316731b7a3707f5a207e0c983188d60c34a20df; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 0.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "183fa8f67182ea02c7a4ac9dc7823550c017ddbd9401996195cab814b9863bec"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 96.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "7d0b6fef8d813faed9aa640247ad175afb8ac4ed8653a116d5c44859e81e303e"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build ResearchLint:shared",
+    "wall_s": 51.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "9f94825206a585747d21c16fc2a98edab41d058734db12da2efdf792061e70f1"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build conjectures.CFPLogDensity.Dense conjectures.CFPLogDensity.Solution",
+    "wall_s": 19.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "db81e757f89f01aa360ca10c2e6cfa593e8d8f4c9bb42c7c5df102d172efd0d3"
+   },
+   {
+    "n": 5,
+    "name": "repo-cmd-0",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Constant",
+    "wall_s": 5.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "a0dbed10eaf9d4861bd0e972b642d6dea3d4cd186970f9c5535495b6c6cfab23"
+   },
+   {
+    "n": 6,
+    "name": "repo-cmd-1",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Dense",
+    "wall_s": 5.3,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/06-repo-cmd-1.log",
+    "log_sha256": "b945527264ecfcfc42442650a5dd8341c0636e1fdc39bf83952785b64166fea1"
+   },
+   {
+    "n": 7,
+    "name": "repo-cmd-2",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseGrowth",
+    "wall_s": 5.3,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/07-repo-cmd-2.log",
+    "log_sha256": "623d43aa7ffee8e9ed45b020088a9b3fd77a1d35bae924bad3356ea985a32828"
+   },
+   {
+    "n": 8,
+    "name": "repo-cmd-3",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseInterval",
+    "wall_s": 5.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/08-repo-cmd-3.log",
+    "log_sha256": "1cc2082005e016a128f0591450ae0117e804c6f4671812a91c0f87592436dfd3"
+   },
+   {
+    "n": 9,
+    "name": "repo-cmd-4",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DensePairs",
+    "wall_s": 5.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/09-repo-cmd-4.log",
+    "log_sha256": "c60f7323e714bb487b048d3c46fd22437d181568d50f86890998bf7fea059dfe"
+   },
+   {
+    "n": 10,
+    "name": "repo-cmd-5",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseShape",
+    "wall_s": 5.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/10-repo-cmd-5.log",
+    "log_sha256": "b0cbd85566870b30847e1fab7880c73312742bccafaf8403a34d351702110160"
+   },
+   {
+    "n": 11,
+    "name": "repo-cmd-6",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseSpan",
+    "wall_s": 5.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/11-repo-cmd-6.log",
+    "log_sha256": "b44f07bbeb2e1645f4ce3aab66743079ef97eaef7257e41a1a52dc662c67e98c"
+   },
+   {
+    "n": 12,
+    "name": "repo-cmd-7",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseStock",
+    "wall_s": 5.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/12-repo-cmd-7.log",
+    "log_sha256": "262e749241af18b13de649703fe4e47c317036834ae12b5eda186e4a1250aa75"
+   },
+   {
+    "n": 13,
+    "name": "repo-cmd-8",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Intervals",
+    "wall_s": 5.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/13-repo-cmd-8.log",
+    "log_sha256": "34649a5d3e477e6a5fc54482809c2c6ba74d06dc74f016e7b9cad91b4ae3e738"
+   },
+   {
+    "n": 14,
+    "name": "repo-cmd-9",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.LowerTransfer",
+    "wall_s": 5.3,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/14-repo-cmd-9.log",
+    "log_sha256": "615de6a42587c938a15b2f83002e06dd211127c8770e0b717f0a24bdecdfb132"
+   },
+   {
+    "n": 15,
+    "name": "repo-cmd-10",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Optimum",
+    "wall_s": 5.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/15-repo-cmd-10.log",
+    "log_sha256": "d8887787c0dab2d90c91a2d99f1104b2749d2393c56b8cbc48693a74e01b43c5"
+   },
+   {
+    "n": 16,
+    "name": "repo-cmd-11",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Schedule",
+    "wall_s": 5.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/16-repo-cmd-11.log",
+    "log_sha256": "dd778aa8e93f12f45dbdbeabc79796a3c112647ffebdab43168eedab128249da"
+   },
+   {
+    "n": 17,
+    "name": "repo-cmd-12",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Solution",
+    "wall_s": 5.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/17-repo-cmd-12.log",
+    "log_sha256": "8243ea5ee2659fd48a75ee4ec124468b33932edc74e1aac22ff68f198997dcdf"
+   },
+   {
+    "n": 18,
+    "name": "repo-cmd-13",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Statement",
+    "wall_s": 5.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/18-repo-cmd-13.log",
+    "log_sha256": "c0796d8ff9766e039e50fee346f9928f672449952a5cced37bbc03f6530e4192"
+   },
+   {
+    "n": 19,
+    "name": "repo-cmd-14",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Upper",
+    "wall_s": 5.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/19-repo-cmd-14.log",
+    "log_sha256": "bb127aa4f7ad4ffee885134ecfacc8a8886360aef6f93d27bee9af69ce9dd5c8"
+   },
+   {
+    "n": 20,
+    "name": "repo-cmd-15",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.UpperColor",
+    "wall_s": 6.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/20-repo-cmd-15.log",
+    "log_sha256": "2200bca4376836bb4f4fd7a41208b577bb3318c6224dc9a1a39e1f7ddba8aea7"
+   },
+   {
+    "n": 21,
+    "name": "repo-cmd-16",
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.UpperMass",
+    "wall_s": 5.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/21-repo-cmd-16.log",
+    "log_sha256": "be2171f9e16d819057e1c39f0dd713185e3f578945774eb06361e07cdfc1b839"
+   },
+   {
+    "n": 22,
+    "name": "repo-cmd-17",
+    "command": "lake env lean --run scripts/Audit.lean conjectures/CFPLogDensity/axioms conjectures/CFPLogDensity/Constant.lean conjectures/CFPLogDensity/Dense.lean conjectures/CFPLogDensity/DenseGrowth.lean conjectures/CFPLogDensity/DenseInterval.lean conjectures/CFPLogDensity/DensePairs.lean conjectures/CFPLogDensity/DenseShape.lean conjectures/CFPLogDensity/DenseSpan.lean conjectures/CFPLogDensity/DenseStock.lean conjectures/CFPLogDensity/Intervals.lean conjectures/CFPLogDensity/LowerTransfer.lean conjectures/CFPLogDensity/Optimum.lean conjectures/CFPLogDensity/Schedule.lean conjectures/CFPLogDensity/Solution.lean conjectures/CFPLogDensity/Statement.lean conjectures/CFPLogDensity/Upper.lean conjectures/CFPLogDensity/UpperColor.lean conjectures/CFPLogDensity/UpperMass.lean",
+    "wall_s": 15.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/22-repo-cmd-17.log",
+    "log_sha256": "7e6ebd824b6484795c27f74ce57e1d610ead26e64202597162b72c61f4ccf420"
+   },
+   {
+    "n": 23,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/j673c8205x534e5e31b7/tmp/PapexAxioms0.lean",
+    "wall_s": 3.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/23-print-axioms-0.log",
+    "log_sha256": "290bb9ec73a1bfaf71340112471a026a52dc299eeb886e4a0faa05a7eef4b300"
+   },
+   {
+    "n": 24,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/j673c8205x534e5e31b7/tmp/PapexAxioms1.lean",
+    "wall_s": 3.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/24-print-axioms-1.log",
+    "log_sha256": "1b50318be8b2d391920bdf70824911d8c54f005354426f19e575984384d9db79"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build ResearchLint:shared",
+   "exit_code": 0,
+   "wall_s": 51.0,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "50.953s",
+    "CPU time consumed": "2.098s",
+    "Memory peak": "1.5M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lake",
+     "pid": 47084,
+     "peak_rss_kb": 581924
+    },
+    {
+     "comm": "lean",
+     "pid": 47780,
+     "peak_rss_kb": 264588
+    },
+    {
+     "comm": "git",
+     "pid": 47116,
+     "peak_rss_kb": 7716
+    },
+    {
+     "comm": "git",
+     "pid": 47651,
+     "peak_rss_kb": 4936
+    },
+    {
+     "comm": "git",
+     "pid": 47705,
+     "peak_rss_kb": 4852
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "9f94825206a585747d21c16fc2a98edab41d058734db12da2efdf792061e70f1",
+   "modules_build": {
+    "command": "lake build conjectures.CFPLogDensity.Dense conjectures.CFPLogDensity.Solution",
+    "exit_code": 0,
+    "wall_s": 19.0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "db81e757f89f01aa360ca10c2e6cfa593e8d8f4c9bb42c7c5df102d172efd0d3",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "conjectures.CFPLogDensity.Dense",
+     "file": "import conjectures.CFPLogDensity.Dense\n\n#print axioms CFPLogDensity.dense_interval\n",
+     "command": "lake env lean /home/j673c8205x534e5e31b7/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 3.5,
+     "killed_by_runner": null,
+     "log": "steps/23-print-axioms-0.log",
+     "log_sha256": "290bb9ec73a1bfaf71340112471a026a52dc299eeb886e4a0faa05a7eef4b300"
+    },
+    {
+     "module": "conjectures.CFPLogDensity.Solution",
+     "file": "import conjectures.CFPLogDensity.Solution\n\n#print axioms CFPLogDensity.resolution\n",
+     "command": "lake env lean /home/j673c8205x534e5e31b7/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 3.9,
+     "killed_by_runner": null,
+     "log": "steps/24-print-axioms-1.log",
+     "log_sha256": "1b50318be8b2d391920bdf70824911d8c54f005354426f19e575984384d9db79"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "CFPLogDensity.resolution",
+     "module": "conjectures.CFPLogDensity.Solution",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'CFPLogDensity.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "CFPLogDensity.dense_interval",
+     "module": "conjectures.CFPLogDensity.Dense",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'CFPLogDensity.dense_interval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "Claim links conjectures/CFPLogDensity/Solution.lean, whose only theorem `resolution : Conjecture` (namespace CFPLogDensity, Solution.lean:7-10) proves `CFPLogDensity.Conjecture` (Statement.lean:45-50, Conlon-Fox-Pham Conjecture 10); Solution.lean:26-28 pins its axioms with `#guard_msgs`. The group's axiom contract conjectures/CFPLogDensity/axioms lists exactly `CFPLogDensity.dense_interval` and `CFPLogDensity.resolution`."
+  },
+  "notes": [
+   "The `conjectures` lib loads the plugin ResearchLint:shared (lakefile.toml:16); verify.py:163-164 builds it first in its own `lake build` because otherwise independent targets can build the shared plugin concurrently, hence build_targets = [\"ResearchLint:shared\"] alone.",
+   "These files use the Lean module system (`module`, `public import`). The runner's generated `import conjectures.CFPLogDensity.Solution` + `#print axioms` file is a non-module file; the repo's own reference checks are the in-file `#guard_msgs` at Solution.lean:26-28 (part of the build) and scripts/Audit.lean (imports with importAll and requires the .olean.server / .olean.private parts).",
+   "lakefile.toml sets warningAsError = true."
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "31e6c8eb939f678d39460ef945f65d3b9e6aae340daf1f9e3df2ec84bc7b089b",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+   "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+  },
+  "isolation": {
+   "user": "j673c8205x534e5e31b7",
+   "uid": 20004,
+   "id_output": "uid=20004(j673c8205x534e5e31b7) gid=20004(j673c8205x534e5e31b7) groups=20004(j673c8205x534e5e31b7)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "6316731b7a3707f5a207e0c983188d60c34a20df",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "tools": {
+   "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 96.5,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Constant",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.9,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "a0dbed10eaf9d4861bd0e972b642d6dea3d4cd186970f9c5535495b6c6cfab23"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Dense",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.3,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/06-repo-cmd-1.log",
+    "log_sha256": "b945527264ecfcfc42442650a5dd8341c0636e1fdc39bf83952785b64166fea1"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseGrowth",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.3,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/07-repo-cmd-2.log",
+    "log_sha256": "623d43aa7ffee8e9ed45b020088a9b3fd77a1d35bae924bad3356ea985a32828"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseInterval",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.2,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/08-repo-cmd-3.log",
+    "log_sha256": "1cc2082005e016a128f0591450ae0117e804c6f4671812a91c0f87592436dfd3"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DensePairs",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.0,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/09-repo-cmd-4.log",
+    "log_sha256": "c60f7323e714bb487b048d3c46fd22437d181568d50f86890998bf7fea059dfe"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseShape",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.4,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/10-repo-cmd-5.log",
+    "log_sha256": "b0cbd85566870b30847e1fab7880c73312742bccafaf8403a34d351702110160"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseSpan",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.0,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/11-repo-cmd-6.log",
+    "log_sha256": "b44f07bbeb2e1645f4ce3aab66743079ef97eaef7257e41a1a52dc662c67e98c"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.DenseStock",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.0,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/12-repo-cmd-7.log",
+    "log_sha256": "262e749241af18b13de649703fe4e47c317036834ae12b5eda186e4a1250aa75"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Intervals",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.7,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/13-repo-cmd-8.log",
+    "log_sha256": "34649a5d3e477e6a5fc54482809c2c6ba74d06dc74f016e7b9cad91b4ae3e738"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.LowerTransfer",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.3,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/14-repo-cmd-9.log",
+    "log_sha256": "615de6a42587c938a15b2f83002e06dd211127c8770e0b717f0a24bdecdfb132"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Optimum",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.6,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/15-repo-cmd-10.log",
+    "log_sha256": "d8887787c0dab2d90c91a2d99f1104b2749d2393c56b8cbc48693a74e01b43c5"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Schedule",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.0,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/16-repo-cmd-11.log",
+    "log_sha256": "dd778aa8e93f12f45dbdbeabc79796a3c112647ffebdab43168eedab128249da"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Solution",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.5,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/17-repo-cmd-12.log",
+    "log_sha256": "8243ea5ee2659fd48a75ee4ec124468b33932edc74e1aac22ff68f198997dcdf"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Statement",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.2,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/18-repo-cmd-13.log",
+    "log_sha256": "c0796d8ff9766e039e50fee346f9928f672449952a5cced37bbc03f6530e4192"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.Upper",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.7,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/19-repo-cmd-14.log",
+    "log_sha256": "bb127aa4f7ad4ffee885134ecfacc8a8886360aef6f93d27bee9af69ce9dd5c8"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.UpperColor",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 6.0,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/20-repo-cmd-15.log",
+    "log_sha256": "2200bca4376836bb4f4fd7a41208b577bb3318c6224dc9a1a39e1f7ddba8aea7"
+   },
+   {
+    "command": "lake env leanchecker --verbose conjectures.CFPLogDensity.UpperMass",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 5.6,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/21-repo-cmd-16.log",
+    "log_sha256": "be2171f9e16d819057e1c39f0dd713185e3f578945774eb06361e07cdfc1b839"
+   },
+   {
+    "command": "lake env lean --run scripts/Audit.lean conjectures/CFPLogDensity/axioms conjectures/CFPLogDensity/Constant.lean conjectures/CFPLogDensity/Dense.lean conjectures/CFPLogDensity/DenseGrowth.lean conjectures/CFPLogDensity/DenseInterval.lean conjectures/CFPLogDensity/DensePairs.lean conjectures/CFPLogDensity/DenseShape.lean conjectures/CFPLogDensity/DenseSpan.lean conjectures/CFPLogDensity/DenseStock.lean conjectures/CFPLogDensity/Intervals.lean conjectures/CFPLogDensity/LowerTransfer.lean conjectures/CFPLogDensity/Optimum.lean conjectures/CFPLogDensity/Schedule.lean conjectures/CFPLogDensity/Solution.lean conjectures/CFPLogDensity/Statement.lean conjectures/CFPLogDensity/Upper.lean conjectures/CFPLogDensity/UpperColor.lean conjectures/CFPLogDensity/UpperMass.lean",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 15.7,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/22-repo-cmd-17.log",
+    "log_sha256": "7e6ebd824b6484795c27f74ce57e1d610ead26e64202597162b72c61f4ccf420"
+   }
+  ],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "f95276cf1502ac4ed78a2ef9fdc148433f1dd9958c24d0aa943a0f7de7534b76",
+   "steps/22-repo-cmd-17.json": "8648ae73da55c1eeb44f004703f07daca3d1b3d305def6f94e33475cfdf589e8",
+   "steps/13-repo-cmd-8.log": "34649a5d3e477e6a5fc54482809c2c6ba74d06dc74f016e7b9cad91b4ae3e738",
+   "steps/12-repo-cmd-7.log": "262e749241af18b13de649703fe4e47c317036834ae12b5eda186e4a1250aa75",
+   "steps/12-repo-cmd-7.json": "46b6ac964686519cb4e588683b4f539ad42f086b68545b68adc5cad4dbe46714",
+   "steps/21-repo-cmd-16.log": "be2171f9e16d819057e1c39f0dd713185e3f578945774eb06361e07cdfc1b839",
+   "steps/18-repo-cmd-13.log": "c0796d8ff9766e039e50fee346f9928f672449952a5cced37bbc03f6530e4192",
+   "steps/05-repo-cmd-0.json": "86a94be64d0a8e17dfd82ea88a70c4ce6dac2cf2ebdefd95dfdfc1138742a041",
+   "steps/24-print-axioms-1.json": "a2137bdc74deb96d7389eb1eb20d6e208991c75d0594ec95f5fdc1d8f5d887c4",
+   "steps/09-repo-cmd-4.log": "c60f7323e714bb487b048d3c46fd22437d181568d50f86890998bf7fea059dfe",
+   "steps/20-repo-cmd-15.json": "8400a97835ac8825b594ef5a9d3f19dfe713e065370607dcad52c82df6c41e2f",
+   "steps/23-print-axioms-0.log": "290bb9ec73a1bfaf71340112471a026a52dc299eeb886e4a0faa05a7eef4b300",
+   "steps/15-repo-cmd-10.log": "d8887787c0dab2d90c91a2d99f1104b2749d2393c56b8cbc48693a74e01b43c5",
+   "steps/19-repo-cmd-14.json": "0df7663adbb7ec169a8408a55c2300e64e2b2f48f38e54be7e32ad4e9faa0518",
+   "steps/04-build-modules.log": "db81e757f89f01aa360ca10c2e6cfa593e8d8f4c9bb42c7c5df102d172efd0d3",
+   "steps/02-cache-get.log": "7d0b6fef8d813faed9aa640247ad175afb8ac4ed8653a116d5c44859e81e303e",
+   "steps/11-repo-cmd-6.log": "b44f07bbeb2e1645f4ce3aab66743079ef97eaef7257e41a1a52dc662c67e98c",
+   "steps/19-repo-cmd-14.log": "bb127aa4f7ad4ffee885134ecfacc8a8886360aef6f93d27bee9af69ce9dd5c8",
+   "steps/23-print-axioms-0.json": "547f13331d17bf7a80bd221f2df4a9fc292d73aa6915847cd014b11f5ba9eb48",
+   "steps/13-repo-cmd-8.json": "7d552257c7b8964b7c02c6b1e453130e2dcf049d4acbd5dbaa585288641d83ab",
+   "steps/11-repo-cmd-6.json": "eed3b38f22b9ac5d1be438ba007aa4cd8aafb082360dc336afe551e34dc825c5",
+   "steps/07-repo-cmd-2.log": "623d43aa7ffee8e9ed45b020088a9b3fd77a1d35bae924bad3356ea985a32828",
+   "steps/14-repo-cmd-9.log": "615de6a42587c938a15b2f83002e06dd211127c8770e0b717f0a24bdecdfb132",
+   "steps/16-repo-cmd-11.json": "7d9e43d2b72113b57520f24cd47db1d7e2bf87a75db469011c19829792c10213",
+   "steps/17-repo-cmd-12.json": "18dd904bb9b428ef0a59ff2a861c437d1ad9ea3ef571d5b57b00f30438608b2c",
+   "steps/01-clone.log": "183fa8f67182ea02c7a4ac9dc7823550c017ddbd9401996195cab814b9863bec",
+   "steps/16-repo-cmd-11.log": "dd778aa8e93f12f45dbdbeabc79796a3c112647ffebdab43168eedab128249da",
+   "steps/20-repo-cmd-15.log": "2200bca4376836bb4f4fd7a41208b577bb3318c6224dc9a1a39e1f7ddba8aea7",
+   "steps/10-repo-cmd-5.log": "b0cbd85566870b30847e1fab7880c73312742bccafaf8403a34d351702110160",
+   "steps/17-repo-cmd-12.log": "8243ea5ee2659fd48a75ee4ec124468b33932edc74e1aac22ff68f198997dcdf",
+   "steps/14-repo-cmd-9.json": "4a4af708030df79ece2f970ac4df980a8609c3b9b249c45dc7f8816ff8c1b8d9",
+   "steps/24-print-axioms-1.log": "1b50318be8b2d391920bdf70824911d8c54f005354426f19e575984384d9db79",
+   "steps/05-repo-cmd-0.log": "a0dbed10eaf9d4861bd0e972b642d6dea3d4cd186970f9c5535495b6c6cfab23",
+   "steps/08-repo-cmd-3.json": "26e16dbb655500edf226b180827535502fbd976cbf237cc7d1d0d9077d5c9515",
+   "steps/03-build.json": "7a2f175b4edba7f83d61968b35bdad6a5944fe4e9f101daf44cb8cff30f6e243",
+   "steps/15-repo-cmd-10.json": "945d0fe9b24b2d2a1bb7416d7ba72c19d2b7e5067777a82418cfb20271fb3921",
+   "steps/02-cache-get.json": "1aeab9279fe9499fccba12b64020524c0a40f764f46a7f0002092f8cf597994d",
+   "steps/10-repo-cmd-5.json": "032c3d5a5966f17bdb05f8f76cb1387fee170a4de79a05fda96b14f63f034458",
+   "steps/06-repo-cmd-1.json": "35cf06f3b17d41696fb6962c212a0ce2d75f9a3d41b21be02c1778c040f63ab2",
+   "steps/04-build-modules.json": "156d621655842e355cd0fc5503326bfedc6b3904f69dadc55e116f2420746e1b",
+   "steps/06-repo-cmd-1.log": "b945527264ecfcfc42442650a5dd8341c0636e1fdc39bf83952785b64166fea1",
+   "steps/03-build.log": "9f94825206a585747d21c16fc2a98edab41d058734db12da2efdf792061e70f1",
+   "steps/08-repo-cmd-3.log": "1cc2082005e016a128f0591450ae0117e804c6f4671812a91c0f87592436dfd3",
+   "steps/22-repo-cmd-17.log": "7e6ebd824b6484795c27f74ce57e1d610ead26e64202597162b72c61f4ccf420",
+   "steps/18-repo-cmd-13.json": "f363e6a04dddd6912eb1bd1e992eb348549714355ad739431411d71770731e7e",
+   "steps/01-clone.json": "ba54ed7569912d5e978e8b05114c38870dae563371c3cde7aa8fe6aed32eb1bd",
+   "steps/07-repo-cmd-2.json": "b6a2a378262e9fd473d5db466aa833aec91fca18a161b18fbf1c7fd090f34044",
+   "steps/21-repo-cmd-16.json": "cba445f6872765b0916eef1211d72b4bb08154202fb3c45dc7a6d23dc825bd44",
+   "steps/09-repo-cmd-4.json": "c6e7980f40d57a30b3e38a0a272a3c7b8d79cf6b332fcdcd843a931bab02a019"
+  },
+  "_path": "ctl_copy/out/673c8205.a1"
+ }
+}

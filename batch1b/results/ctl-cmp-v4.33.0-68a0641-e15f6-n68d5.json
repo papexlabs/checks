@@ -1,0 +1,3402 @@
+{
+ "claim_id": "ctl-cmp-v4.33.0-68a0641-e15f6-n68d5",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-1",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-03T06:43:20Z",
+   "ended": "2026-12-03T06:46:22Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "ctl-cmp-v4.33.0-68a0641-e15f6-n68d5",
+  "kind": "control",
+  "title": "negative controls for standalone-comparator with leanprover/lean4:v4.33.0, comparator 68a064109f, lean4export 15f6055e29",
+  "recipe": "standalone-comparator",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "project_dir": ".",
+  "size": "S",
+  "repo": null,
+  "commit": null,
+  "cls": "control",
+  "used_by": [
+   "f7fba714"
+  ],
+  "configs": [
+   "ctl-A0.toy.json",
+   "ctl-A2.stmt.json",
+   "ctl-A3.axiom.json",
+   "ctl-A4.sorry.json",
+   "ctl-A5.kernel.json",
+   "ctl-A6.native.json",
+   "ctl-A7.nokey.json",
+   "ctl-A8.kernel-nanoda.json",
+   "ctl-A9.toy-nanoda.json"
+  ],
+  "tools": {
+   "comparator": {
+    "commit": "68a064109f01c08f47c8edc9f51d6a2bbffaa188",
+    "source": "as for the claims in used_by"
+   },
+   "landrun": {
+    "commit": "5ed4a3db3a4ad930d577215c6b9abaa19df7f99f",
+    "why": "this Comparator passes the command to landrun without a `--` in front; landrun 811cfff then swallows the command's own `--` (tested on a chk1 box: `landrun ... echo A -- B` prints `A B`), landrun 5ed4a3db passes it through (prints `A -- B`)"
+   },
+   "lean4export": {
+    "commit": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+    "source": "as for the claims in used_by"
+   },
+   "nanoda_pass1": {
+    "commit": "68d5ca9db226849b41a6fff59d796ff19d0a8840",
+    "repo": "https://github.com/robsimmons/nanoda_lib.git"
+   }
+  },
+  "batch": "1b",
+  "comparator_pinned_by_repo": false
+ },
+ "result": {
+  "schema": "papex-chk1-result/v2",
+  "claim_id": "ctl-cmp-v4.33.0-68a0641-e15f6-n68d5",
+  "attempt": 1,
+  "kind": "control",
+  "title": "negative controls for standalone-comparator with leanprover/lean4:v4.33.0, comparator 68a064109f, lean4export 15f6055e29",
+  "claim_url": null,
+  "statement_path": null,
+  "cls": "control",
+  "recipe": "standalone-comparator",
+  "repo": null,
+  "commit_requested": null,
+  "commit_source": null,
+  "project_dir": ".",
+  "repo_instructions": null,
+  "deviations": [
+   "several configs run one after another in the same checkout (pass 1) and the same pass-2 copy: configs after the first find the modules the earlier Comparator runs built (Comparator's assumption 2 holds strictly only for the first config)",
+   "runner deviation: the repository pins no Comparator, and the runner's pick (Comparator 68a0641) cannot read the shipped config ctl-A7.nokey.json without `enable_nanoda` ('uncaught exception: Comparator.Config.enable_nanoda: Bool expected'); the runner added `\"enable_nanoda\": false` (the minimal key, keeping the shipped behaviour) and ran pass 1 again"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-03T06:43:20Z",
+  "finished_utc": "2026-12-03T06:45:13Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "lake-update",
+    "command": "lake update",
+    "wall_s": 0.1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/01-lake-update.log",
+    "log_sha256": "03106e593223ec1f6ea6b09225549f222e8102443da8adcbf887c1bf7967d381"
+   },
+   {
+    "n": 2,
+    "name": "copy-for-pass2",
+    "command": "cp -a /home/jctlcmpv433068ax4887dd1b8e/repo /home/jctlcmpv433068ax4887dd1b8e/repo-pass2",
+    "wall_s": 0.0,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/02-copy-for-pass2.log",
+    "log_sha256": "a7e4befc0f493f1431fad9ff622ea0d9d81cfc4b056db876768f6f827ef769b2"
+   },
+   {
+    "n": 3,
+    "name": "pass1-0",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A0.toy.json",
+    "wall_s": 2.0,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/03-pass1-0.log",
+    "log_sha256": "131a5a82cb3754edf7eeabd0d09de2eae48dadd3380e9a09bddf8162f148a832"
+   },
+   {
+    "n": 4,
+    "name": "pass2-0",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-0.json",
+    "wall_s": 2.0,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/04-pass2-0.log",
+    "log_sha256": "c2fa40d385401a5ff3ea3200888122ef983df680b346bd27fbb65df0564753d6"
+   },
+   {
+    "n": 5,
+    "name": "pass1-1",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A2.stmt.json",
+    "wall_s": 1.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/05-pass1-1.log",
+    "log_sha256": "5e773324d0d4355ab4cf80b90626262078b43f1bf119349e50f7a5f4a8a1dd94"
+   },
+   {
+    "n": 6,
+    "name": "pass2-1",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-1.json",
+    "wall_s": 1.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/06-pass2-1.log",
+    "log_sha256": "f97987428ccfbf87394629e5ebc98f6b8fb0adebae51837f1bf6ef1059fc5e31"
+   },
+   {
+    "n": 7,
+    "name": "pass1-2",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A3.axiom.json",
+    "wall_s": 1.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/07-pass1-2.log",
+    "log_sha256": "3325f56728f4a45170a53ee17356bdf2de6610a3e917e501d0db1221074614c0"
+   },
+   {
+    "n": 8,
+    "name": "pass2-2",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-2.json",
+    "wall_s": 1.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/08-pass2-2.log",
+    "log_sha256": "2bc0eb15a4deeda1fbeb2ec7b3ef171715a80008711b00d51b990c64d952a7a6"
+   },
+   {
+    "n": 9,
+    "name": "pass1-3",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A4.sorry.json",
+    "wall_s": 1.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/09-pass1-3.log",
+    "log_sha256": "ea43cd0dd61257b84a9f6f491982c08fd084ae4d690662d6a879fd7e04858d96"
+   },
+   {
+    "n": 10,
+    "name": "pass2-3",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-3.json",
+    "wall_s": 1.6,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/10-pass2-3.log",
+    "log_sha256": "8da41f4abc464402a3850b29346675268b4de142e5cc742ea7855866425c85cb"
+   },
+   {
+    "n": 11,
+    "name": "pass1-4",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A5.kernel.json",
+    "wall_s": 3.0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/11-pass1-4.log",
+    "log_sha256": "a6059527f86aa8d20e9a231b616df2eefab7d3f7a5441506ec4596a848279c5d"
+   },
+   {
+    "n": 12,
+    "name": "pass2-4",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-4.json",
+    "wall_s": 2.9,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/12-pass2-4.log",
+    "log_sha256": "29c5fb582915d017f9a50bab0f0deff12a794392d1490cf337324b63a36671e5"
+   },
+   {
+    "n": 13,
+    "name": "pass1-5",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A6.native.json",
+    "wall_s": 1.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/13-pass1-5.log",
+    "log_sha256": "a680ebb4870906bd3d12a2f40a148dc6d5c90400cc10cbf236fec81fc30f07b2"
+   },
+   {
+    "n": 14,
+    "name": "pass2-5",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-5.json",
+    "wall_s": 1.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/14-pass2-5.log",
+    "log_sha256": "3c4b018ef62ac113c22e90e36a6080acca2cd5884dbce66c9cab4ad2fe019b89"
+   },
+   {
+    "n": 15,
+    "name": "pass1-6",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A7.nokey.json",
+    "wall_s": 0.1,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/15-pass1-6.log",
+    "log_sha256": "ab6d0dc7928ff1050fe06977d0cb4bce54e6bd150c1575ea0d2d87a7aada70b4"
+   },
+   {
+    "n": 16,
+    "name": "pass1-6-key",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass1-6.json",
+    "wall_s": 1.6,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/16-pass1-6-key.log",
+    "log_sha256": "735a4dfb1e5fbf9864e4598591d710da8c520d59cd55e64e7b1de46563d357fa"
+   },
+   {
+    "n": 17,
+    "name": "pass2-6",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-6.json",
+    "wall_s": 1.6,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/17-pass2-6.log",
+    "log_sha256": "b4087125964642ebc042063f84db09e29dba06bb6da52a63839924d429f430aa"
+   },
+   {
+    "n": 18,
+    "name": "pass1-7",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A8.kernel-nanoda.json",
+    "wall_s": 2.0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/18-pass1-7.log",
+    "log_sha256": "7519f5711f1a9c5c63328da398c590b6f7536ff7b6a5c432a630ac17a6b4ef11"
+   },
+   {
+    "n": 19,
+    "name": "pass2-7",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-7.json",
+    "wall_s": 2.0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/19-pass2-7.log",
+    "log_sha256": "4516d201dcba387054b52a73ec73f975b2bd155fa948b4fecc74d93f2ea5bece"
+   },
+   {
+    "n": 20,
+    "name": "pass1-8",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A9.toy-nanoda.json",
+    "wall_s": 1.6,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/20-pass1-8.log",
+    "log_sha256": "bd06eacf19ef77e68beb24acf91e2f332c67239e9fc96110aa82ee0d6acf1a3a"
+   },
+   {
+    "n": 21,
+    "name": "pass2-8",
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-8.json",
+    "wall_s": 1.6,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/21-pass2-8.log",
+    "log_sha256": "be46274fa524a96ef14ebd6e6e037dfaab7837792d246cfa1d9b90bb82b65bdd"
+   }
+  ],
+  "passes": [
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running Lean default kernel on solution.' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running Lean default kernel on solution.' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "2.003s",
+     "CPU time consumed": "1.930s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 2.0,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:36Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:36Z",
+      "t_s": 0.5,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:37Z",
+      "t_s": 1.0,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:37Z",
+      "t_s": 1.0,
+      "line": "Building NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:37Z",
+      "t_s": 1.4,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:38Z",
+      "t_s": 2.0,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:38Z",
+      "t_s": 2.0,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:38Z",
+      "t_s": 2.0,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:38Z",
+      "t_s": 2.0,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.9,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 29999,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30035,
+      "t_s": 0.6,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30079,
+      "t_s": 1.5,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "lake",
+      "pid": 29995,
+      "peak_rss_kb": 110824
+     },
+     {
+      "comm": "comparator",
+      "pid": 29999,
+      "peak_rss_kb": 73680
+     }
+    ],
+    "process_exit_status": [
+     "lean4export pid=30035 ppid=29999 started=2026-12-03T06:44:37Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30079 ppid=29999 started=2026-12-03T06:44:38Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=29999 ppid=29995 started=2026-12-03T06:44:37Z elapsed_s=1.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2378240",
+     "lean pid=30003 ppid=29999 started=2026-12-03T06:44:36Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30009 ppid=29999 started=2026-12-03T06:44:36Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lean pid=30025 ppid=30011 started=2026-12-03T06:44:36Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "iou-sqp-30011 pid=30011 ppid=29999 started=2026-12-03T06:44:36Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30049 ppid=30035 started=2026-12-03T06:44:36Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30069 ppid=30054 started=2026-12-03T06:44:37Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30054 ppid=29999 started=2026-12-03T06:44:37Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30093 ppid=30079 started=2026-12-03T06:44:37Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=29995 ppid=1 started=2026-12-03T06:44:36Z elapsed_s=2.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 12,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A0.toy.json",
+    "log": "steps/03-pass1-0.log",
+    "log_sha256": "131a5a82cb3754edf7eeabd0d09de2eae48dadd3380e9a09bddf8162f148a832",
+    "config_used": "ctl-A0.toy.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": false,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A0.toy.json",
+    "config_run_sha256": "dcfc350813de31f46ab77ff43d74e82026391585fc5704ec6db0a431403883e6",
+    "first_try": null,
+    "nanoda_setting": null,
+    "config_sha256": "dcfc350813de31f46ab77ff43d74e82026391585fc5704ec6db0a431403883e6",
+    "challenge_file": "NegCtl/ToyChallenge.lean",
+    "challenge_sha256": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+    "solution_file": "NegCtl/ToyGoodSol.lean",
+    "solution_sha256": "a6a3738b2265f2780ccad01f7cfe234b118bbcd79ab80afd9f2c483fc3d17dfb"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "accepts",
+      "line": "Nanoda kernel accepts the solution"
+     },
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "nanoda",
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": "the runner had set a stop (stopped by the runner 5 s after the line 'Running Lean default kernel on solution.' (the remaining kernels of this pass are not waited for)) but the process ended on its own before the runner's signal was sent (systemd: success; code=exited/status=0)",
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "2.017s",
+     "CPU time consumed": "1.947s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 2.0,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:38Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:38Z",
+      "t_s": 0.5,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:39Z",
+      "t_s": 1.0,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:39Z",
+      "t_s": 1.0,
+      "line": "Building NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:39Z",
+      "t_s": 1.4,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 2.0,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 2.0,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 2.0,
+      "line": "Nanoda kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 2.0,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 2.0,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 2.0,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.9,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30113,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30150,
+      "t_s": 0.6,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30194,
+      "t_s": 1.5,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "lake",
+      "pid": 30109,
+      "peak_rss_kb": 110824
+     },
+     {
+      "comm": "comparator",
+      "pid": 30113,
+      "peak_rss_kb": 73700
+     }
+    ],
+    "process_exit_status": [
+     "lean4export pid=30150 ppid=30113 started=2026-12-03T06:44:39Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30194 ppid=30113 started=2026-12-03T06:44:40Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "nanoda_bin-7aa1 pid=30213 ppid=30113 started=2026-12-03T06:44:40Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=102272",
+     "comparator pid=30113 ppid=30109 started=2026-12-03T06:44:39Z elapsed_s=2.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2378240",
+     "lean pid=30117 ppid=30113 started=2026-12-03T06:44:38Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30123 ppid=30113 started=2026-12-03T06:44:38Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lean pid=30140 ppid=30125 started=2026-12-03T06:44:38Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30125 ppid=30113 started=2026-12-03T06:44:38Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30164 ppid=30150 started=2026-12-03T06:44:38Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30184 ppid=30169 started=2026-12-03T06:44:39Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30169 ppid=30113 started=2026-12-03T06:44:39Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30207 ppid=30194 started=2026-12-03T06:44:39Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30109 ppid=1 started=2026-12-03T06:44:38Z elapsed_s=2.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 13,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-0.json",
+    "log": "steps/04-pass2-0.log",
+    "log_sha256": "c2fa40d385401a5ff3ea3200888122ef983df680b346bd27fbb65df0564753d6",
+    "config_used": "tmp/pass2-0.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.ToyChallenge",
+     "solution_module": "NegCtl.ToyGoodSol",
+     "theorem_names": [
+      "NegCtl.toy"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "769ce3441cc86df4ff84e550dce8c506e051355e0cf07c4ed63ccbf36bf9197e",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [
+     {
+      "pid": 30213,
+      "path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+      "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+      "bytes": 1362936,
+      "t_s": 1.9
+     }
+    ],
+    "nanoda_check": "matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 65a3d1e117dc...)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "fail",
+    "statement_match_line": "uncaught exception: Challenge and solution theorem statement do not match: 'NegCtl.toy'",
+    "axiom_check": "not_reached",
+    "axiom_check_line": null,
+    "kernels": {},
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.721s",
+     "CPU time consumed": "1.646s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.7,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:40Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:41Z",
+      "t_s": 0.8,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:41Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyStmtSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:41Z",
+      "t_s": 1.2,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:42Z",
+      "t_s": 1.7,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyStmtSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:42Z",
+      "t_s": 1.7,
+      "line": "uncaught exception: Challenge and solution theorem statement do not match: 'NegCtl.toy'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.7,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30234,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30261,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30306,
+      "t_s": 1.3,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=30261 ppid=30234 started=2026-12-03T06:44:41Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30306 ppid=30234 started=2026-12-03T06:44:42Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=30234 ppid=30230 started=2026-12-03T06:44:41Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30238 ppid=30234 started=2026-12-03T06:44:40Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30244 ppid=30234 started=2026-12-03T06:44:40Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=30246 ppid=30234 started=2026-12-03T06:44:40Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=30275 ppid=30261 started=2026-12-03T06:44:40Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30296 ppid=30280 started=2026-12-03T06:44:41Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30280 ppid=30234 started=2026-12-03T06:44:41Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30319 ppid=30306 started=2026-12-03T06:44:41Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30230 ppid=1 started=2026-12-03T06:44:41Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A2.stmt.json",
+    "log": "steps/05-pass1-1.log",
+    "log_sha256": "5e773324d0d4355ab4cf80b90626262078b43f1bf119349e50f7a5f4a8a1dd94",
+    "config_used": "ctl-A2.stmt.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": false,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A2.stmt.json",
+    "config_run_sha256": "705728b6ec96cec6974401f4868368302d63223641b51bb8375a0cd804e5cd73",
+    "first_try": null,
+    "nanoda_setting": null,
+    "config_sha256": "705728b6ec96cec6974401f4868368302d63223641b51bb8375a0cd804e5cd73",
+    "challenge_file": "NegCtl/ToyChallenge.lean",
+    "challenge_sha256": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+    "solution_file": "NegCtl/ToyStmtSol.lean",
+    "solution_sha256": "12e246f9a30139f6dc846da08658f7a2b283a013fb22882b170959b19bf37d32"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "fail",
+    "statement_match_line": "uncaught exception: Challenge and solution theorem statement do not match: 'NegCtl.toy'",
+    "axiom_check": "not_reached",
+    "axiom_check_line": null,
+    "kernels": {
+     "nanoda": {
+      "outcome": "not_run",
+      "reason": "Comparator stopped before the kernels (statement match fail, axiom check not_reached)"
+     }
+    },
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.703s",
+     "CPU time consumed": "1.615s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.7,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:42Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:42Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:43Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:43Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyStmtSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:43Z",
+      "t_s": 1.2,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:43Z",
+      "t_s": 1.7,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyStmtSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:43Z",
+      "t_s": 1.7,
+      "line": "uncaught exception: Challenge and solution theorem statement do not match: 'NegCtl.toy'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.7,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30338,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30365,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30409,
+      "t_s": 1.3,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=30365 ppid=30338 started=2026-12-03T06:44:43Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30409 ppid=30338 started=2026-12-03T06:44:43Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=30338 ppid=30334 started=2026-12-03T06:44:42Z elapsed_s=1.6 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30342 ppid=30338 started=2026-12-03T06:44:42Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30348 ppid=30338 started=2026-12-03T06:44:42Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=30350 ppid=30338 started=2026-12-03T06:44:42Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=30379 ppid=30365 started=2026-12-03T06:44:42Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30399 ppid=30384 started=2026-12-03T06:44:43Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30384 ppid=30338 started=2026-12-03T06:44:43Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30422 ppid=30409 started=2026-12-03T06:44:43Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30334 ppid=1 started=2026-12-03T06:44:42Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-1.json",
+    "log": "steps/06-pass2-1.log",
+    "log_sha256": "f97987428ccfbf87394629e5ebc98f6b8fb0adebae51837f1bf6ef1059fc5e31",
+    "config_used": "tmp/pass2-1.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.ToyChallenge",
+     "solution_module": "NegCtl.ToyStmtSol",
+     "theorem_names": [
+      "NegCtl.toy"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "6112f517e52bf94d88c7dc7421f6ed34c15be1e0615194816a81c56f5ad4ad38",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [],
+    "nanoda_check": "no nanoda exec in the exec log and no nanoda process seen by the 0.1 s poll; process accounting lists none (nanoda did not run)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "(no mismatch line; Comparator checks the statements before the axioms)",
+    "axiom_check": "fail",
+    "axiom_check_line": "uncaught exception: Illegal axiom detected: 'NegCtl.extraAx'",
+    "kernels": {},
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.716s",
+     "CPU time consumed": "1.633s",
+     "Memory peak": "6.7M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.7,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:44Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:44Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:44Z",
+      "t_s": 0.8,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:44Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyAxiomSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:45Z",
+      "t_s": 1.2,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:45Z",
+      "t_s": 1.7,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyAxiomSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:45Z",
+      "t_s": 1.7,
+      "line": "uncaught exception: Illegal axiom detected: 'NegCtl.extraAx'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.7,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30441,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30468,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30512,
+      "t_s": 1.3,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=30468 ppid=30441 started=2026-12-03T06:44:44Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30512 ppid=30441 started=2026-12-03T06:44:45Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=30441 ppid=30437 started=2026-12-03T06:44:44Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30445 ppid=30441 started=2026-12-03T06:44:44Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30451 ppid=30441 started=2026-12-03T06:44:44Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=30453 ppid=30441 started=2026-12-03T06:44:44Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=30482 ppid=30468 started=2026-12-03T06:44:44Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30503 ppid=30487 started=2026-12-03T06:44:45Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=8290304",
+     "iou-sqp-30487 pid=30487 ppid=30441 started=2026-12-03T06:44:45Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30525 ppid=30512 started=2026-12-03T06:44:45Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30437 ppid=1 started=2026-12-03T06:44:44Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A3.axiom.json",
+    "log": "steps/07-pass1-2.log",
+    "log_sha256": "3325f56728f4a45170a53ee17356bdf2de6610a3e917e501d0db1221074614c0",
+    "config_used": "ctl-A3.axiom.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": false,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A3.axiom.json",
+    "config_run_sha256": "1db32a361188c226a6f40a0b119f7328dd309c7417c94bd2d69fe96188286740",
+    "first_try": null,
+    "nanoda_setting": null,
+    "config_sha256": "1db32a361188c226a6f40a0b119f7328dd309c7417c94bd2d69fe96188286740",
+    "challenge_file": "NegCtl/ToyChallenge.lean",
+    "challenge_sha256": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+    "solution_file": "NegCtl/ToyAxiomSol.lean",
+    "solution_sha256": "9904f193028e3b84fd1dfdb9836cc4d172db92559a8963520511c430cb2b7a75"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "(no mismatch line; Comparator checks the statements before the axioms)",
+    "axiom_check": "fail",
+    "axiom_check_line": "uncaught exception: Illegal axiom detected: 'NegCtl.extraAx'",
+    "kernels": {
+     "nanoda": {
+      "outcome": "not_run",
+      "reason": "Comparator stopped before the kernels (statement match pass, axiom check fail)"
+     }
+    },
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.713s",
+     "CPU time consumed": "1.626s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.7,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:46Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:46Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:46Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:46Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyAxiomSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:47Z",
+      "t_s": 1.2,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:47Z",
+      "t_s": 1.7,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyAxiomSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:47Z",
+      "t_s": 1.7,
+      "line": "uncaught exception: Illegal axiom detected: 'NegCtl.extraAx'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.7,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30544,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30571,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30613,
+      "t_s": 1.3,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=30571 ppid=30544 started=2026-12-03T06:44:46Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30613 ppid=30544 started=2026-12-03T06:44:47Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=30544 ppid=30540 started=2026-12-03T06:44:46Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30548 ppid=30544 started=2026-12-03T06:44:46Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30554 ppid=30544 started=2026-12-03T06:44:46Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=30556 ppid=30544 started=2026-12-03T06:44:46Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=30584 ppid=30571 started=2026-12-03T06:44:46Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30604 ppid=30589 started=2026-12-03T06:44:46Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=8290304",
+     "lake pid=30589 ppid=30544 started=2026-12-03T06:44:47Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30625 ppid=30613 started=2026-12-03T06:44:47Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30540 ppid=1 started=2026-12-03T06:44:46Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-2.json",
+    "log": "steps/08-pass2-2.log",
+    "log_sha256": "2bc0eb15a4deeda1fbeb2ec7b3ef171715a80008711b00d51b990c64d952a7a6",
+    "config_used": "tmp/pass2-2.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.ToyChallenge",
+     "solution_module": "NegCtl.ToyAxiomSol",
+     "theorem_names": [
+      "NegCtl.toy"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "592c738f763b4f71ba5aab4df375e4302cea047a2f22b3c1a4ad14fd823f76f3",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [],
+    "nanoda_check": "no nanoda exec in the exec log and no nanoda process seen by the 0.1 s poll; process accounting lists none (nanoda did not run)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "(no mismatch line; Comparator checks the statements before the axioms)",
+    "axiom_check": "fail",
+    "axiom_check_line": "uncaught exception: Illegal axiom detected: 'sorryAx'",
+    "kernels": {},
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.716s",
+     "CPU time consumed": "1.627s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.7,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:47Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:48Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:48Z",
+      "t_s": 0.8,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:48Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToySorrySol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:48Z",
+      "t_s": 1.2,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:49Z",
+      "t_s": 1.7,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToySorrySol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:49Z",
+      "t_s": 1.7,
+      "line": "uncaught exception: Illegal axiom detected: 'sorryAx'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.7,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30643,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30670,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30714,
+      "t_s": 1.3,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=30670 ppid=30643 started=2026-12-03T06:44:48Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30714 ppid=30643 started=2026-12-03T06:44:49Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=30643 ppid=30639 started=2026-12-03T06:44:48Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30647 ppid=30643 started=2026-12-03T06:44:47Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30653 ppid=30643 started=2026-12-03T06:44:47Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=30655 ppid=30643 started=2026-12-03T06:44:48Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=30684 ppid=30670 started=2026-12-03T06:44:48Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30704 ppid=30689 started=2026-12-03T06:44:48Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30689 ppid=30643 started=2026-12-03T06:44:48Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30727 ppid=30714 started=2026-12-03T06:44:49Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30639 ppid=1 started=2026-12-03T06:44:48Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A4.sorry.json",
+    "log": "steps/09-pass1-3.log",
+    "log_sha256": "ea43cd0dd61257b84a9f6f491982c08fd084ae4d690662d6a879fd7e04858d96",
+    "config_used": "ctl-A4.sorry.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": false,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A4.sorry.json",
+    "config_run_sha256": "b46b02d099c4f7017e547f3acfee723ccb926d023076b2c834a5d807d05799bb",
+    "first_try": null,
+    "nanoda_setting": null,
+    "config_sha256": "b46b02d099c4f7017e547f3acfee723ccb926d023076b2c834a5d807d05799bb",
+    "challenge_file": "NegCtl/ToyChallenge.lean",
+    "challenge_sha256": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+    "solution_file": "NegCtl/ToySorrySol.lean",
+    "solution_sha256": "9d0b3c24e36580fb7495ecb9e4a1920b415e31f1f021dc1d3a937dee384f7c05"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "(no mismatch line; Comparator checks the statements before the axioms)",
+    "axiom_check": "fail",
+    "axiom_check_line": "uncaught exception: Illegal axiom detected: 'sorryAx'",
+    "kernels": {
+     "nanoda": {
+      "outcome": "not_run",
+      "reason": "Comparator stopped before the kernels (statement match pass, axiom check fail)"
+     }
+    },
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.603s",
+     "CPU time consumed": "1.597s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.6,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:49Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:49Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:50Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:50Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToySorrySol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:50Z",
+      "t_s": 1.1,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:51Z",
+      "t_s": 1.6,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToySorrySol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:51Z",
+      "t_s": 1.6,
+      "line": "uncaught exception: Illegal axiom detected: 'sorryAx'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.6,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30746,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30773,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30817,
+      "t_s": 1.2,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=30773 ppid=30746 started=2026-12-03T06:44:50Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=30817 ppid=30746 started=2026-12-03T06:44:51Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=30746 ppid=30742 started=2026-12-03T06:44:50Z elapsed_s=1.6 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30750 ppid=30746 started=2026-12-03T06:44:49Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30756 ppid=30746 started=2026-12-03T06:44:49Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=30758 ppid=30746 started=2026-12-03T06:44:49Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=30787 ppid=30773 started=2026-12-03T06:44:50Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=30807 ppid=30792 started=2026-12-03T06:44:50Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30792 ppid=30746 started=2026-12-03T06:44:50Z elapsed_s=0.3 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30830 ppid=30817 started=2026-12-03T06:44:50Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30742 ppid=1 started=2026-12-03T06:44:50Z elapsed_s=1.6 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-3.json",
+    "log": "steps/10-pass2-3.log",
+    "log_sha256": "8da41f4abc464402a3850b29346675268b4de142e5cc742ea7855866425c85cb",
+    "config_used": "tmp/pass2-3.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.ToyChallenge",
+     "solution_module": "NegCtl.ToySorrySol",
+     "theorem_names": [
+      "NegCtl.toy"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "8106aa95798e30dbe0029cd86a0081ec1058de7dcc3d9e3bec97133ffa933137",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [],
+    "nanoda_check": "no nanoda exec in the exec log and no nanoda process seen by the 0.1 s poll; process accounting lists none (nanoda did not run)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running Lean default kernel on solution.' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running Lean default kernel on solution.' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "Lean default": {
+      "outcome": "rejects",
+      "line": null,
+      "kernel_message": "uncaught exception: while replaying declaration 'NegCtl.kernelBad': | (kernel) declaration type mismatch, 'NegCtl.kernelBad' has type | True"
+     }
+    },
+    "kernel_order": [
+     "Lean default"
+    ],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "3.013s",
+     "CPU time consumed": "2.936s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 3.0,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:51Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:51Z",
+      "t_s": 0.5,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:52Z",
+      "t_s": 1.0,
+      "line": "Exporting #[NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:52Z",
+      "t_s": 1.0,
+      "line": "Building NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:53Z",
+      "t_s": 2.0,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:54Z",
+      "t_s": 3.0,
+      "line": "Exporting #[NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:54Z",
+      "t_s": 3.0,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:54Z",
+      "t_s": 3.0,
+      "line": "uncaught exception: while replaying declaration 'NegCtl.kernelBad':"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 2.9,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30848,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30884,
+      "t_s": 0.6,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30930,
+      "t_s": 2.1,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "lake",
+      "pid": 30844,
+      "peak_rss_kb": 110824
+     },
+     {
+      "comm": "comparator",
+      "pid": 30848,
+      "peak_rss_kb": 72236
+     },
+     {
+      "comm": "landrun-5ed4a3d",
+      "pid": 30930,
+      "peak_rss_kb": 58484
+     }
+    ],
+    "process_exit_status": [
+     "lean4export pid=30930 ppid=30848 started=2026-12-03T06:44:54Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=6815744",
+     "comparator pid=30848 ppid=30844 started=2026-12-03T06:44:52Z elapsed_s=3.0 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30852 ppid=30848 started=2026-12-03T06:44:51Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30858 ppid=30848 started=2026-12-03T06:44:51Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "iou-sqp-30875 pid=30875 ppid=30860 started=2026-12-03T06:44:51Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=8290304",
+     "iou-sqp-30860 pid=30860 ppid=30848 started=2026-12-03T06:44:51Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30898 ppid=30884 started=2026-12-03T06:44:51Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "iou-sqp-30884 pid=30884 ppid=30848 started=2026-12-03T06:44:52Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean pid=30918 ppid=30903 started=2026-12-03T06:44:53Z elapsed_s=0.8 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13221888",
+     "lake pid=30903 ppid=30848 started=2026-12-03T06:44:53Z elapsed_s=1.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=30943 ppid=30930 started=2026-12-03T06:44:53Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30844 ppid=1 started=2026-12-03T06:44:51Z elapsed_s=3.0 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 12,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A5.kernel.json",
+    "log": "steps/11-pass1-4.log",
+    "log_sha256": "a6059527f86aa8d20e9a231b616df2eefab7d3f7a5441506ec4596a848279c5d",
+    "config_used": "ctl-A5.kernel.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": false,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A5.kernel.json",
+    "config_run_sha256": "276e1d2584bb793ef95d52f9f13f873e4e28e9b30a0cb3cf625d528664999855",
+    "first_try": null,
+    "nanoda_setting": null,
+    "config_sha256": "276e1d2584bb793ef95d52f9f13f873e4e28e9b30a0cb3cf625d528664999855",
+    "challenge_file": "NegCtl/KernelChallenge.lean",
+    "challenge_sha256": "4bfd68220d8b1033d6db8eac84247f1305a504852c3bab3fa535a886fc4ba554",
+    "solution_file": "NegCtl/KernelBadSol.lean",
+    "solution_sha256": "c72814536a6076b0ef44c8e3416afcdc1c148898dd9c93c7ad55eff5a365f582"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "rejects",
+      "line": null,
+      "kernel_message": "thread 'thread_0' (31069) panicked at src/tc.rs:1006:71: | assertion failed: self.def_eq(u, v)"
+     }
+    },
+    "kernel_order": [
+     "nanoda"
+    ],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "2.930s",
+     "CPU time consumed": "2.942s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 2.9,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:54Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:54Z",
+      "t_s": 0.5,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:55Z",
+      "t_s": 1.0,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:55Z",
+      "t_s": 1.0,
+      "line": "Building NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:56Z",
+      "t_s": 1.9,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:57Z",
+      "t_s": 2.9,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:57Z",
+      "t_s": 2.9,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:57Z",
+      "t_s": 2.9,
+      "line": "uncaught exception: Child exited with 101"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 2.8,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 30962,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 30999,
+      "t_s": 0.6,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31045,
+      "t_s": 2.0,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "lake",
+      "pid": 30958,
+      "peak_rss_kb": 110824
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31045,
+      "peak_rss_kb": 97488
+     },
+     {
+      "comm": "comparator",
+      "pid": 30962,
+      "peak_rss_kb": 72288
+     },
+     {
+      "comm": "lean",
+      "pid": 31058,
+      "peak_rss_kb": 41996
+     }
+    ],
+    "process_exit_status": [
+     "lean4export pid=30999 ppid=30962 started=2026-12-03T06:44:55Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31045 ppid=30962 started=2026-12-03T06:44:57Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=6815744",
+     "nanoda_bin-7aa1 pid=31064 ppid=30962 started=2026-12-03T06:44:57Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=102144",
+     "comparator pid=30962 ppid=30958 started=2026-12-03T06:44:55Z elapsed_s=2.9 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=30966 ppid=30962 started=2026-12-03T06:44:54Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=30972 ppid=30962 started=2026-12-03T06:44:54Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lean pid=30989 ppid=30974 started=2026-12-03T06:44:54Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=30974 ppid=30962 started=2026-12-03T06:44:54Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=31013 ppid=30999 started=2026-12-03T06:44:55Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "iou-sqp-31033 pid=31033 ppid=31018 started=2026-12-03T06:44:56Z elapsed_s=0.8 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=13221888",
+     "lake pid=31018 ppid=30962 started=2026-12-03T06:44:56Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=31058 ppid=31045 started=2026-12-03T06:44:56Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=30958 ppid=1 started=2026-12-03T06:44:55Z elapsed_s=2.9 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 13,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-4.json",
+    "log": "steps/12-pass2-4.log",
+    "log_sha256": "29c5fb582915d017f9a50bab0f0deff12a794392d1490cf337324b63a36671e5",
+    "config_used": "tmp/pass2-4.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.KernelChallenge",
+     "solution_module": "NegCtl.KernelBadSol",
+     "theorem_names": [
+      "NegCtl.kernelBad"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "1c7723b8da98fe33c4f03a9c363cfad0f62fed9b83b54d06d8d96da160d5b5c0",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [
+     {
+      "pid": 31064,
+      "path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+      "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+      "bytes": 1362936,
+      "t_s": 2.9
+     }
+    ],
+    "nanoda_check": "matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 65a3d1e117dc...)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "(no mismatch line; Comparator checks the statements before the axioms)",
+    "axiom_check": "fail",
+    "axiom_check_line": "uncaught exception: Illegal axiom detected: 'NegCtl.toy._native.native_decide.ax_1_1'",
+    "kernels": {},
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.716s",
+     "CPU time consumed": "1.630s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.7,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:57Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:57Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:58Z",
+      "t_s": 0.8,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:58Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyNativeSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:58Z",
+      "t_s": 1.2,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:59Z",
+      "t_s": 1.7,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyNativeSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:59Z",
+      "t_s": 1.7,
+      "line": "uncaught exception: Illegal axiom detected: 'NegCtl.toy._native.native_decide.ax_1_1'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.7,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31083,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31110,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31154,
+      "t_s": 1.3,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=31110 ppid=31083 started=2026-12-03T06:44:58Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31154 ppid=31083 started=2026-12-03T06:44:59Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=31083 ppid=31079 started=2026-12-03T06:44:58Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=31087 ppid=31083 started=2026-12-03T06:44:57Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31093 ppid=31083 started=2026-12-03T06:44:57Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31095 ppid=31083 started=2026-12-03T06:44:57Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31124 ppid=31110 started=2026-12-03T06:44:57Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=31144 ppid=31129 started=2026-12-03T06:44:58Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=31129 ppid=31083 started=2026-12-03T06:44:58Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=31168 ppid=31154 started=2026-12-03T06:44:58Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31079 ppid=1 started=2026-12-03T06:44:58Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A6.native.json",
+    "log": "steps/13-pass1-5.log",
+    "log_sha256": "a680ebb4870906bd3d12a2f40a148dc6d5c90400cc10cbf236fec81fc30f07b2",
+    "config_used": "ctl-A6.native.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": false,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A6.native.json",
+    "config_run_sha256": "006bd66ea52ec6aab03661d89e91a962d12a1f4d1e28187f0da44d2d889304f6",
+    "first_try": null,
+    "nanoda_setting": null,
+    "config_sha256": "006bd66ea52ec6aab03661d89e91a962d12a1f4d1e28187f0da44d2d889304f6",
+    "challenge_file": "NegCtl/ToyChallenge.lean",
+    "challenge_sha256": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+    "solution_file": "NegCtl/ToyNativeSol.lean",
+    "solution_sha256": "d5203dc7e074023f7af30a0a78706c8a42bc3f84808c11b1c9b79b8a018bc59f"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "(no mismatch line; Comparator checks the statements before the axioms)",
+    "axiom_check": "fail",
+    "axiom_check_line": "uncaught exception: Illegal axiom detected: 'NegCtl.toy._native.native_decide.ax_1_1'",
+    "kernels": {
+     "nanoda": {
+      "outcome": "not_run",
+      "reason": "Comparator stopped before the kernels (statement match pass, axiom check fail)"
+     }
+    },
+    "kernel_order": [],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "1.712s",
+     "CPU time consumed": "1.626s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.7,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:44:59Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:59Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:44:59Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:44:59Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyNativeSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:00Z",
+      "t_s": 1.2,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:00Z",
+      "t_s": 1.7,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyNativeSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:00Z",
+      "t_s": 1.7,
+      "line": "uncaught exception: Illegal axiom detected: 'NegCtl.toy._native.native_decide.ax_1_1'"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.7,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31187,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31214,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31258,
+      "t_s": 1.3,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=31214 ppid=31187 started=2026-12-03T06:44:59Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31258 ppid=31187 started=2026-12-03T06:45:00Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=31187 ppid=31183 started=2026-12-03T06:44:59Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=31191 ppid=31187 started=2026-12-03T06:44:59Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31197 ppid=31187 started=2026-12-03T06:44:59Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31199 ppid=31187 started=2026-12-03T06:44:59Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31228 ppid=31214 started=2026-12-03T06:44:59Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lean pid=31248 ppid=31233 started=2026-12-03T06:45:00Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=9404416",
+     "lake pid=31233 ppid=31187 started=2026-12-03T06:45:00Z elapsed_s=0.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2670080",
+     "lean pid=31271 ppid=31258 started=2026-12-03T06:45:00Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31183 ppid=1 started=2026-12-03T06:44:59Z elapsed_s=1.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-5.json",
+    "log": "steps/14-pass2-5.log",
+    "log_sha256": "3c4b018ef62ac113c22e90e36a6080acca2cd5884dbce66c9cab4ad2fe019b89",
+    "config_used": "tmp/pass2-5.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.ToyChallenge",
+     "solution_module": "NegCtl.ToyNativeSol",
+     "theorem_names": [
+      "NegCtl.toy"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "4af7cb2e16ca294004b424bc50d19bef953f5dbcb671d5f449627e9ed16e368a",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [],
+    "nanoda_check": "no nanoda exec in the exec log and no nanoda process seen by the 0.1 s poll; process accounting lists none (nanoda did not run)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running Lean default kernel on solution.' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running Lean default kernel on solution.' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "1.573s",
+     "CPU time consumed": "1.474s",
+     "Memory peak": "6.7M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.6,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:45:01Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:01Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:01Z",
+      "t_s": 0.8,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:01Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:02Z",
+      "t_s": 1.0,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:02Z",
+      "t_s": 1.6,
+      "line": "Exporting #[NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:02Z",
+      "t_s": 1.6,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:02Z",
+      "t_s": 1.6,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:02Z",
+      "t_s": 1.6,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.5,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31306,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31333,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31370,
+      "t_s": 1.1,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=31333 ppid=31306 started=2026-12-03T06:45:01Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31370 ppid=31306 started=2026-12-03T06:45:02Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "comparator pid=31306 ppid=31302 started=2026-12-03T06:45:01Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2378240",
+     "lean pid=31310 ppid=31306 started=2026-12-03T06:45:01Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31316 ppid=31306 started=2026-12-03T06:45:01Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31318 ppid=31306 started=2026-12-03T06:45:01Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31347 ppid=31333 started=2026-12-03T06:45:01Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31355 ppid=31306 started=2026-12-03T06:45:02Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31383 ppid=31370 started=2026-12-03T06:45:02Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31302 ppid=1 started=2026-12-03T06:45:01Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 10,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass1-6.json",
+    "log": "steps/16-pass1-6-key.log",
+    "log_sha256": "735a4dfb1e5fbf9864e4598591d710da8c520d59cd55e64e7b1de46563d357fa",
+    "config_used": "ctl-A7.nokey.json",
+    "label": "pass1: config as shipped plus the runner's minimal key",
+    "pass_no": 1,
+    "enable_nanoda_in_config": null,
+    "external_kernels_in_config": null,
+    "config_key_added": {
+     "enable_nanoda": false
+    },
+    "config_run": "tmp/pass1-6.json",
+    "config_run_sha256": "dcfc350813de31f46ab77ff43d74e82026391585fc5704ec6db0a431403883e6",
+    "first_try": {
+     "build": "build_failed",
+     "build_failure_line": "uncaught exception: Comparator.Config.enable_nanoda: Bool expected",
+     "statement_match": "not_reached",
+     "statement_match_line": null,
+     "axiom_check": "not_reached",
+     "axiom_check_line": null,
+     "kernels": {},
+     "kernel_order": [],
+     "okay_lines": 0,
+     "exit_code": 1,
+     "stopped_by_runner": false,
+     "stop_kind": null,
+     "stop_reason": null,
+     "stop_note": null,
+     "killed_by_runner": null,
+     "systemd": {
+      "Finished with result": "exit-code",
+      "Main processes terminated with": "code=exited/status=1",
+      "Service runtime": "89ms",
+      "CPU time consumed": "88ms",
+      "Memory peak": "6.4M",
+      "Memory swap peak": "0B"
+     },
+     "wall_s": 0.1,
+     "phases": [
+      {
+       "t_utc": "2026-12-03T06:45:01Z",
+       "t_s": 0.1,
+       "line": "uncaught exception: Comparator.Config.enable_nanoda: Bool expected"
+      }
+     ],
+     "exports": [],
+     "kernel_phase_start": null,
+     "binaries": [],
+     "exit_events": [],
+     "peak_rss_kb_per_process": [],
+     "process_exit_status": [
+      "comparator pid=31289 ppid=31285 started=2026-12-03T06:45:01Z elapsed_s=0.0 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2312704",
+      "lake pid=31285 ppid=1 started=2026-12-03T06:45:01Z elapsed_s=0.1 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+     ],
+     "process_count": 2,
+     "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A7.nokey.json",
+     "log": "steps/15-pass1-6.log",
+     "log_sha256": "ab6d0dc7928ff1050fe06977d0cb4bce54e6bd150c1575ea0d2d87a7aada70b4",
+     "config_used": "ctl-A7.nokey.json",
+     "label": "pass1, first try: the config as shipped",
+     "parse_error": "uncaught exception: Comparator.Config.enable_nanoda: Bool expected"
+    },
+    "nanoda_setting": null,
+    "config_sha256": "5636f0c2459f8cdecb8a1ebe6680c93a154fe091627c8163e5b128b126f7f007",
+    "challenge_file": "NegCtl/ToyChallenge.lean",
+    "challenge_sha256": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+    "solution_file": "NegCtl/ToyGoodSol.lean",
+    "solution_sha256": "a6a3738b2265f2780ccad01f7cfe234b118bbcd79ab80afd9f2c483fc3d17dfb"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "accepts",
+      "line": "Nanoda kernel accepts the solution"
+     },
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "nanoda",
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": "the runner had set a stop (stopped by the runner 5 s after the line 'Running Lean default kernel on solution.' (the remaining kernels of this pass are not waited for)) but the process ended on its own before the runner's signal was sent (systemd: success; code=exited/status=0)",
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "1.597s",
+     "CPU time consumed": "1.496s",
+     "Memory peak": "6.6M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.6,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:45:02Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:03Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:03Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:03Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:03Z",
+      "t_s": 1.0,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 1.6,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 1.6,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 1.6,
+      "line": "Nanoda kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 1.6,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 1.6,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 1.6,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.5,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31402,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31429,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31463,
+      "t_s": 1.1,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=31429 ppid=31402 started=2026-12-03T06:45:03Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31463 ppid=31402 started=2026-12-03T06:45:04Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "nanoda_bin-7aa1 pid=31482 ppid=31402 started=2026-12-03T06:45:04Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=102272",
+     "comparator pid=31402 ppid=31398 started=2026-12-03T06:45:03Z elapsed_s=1.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2378240",
+     "lean pid=31406 ppid=31402 started=2026-12-03T06:45:02Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31412 ppid=31402 started=2026-12-03T06:45:02Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31414 ppid=31402 started=2026-12-03T06:45:03Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31443 ppid=31429 started=2026-12-03T06:45:03Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31448 ppid=31402 started=2026-12-03T06:45:03Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "iou-sqp-31476 pid=31476 ppid=31463 started=2026-12-03T06:45:03Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31398 ppid=1 started=2026-12-03T06:45:03Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-6.json",
+    "log": "steps/17-pass2-6.log",
+    "log_sha256": "b4087125964642ebc042063f84db09e29dba06bb6da52a63839924d429f430aa",
+    "config_used": "tmp/pass2-6.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.ToyChallenge",
+     "solution_module": "NegCtl.ToyGoodSol",
+     "theorem_names": [
+      "NegCtl.toy"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "769ce3441cc86df4ff84e550dce8c506e051355e0cf07c4ed63ccbf36bf9197e",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [
+     {
+      "pid": 31482,
+      "path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+      "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+      "bytes": 1362936,
+      "t_s": 1.5
+     }
+    ],
+    "nanoda_check": "matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 65a3d1e117dc...)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "rejects",
+      "line": null,
+      "kernel_message": "thread 'main' (31581) panicked at src/tc.rs:926:71: | assertion failed: self.def_eq(u, v)"
+     }
+    },
+    "kernel_order": [
+     "nanoda"
+    ],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "2.003s",
+     "CPU time consumed": "1.912s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 2.0,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:04Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:05Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:05Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:05Z",
+      "t_s": 1.0,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:06Z",
+      "t_s": 2.0,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:06Z",
+      "t_s": 2.0,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:06Z",
+      "t_s": 2.0,
+      "line": "uncaught exception: Child exited with 101"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.9,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31501,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31528,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31562,
+      "t_s": 1.1,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "nanoda_bin-68d5",
+      "pid": 31581,
+      "t_s": 2.0,
+      "exe": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+      "sha256": "d32c9cfa7c6d1a7e2706fd69a51ec2bcef9e20c3054850ac76293d53373dcd7b",
+      "bytes": 1281720
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "lake",
+      "pid": 31497,
+      "peak_rss_kb": 110816
+     },
+     {
+      "comm": "comparator",
+      "pid": 31501,
+      "peak_rss_kb": 73492
+     },
+     {
+      "comm": "nanoda_bin-68d5",
+      "pid": 31581,
+      "peak_rss_kb": 3592
+     }
+    ],
+    "process_exit_status": [
+     "lean4export pid=31528 ppid=31501 started=2026-12-03T06:45:05Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31562 ppid=31501 started=2026-12-03T06:45:06Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=6815744",
+     "nanoda_bin-68d5 pid=31581 ppid=31501 started=2026-12-03T06:45:06Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=3852",
+     "comparator pid=31501 ppid=31497 started=2026-12-03T06:45:05Z elapsed_s=1.9 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=31505 ppid=31501 started=2026-12-03T06:45:04Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31511 ppid=31501 started=2026-12-03T06:45:04Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31513 ppid=31501 started=2026-12-03T06:45:04Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31542 ppid=31528 started=2026-12-03T06:45:04Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31547 ppid=31501 started=2026-12-03T06:45:05Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31575 ppid=31562 started=2026-12-03T06:45:05Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31497 ppid=1 started=2026-12-03T06:45:04Z elapsed_s=2.0 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A8.kernel-nanoda.json",
+    "log": "steps/18-pass1-7.log",
+    "log_sha256": "7519f5711f1a9c5c63328da398c590b6f7536ff7b6a5c432a630ac17a6b4ef11",
+    "config_used": "ctl-A8.kernel-nanoda.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": true,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A8.kernel-nanoda.json",
+    "config_run_sha256": "a9f9808f93fbaa248885935408cb1ab1653c5f99f86532bc05b2a129de1b5b56",
+    "first_try": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+     "expected_sha256": "d32c9cfa7c6d1a7e2706fd69a51ec2bcef9e20c3054850ac76293d53373dcd7b",
+     "build": "robsimmons/nanoda_lib 68d5ca9",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-68d5ca9d"
+    },
+    "config_sha256": "a9f9808f93fbaa248885935408cb1ab1653c5f99f86532bc05b2a129de1b5b56",
+    "challenge_file": "NegCtl/KernelChallenge.lean",
+    "challenge_sha256": "4bfd68220d8b1033d6db8eac84247f1305a504852c3bab3fa535a886fc4ba554",
+    "solution_file": "NegCtl/KernelBadSol.lean",
+    "solution_sha256": "c72814536a6076b0ef44c8e3416afcdc1c148898dd9c93c7ad55eff5a365f582",
+    "nanoda_binaries": [
+     {
+      "pid": 31581,
+      "path": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+      "sha256": "d32c9cfa7c6d1a7e2706fd69a51ec2bcef9e20c3054850ac76293d53373dcd7b",
+      "bytes": 1281720,
+      "t_s": 2.0
+     }
+    ],
+    "nanoda_check": "matches the runner's setting: robsimmons/nanoda_lib 68d5ca9 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-68d5ca9d, sha256 d32c9cfa7c6d...)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "rejects",
+      "line": null,
+      "kernel_message": "thread 'thread_0' (31688) panicked at src/tc.rs:1006:71: | assertion failed: self.def_eq(u, v)"
+     }
+    },
+    "kernel_order": [
+     "nanoda"
+    ],
+    "okay_lines": 0,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "exit-code",
+     "Main processes terminated with": "code=exited/status=1",
+     "Service runtime": "2.020s",
+     "CPU time consumed": "1.929s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 2.0,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:45:06Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:06Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:07Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:07Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:07Z",
+      "t_s": 1.0,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:08Z",
+      "t_s": 2.0,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.kernelBad, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.KernelBadSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:08Z",
+      "t_s": 2.0,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:08Z",
+      "t_s": 2.0,
+      "line": "uncaught exception: Child exited with 101"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.9,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31601,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31628,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31662,
+      "t_s": 1.1,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "nanoda_bin-7aa1",
+      "pid": 31681,
+      "t_s": 2.0,
+      "exe": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+      "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+      "bytes": 1362936
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [
+     {
+      "comm": "lake",
+      "pid": 31597,
+      "peak_rss_kb": 110828
+     },
+     {
+      "comm": "comparator",
+      "pid": 31601,
+      "peak_rss_kb": 73544
+     },
+     {
+      "comm": "nanoda_bin-7aa1",
+      "pid": 31681,
+      "peak_rss_kb": 3240
+     }
+    ],
+    "process_exit_status": [
+     "lean4export pid=31628 ppid=31601 started=2026-12-03T06:45:07Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31662 ppid=31601 started=2026-12-03T06:45:08Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=6815744",
+     "nanoda_bin-7aa1 pid=31681 ppid=31601 started=2026-12-03T06:45:08Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=102144",
+     "comparator pid=31601 ppid=31597 started=2026-12-03T06:45:07Z elapsed_s=2.0 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2378240",
+     "lean pid=31605 ppid=31601 started=2026-12-03T06:45:06Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31611 ppid=31601 started=2026-12-03T06:45:06Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31613 ppid=31601 started=2026-12-03T06:45:06Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31642 ppid=31628 started=2026-12-03T06:45:06Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31647 ppid=31601 started=2026-12-03T06:45:07Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31675 ppid=31662 started=2026-12-03T06:45:07Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31597 ppid=1 started=2026-12-03T06:45:06Z elapsed_s=2.0 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-7.json",
+    "log": "steps/19-pass2-7.log",
+    "log_sha256": "4516d201dcba387054b52a73ec73f975b2bd155fa948b4fecc74d93f2ea5bece",
+    "config_used": "tmp/pass2-7.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.KernelChallenge",
+     "solution_module": "NegCtl.KernelBadSol",
+     "theorem_names": [
+      "NegCtl.kernelBad"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "1c7723b8da98fe33c4f03a9c363cfad0f62fed9b83b54d06d8d96da160d5b5c0",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [
+     {
+      "pid": 31681,
+      "path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+      "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+      "bytes": 1362936,
+      "t_s": 2.0
+     }
+    ],
+    "nanoda_check": "matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 65a3d1e117dc...)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "accepts",
+      "line": "Nanoda kernel accepts the solution"
+     },
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "nanoda",
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": null,
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "1.612s",
+     "CPU time consumed": "1.513s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.6,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:45:08Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:08Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:09Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:09Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:09Z",
+      "t_s": 1.0,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 1.6,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 1.6,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 1.6,
+      "line": "Nanoda kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 1.6,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 1.6,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 1.6,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.5,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31701,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31728,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31762,
+      "t_s": 1.1,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=31728 ppid=31701 started=2026-12-03T06:45:09Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31762 ppid=31701 started=2026-12-03T06:45:09Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "nanoda_bin-68d5 pid=31781 ppid=31701 started=2026-12-03T06:45:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=4028",
+     "comparator pid=31701 ppid=31697 started=2026-12-03T06:45:09Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2378240",
+     "lean pid=31705 ppid=31701 started=2026-12-03T06:45:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31711 ppid=31701 started=2026-12-03T06:45:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31713 ppid=31701 started=2026-12-03T06:45:08Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31742 ppid=31728 started=2026-12-03T06:45:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31747 ppid=31701 started=2026-12-03T06:45:09Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31775 ppid=31762 started=2026-12-03T06:45:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31697 ppid=1 started=2026-12-03T06:45:09Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/repo/ctl-A9.toy-nanoda.json",
+    "log": "steps/20-pass1-8.log",
+    "log_sha256": "bd06eacf19ef77e68beb24acf91e2f332c67239e9fc96110aa82ee0d6acf1a3a",
+    "config_used": "ctl-A9.toy-nanoda.json",
+    "label": "pass1: config as shipped",
+    "pass_no": 1,
+    "enable_nanoda_in_config": true,
+    "external_kernels_in_config": null,
+    "config_key_added": null,
+    "config_run": "ctl-A9.toy-nanoda.json",
+    "config_run_sha256": "89624191a2eef8ad3ad68c5083c9da63d52b45476fcaeb06b9ebfb01e0f9bb82",
+    "first_try": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+     "expected_sha256": "d32c9cfa7c6d1a7e2706fd69a51ec2bcef9e20c3054850ac76293d53373dcd7b",
+     "build": "robsimmons/nanoda_lib 68d5ca9",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-68d5ca9d"
+    },
+    "config_sha256": "89624191a2eef8ad3ad68c5083c9da63d52b45476fcaeb06b9ebfb01e0f9bb82",
+    "challenge_file": "NegCtl/ToyChallenge.lean",
+    "challenge_sha256": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+    "solution_file": "NegCtl/ToyGoodSol.lean",
+    "solution_sha256": "a6a3738b2265f2780ccad01f7cfe234b118bbcd79ab80afd9f2c483fc3d17dfb",
+    "nanoda_binaries": [
+     {
+      "pid": 31781,
+      "path": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+      "sha256": "d32c9cfa7c6d1a7e2706fd69a51ec2bcef9e20c3054850ac76293d53373dcd7b",
+      "bytes": 1281720,
+      "t_s": 1.5
+     }
+    ],
+    "nanoda_check": "matches the runner's setting: robsimmons/nanoda_lib 68d5ca9 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-68d5ca9d, sha256 d32c9cfa7c6d...)"
+   },
+   {
+    "build": "built",
+    "build_failure_line": null,
+    "statement_match": "pass",
+    "statement_match_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "axiom_check": "pass",
+    "axiom_check_line": "pass (Comparator prints 'Running nanoda kernel on solution' only after the statement match and the axiom check succeed: code order, read in the Comparator source)",
+    "kernels": {
+     "nanoda": {
+      "outcome": "accepts",
+      "line": "Nanoda kernel accepts the solution"
+     },
+     "Lean default": {
+      "outcome": "accepts",
+      "line": "Lean default kernel accepts the solution"
+     }
+    },
+    "kernel_order": [
+     "nanoda",
+     "Lean default"
+    ],
+    "okay_lines": 1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "stop_kind": null,
+    "stop_reason": null,
+    "stop_note": "the runner had set a stop (stopped by the runner 5 s after the line 'Running Lean default kernel on solution.' (the remaining kernels of this pass are not waited for)) but the process ended on its own before the runner's signal was sent (systemd: success; code=exited/status=0)",
+    "killed_by_runner": null,
+    "systemd": {
+     "Finished with result": "success",
+     "Main processes terminated with": "code=exited/status=0",
+     "Service runtime": "1.610s",
+     "CPU time consumed": "1.514s",
+     "Memory peak": "6.4M",
+     "Memory swap peak": "0B"
+    },
+    "wall_s": 1.6,
+    "phases": [
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 0.1,
+      "line": "Building NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 0.3,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 0.8,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyChallenge"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:10Z",
+      "t_s": 0.8,
+      "line": "Building NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:11Z",
+      "t_s": 1.0,
+      "line": "Build completed successfully (2 jobs)."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:11Z",
+      "t_s": 1.6,
+      "line": "Exporting #[Nat, String, String.mk, Char, Char.ofNat, List, Quot, Quot.mk, Quot.lift, Quot.ind, NegCtl.toy, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList] from NegCtl.ToyGoodSol"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:11Z",
+      "t_s": 1.6,
+      "line": "Running nanoda kernel on solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:11Z",
+      "t_s": 1.6,
+      "line": "Nanoda kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:11Z",
+      "t_s": 1.6,
+      "line": "Running Lean default kernel on solution."
+     },
+     {
+      "t_utc": "2026-12-03T06:45:11Z",
+      "t_s": 1.6,
+      "line": "Lean default kernel accepts the solution"
+     },
+     {
+      "t_utc": "2026-12-03T06:45:11Z",
+      "t_s": 1.6,
+      "line": "Your solution is okay!"
+     }
+    ],
+    "exports": [],
+    "kernel_phase_start": {
+     "t_s": 1.5,
+     "why": "both exports had finished"
+    },
+    "binaries": [
+     {
+      "comm": "comparator",
+      "pid": 31799,
+      "t_s": 0.1,
+      "exe": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+      "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+      "bytes": 129561864
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31826,
+      "t_s": 0.4,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     },
+     {
+      "comm": "lean4export",
+      "pid": 31860,
+      "t_s": 1.1,
+      "exe": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+      "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+      "bytes": 249275160
+     }
+    ],
+    "exit_events": [],
+    "peak_rss_kb_per_process": [],
+    "process_exit_status": [
+     "lean4export pid=31826 ppid=31799 started=2026-12-03T06:45:10Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "lean4export pid=31860 ppid=31799 started=2026-12-03T06:45:11Z elapsed_s=0.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5226496",
+     "nanoda_bin-7aa1 pid=31879 ppid=31799 started=2026-12-03T06:45:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=102272",
+     "comparator pid=31799 ppid=31795 started=2026-12-03T06:45:10Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2378240",
+     "lean pid=31803 ppid=31799 started=2026-12-03T06:45:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "which pid=31809 ppid=31799 started=2026-12-03T06:45:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2400",
+     "lake pid=31811 ppid=31799 started=2026-12-03T06:45:10Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31840 ppid=31826 started=2026-12-03T06:45:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31845 ppid=31799 started=2026-12-03T06:45:11Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2604544",
+     "lean pid=31873 ppid=31860 started=2026-12-03T06:45:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2397696",
+     "lake pid=31795 ppid=1 started=2026-12-03T06:45:10Z elapsed_s=1.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2407936"
+    ],
+    "process_count": 11,
+    "command": "lake env /opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator /home/jctlcmpv433068ax4887dd1b8e/tmp/pass2-8.json",
+    "log": "steps/21-pass2-8.log",
+    "log_sha256": "be46274fa524a96ef14ebd6e6e037dfaab7837792d246cfa1d9b90bb82b65bdd",
+    "config_used": "tmp/pass2-8.json",
+    "label": "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1",
+    "pass_no": 2,
+    "config_pass2": {
+     "challenge_module": "NegCtl.ToyChallenge",
+     "solution_module": "NegCtl.ToyGoodSol",
+     "theorem_names": [
+      "NegCtl.toy"
+     ],
+     "definition_names": [],
+     "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+     ],
+     "enable_nanoda": true
+    },
+    "config_pass2_sha256": "769ce3441cc86df4ff84e550dce8c506e051355e0cf07c4ed63ccbf36bf9197e",
+    "export_check": null,
+    "nanoda_setting": {
+     "expected_path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_realpath": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+     "expected_sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+     "build": "ammkrn/nanoda_lib 7aa17cf6",
+     "how": "COMPARATOR_NANODA=/opt/chk1/bin/nanoda_bin-7aa17cf6"
+    },
+    "stop_after_nanoda_exit": false,
+    "nanoda_binaries": [
+     {
+      "pid": 31879,
+      "path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+      "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+      "bytes": 1362936,
+      "t_s": 1.5
+     }
+    ],
+    "nanoda_check": "matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 65a3d1e117dc...)"
+   }
+  ],
+  "build": {
+   "outcome": "built",
+   "how": "the builds Comparator runs in its sandbox in pass 1 (pass 1 with the runner's minimal config key, see deviations)"
+  },
+  "axioms": null,
+  "notes": [
+   "control project: `lake update` (writes lake-manifest.json, which `lake comparator` requires; builds nothing) exit 0"
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "09f39aed96bb0c326e3884a60e8650e92b82ba95053ed80518a25153b9353545",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "97116a4ff76ff84f10364b41e12967142dbc69a55bdbf5bcd722dcda48bdc62a",
+   "job_py_version": "v2.1 2026-12-03 (batch 1b)",
+   "note": "SHA-256 of the job.py that ran this attempt"
+  },
+  "isolation": {
+   "user": "jctlcmpv433068ax4887dd1b8e",
+   "uid": 20001,
+   "id_output": "uid=20001(jctlcmpv433068ax4887dd1b8e) gid=20001(jctlcmpv433068ax4887dd1b8e) groups=20001(jctlcmpv433068ax4887dd1b8e)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "exports": "/srv/chk1/exports 711 root; this job's export folder root:<job group> 750; saved exports root:<job group> 640 (the job user can read them, not change them)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "exec_log": {
+   "source": "fanotify FAN_OPEN_EXEC, FAN_MARK_FILESYSTEM on /, /opt, /opt/elan, /opt/chk1, /home, /home/jctlcmpv433068ax4887dd1b8e, /srv/chk1, /tmp",
+   "working": true,
+   "error": null,
+   "queue_overflows": 0
+  },
+  "commit_checked_out": "negative-control project /opt/chk1/controls (no git); file hashes in control_files",
+  "control_files": {
+   "lean-toolchain": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
+   "ctl-A2.stmt.json": "705728b6ec96cec6974401f4868368302d63223641b51bb8375a0cd804e5cd73",
+   "ctl-A3.axiom.json": "1db32a361188c226a6f40a0b119f7328dd309c7417c94bd2d69fe96188286740",
+   "controls.json": "947724350c0a1f71f310425243a83a605c88ada30b437fa6fcebaec75536169a",
+   "ctl-A0.toy.json": "dcfc350813de31f46ab77ff43d74e82026391585fc5704ec6db0a431403883e6",
+   "ctl-A6.native.json": "006bd66ea52ec6aab03661d89e91a962d12a1f4d1e28187f0da44d2d889304f6",
+   "ctl-A9.toy-nanoda.json": "89624191a2eef8ad3ad68c5083c9da63d52b45476fcaeb06b9ebfb01e0f9bb82",
+   "ctl-A8.kernel-nanoda.json": "a9f9808f93fbaa248885935408cb1ab1653c5f99f86532bc05b2a129de1b5b56",
+   "ctl-A7.nokey.json": "5636f0c2459f8cdecb8a1ebe6680c93a154fe091627c8163e5b128b126f7f007",
+   "ctl-A5.kernel.json": "276e1d2584bb793ef95d52f9f13f873e4e28e9b30a0cb3cf625d528664999855",
+   "lakefile.toml": "27f2a4b071cff7e00ab4c7b1827388c0bc200afbb3e698fa67754c013cdeb18d",
+   "ctl-A4.sorry.json": "b46b02d099c4f7017e547f3acfee723ccb926d023076b2c834a5d807d05799bb",
+   "NegCtl/AxiomsCtl.lean": "9a07358c6f6b1c762039e6d65e6c84a6547d12e68be9ddc37ca91cd752efc2be",
+   "NegCtl/ToyGoodSol.lean": "a6a3738b2265f2780ccad01f7cfe234b118bbcd79ab80afd9f2c483fc3d17dfb",
+   "NegCtl/ToyAxiomSol.lean": "9904f193028e3b84fd1dfdb9836cc4d172db92559a8963520511c430cb2b7a75",
+   "NegCtl/ToySorrySol.lean": "9d0b3c24e36580fb7495ecb9e4a1920b415e31f1f021dc1d3a937dee384f7c05",
+   "NegCtl/AxiomsNative.lean": "57fa6b94d1d822f20104b77cf68cec43cbf295b4bd60060ba422578fbe5d84bd",
+   "NegCtl/ToyStmtSol.lean": "12e246f9a30139f6dc846da08658f7a2b283a013fb22882b170959b19bf37d32",
+   "NegCtl/KernelChallenge.lean": "4bfd68220d8b1033d6db8eac84247f1305a504852c3bab3fa535a886fc4ba554",
+   "NegCtl/ToyChallenge.lean": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+   "NegCtl/ToyNativeSol.lean": "d5203dc7e074023f7af30a0a78706c8a42bc3f84808c11b1c9b79b8a018bc59f",
+   "NegCtl/KernelBadSol.lean": "c72814536a6076b0ef44c8e3416afcdc1c148898dd9c93c7ad55eff5a365f582"
+  },
+  "control_expectations": {
+   "A0.toy": "positive control: 2+2=4 by decide (expected: accepts)",
+   "A2.stmt": "changed statement (expected: statement mismatch)",
+   "A3.axiom": "extra axiom (expected: illegal axiom NegCtl.extraAx)",
+   "A4.sorry": "sorry (expected: illegal axiom sorryAx)",
+   "A5.kernel": "ill-typed proof added with the kernel check skipped (expected: kernels reject with a type error)",
+   "A6.native": "native_decide (expected: illegal axiom from Lean.ofReduceBool)",
+   "A7.nokey": "positive control whose config has no enable_nanoda key (expected: accepts; a Comparator that requires the key cannot read it, so the runner adds \"enable_nanoda\": false and records a runner deviation)",
+   "A8.kernel-nanoda": "the A5 kernel-bad solution with enable_nanoda: true (expected: the pass-1 nanoda build rejects it; the Lean kernel rejects it where it runs)",
+   "A9.toy-nanoda": "positive control with enable_nanoda: true (expected: the pass-1 nanoda build accepts)",
+   "ax_native": "class B: a theorem proved by native_decide (expected: `#print axioms` lists an axiom outside propext / Quot.sound / Classical.choice)"
+  },
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "lean_version": "Lean (version 4.33.0, aarch64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "tools": {
+   "nanoda_pass2": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+    "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6"
+   },
+   "nanoda_bundled_with_toolchain": "not present in this toolchain's bin/",
+   "comparator": {
+    "repo": "https://github.com/leanprover/comparator.git",
+    "commit": "68a064109f01c08f47c8edc9f51d6a2bbffaa188",
+    "tag": null,
+    "binary": "/opt/chk1/bin/comparator-68a064109f/.lake/build/bin/comparator",
+    "sha256": "164bf18f17223898c6fded27c49e64a0543becdd28fa72f9459f6c4b486b987d",
+    "built_with_toolchain": "leanprover/lean4:v4.33.0-rc1",
+    "built_with_lean": "Lean (version 4.33.0-rc1, aarch64-unknown-linux-gnu, commit 62eed1db4d67327ec8120be05f1a1b0847d74561, Release)",
+    "source_of_pin": "as for the claims in used_by"
+   },
+   "lean4export": {
+    "repo": "https://github.com/leanprover/lean4export.git",
+    "commit": "15f6055e299ad5b89345e533cc2192f4cc00f659",
+    "tag": null,
+    "binary": "/opt/chk1/bin/lean4export-15f6055e29-v4.33.0/.lake/build/bin/lean4export",
+    "sha256": "4bac3563125b296123283eecc7a49dc91a1c30bc41c199113c41c9258b42ef28",
+    "built_with_toolchain": "leanprover/lean4:v4.33.0",
+    "own_toolchain_file": "leanprover/lean4:v4.33.0",
+    "source_of_pin": "as for the claims in used_by"
+   },
+   "landrun": {
+    "commit": "5ed4a3db3a4ad930d577215c6b9abaa19df7f99f",
+    "binary": "/opt/chk1/bin/landrun-5ed4a3d",
+    "sha256": "f23950e115e8b18e823904a2763384991c83bc34285c274bc55aabf38ccaa01e",
+    "why": "this Comparator passes the command to landrun without a `--` in front; landrun 811cfff then swallows the command's own `--` (tested on a chk1 box: `landrun ... echo A -- B` prints `A B`), landrun 5ed4a3db passes it through (prints `A -- B`)"
+   },
+   "nanoda_pass1": {
+    "commit": "68d5ca9db226849b41a6fff59d796ff19d0a8840",
+    "repo": "https://github.com/robsimmons/nanoda_lib.git",
+    "binary": "/opt/chk1/bin/nanoda_bin-68d5ca9d",
+    "sha256": "d32c9cfa7c6d1a7e2706fd69a51ec2bcef9e20c3054850ac76293d53373dcd7b",
+    "note": "used only if the config pass 1 runs enables nanoda"
+   }
+  },
+  "cache_get": "not run (Mathlib is not a dependency in lake-manifest.json)",
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "572463860c17ee680a5ac3064521278f89f9b696c4448f899c39efb500480a4f",
+   "steps/17-pass2-6.log": "b4087125964642ebc042063f84db09e29dba06bb6da52a63839924d429f430aa",
+   "steps/12-pass2-4.json": "905ad933b63cc14b6f80f34c320b1174880932dfb0cf0bae5904911decd5146b",
+   "steps/19-pass2-7.log": "4516d201dcba387054b52a73ec73f975b2bd155fa948b4fecc74d93f2ea5bece",
+   "steps/14-pass2-5.json": "75d4b5854a9e4ecace725a6d2bf494f23654f9e01ffec8dcfe8c0499c4c3b136",
+   "steps/11-pass1-4.log": "a6059527f86aa8d20e9a231b616df2eefab7d3f7a5441506ec4596a848279c5d",
+   "steps/21-pass2-8.json": "149bdb6c7f368dbd63ffa731759d99717624e0066a3723ec5471610802495af0",
+   "steps/01-lake-update.log": "03106e593223ec1f6ea6b09225549f222e8102443da8adcbf887c1bf7967d381",
+   "steps/13-pass1-5.log": "a680ebb4870906bd3d12a2f40a148dc6d5c90400cc10cbf236fec81fc30f07b2",
+   "steps/06-pass2-1.json": "3ce5f7b9da9eb5a28b8ad736129d39ea13449228c6671680e1315d765a3fffb5",
+   "steps/01-lake-update.json": "65abeffb6679d5cc607bec4f29245586923eec9f35cf598e3305eae7d85eac86",
+   "steps/05-pass1-1.log": "5e773324d0d4355ab4cf80b90626262078b43f1bf119349e50f7a5f4a8a1dd94",
+   "steps/03-pass1-0.json": "17ada283aac838856868b25873315353fe131f31c5d3c4579823a824066de39f",
+   "steps/03-pass1-0.log": "131a5a82cb3754edf7eeabd0d09de2eae48dadd3380e9a09bddf8162f148a832",
+   "steps/07-pass1-2.json": "046345d6c587ed20abddb0b829c866690da492c62297e8df996833fcd9b04b39",
+   "steps/13-pass1-5.json": "9df93f8fb255ef26fe49c632459a64ff90710269ebcaf2cf5fd9683cc5145c90",
+   "steps/21-pass2-8.log": "be46274fa524a96ef14ebd6e6e037dfaab7837792d246cfa1d9b90bb82b65bdd",
+   "steps/04-pass2-0.json": "8ce1a5e362c981eb6a5625e276658caae87788f0882484b4a2ed4646bf99e07e",
+   "steps/17-pass2-6.json": "e1f342ceb41e9d223c6d7d105dcc0bf2687af4aacd72b89769a9b3d50b45efdd",
+   "steps/05-pass1-1.json": "955e36c158fd4bce47999d042cf7b9c352e5c37276611da48b78780645df425c",
+   "steps/19-pass2-7.json": "ec09cb5c333eff3e74b66cca05bf9f682027e479195667c95bb3a22f6eb8530b",
+   "steps/11-pass1-4.json": "9dba8ba8cc03df28236c5f8ae6908e10da10fd7c88993403560dd1fed99b6f72",
+   "steps/15-pass1-6.log": "ab6d0dc7928ff1050fe06977d0cb4bce54e6bd150c1575ea0d2d87a7aada70b4",
+   "steps/02-copy-for-pass2.json": "ed4cb9e1587ec55efc3c97b78e4124c0d4fe1b63c88b71e832aed3f8e6cae57a",
+   "steps/07-pass1-2.log": "3325f56728f4a45170a53ee17356bdf2de6610a3e917e501d0db1221074614c0",
+   "steps/15-pass1-6.json": "cd6ff62e8cef3a181f4e353f00f07a82186e68b102fcdbb47a07d99c64ed697a",
+   "steps/18-pass1-7.log": "7519f5711f1a9c5c63328da398c590b6f7536ff7b6a5c432a630ac17a6b4ef11",
+   "steps/12-pass2-4.log": "29c5fb582915d017f9a50bab0f0deff12a794392d1490cf337324b63a36671e5",
+   "steps/10-pass2-3.log": "8da41f4abc464402a3850b29346675268b4de142e5cc742ea7855866425c85cb",
+   "steps/06-pass2-1.log": "f97987428ccfbf87394629e5ebc98f6b8fb0adebae51837f1bf6ef1059fc5e31",
+   "steps/16-pass1-6-key.log": "735a4dfb1e5fbf9864e4598591d710da8c520d59cd55e64e7b1de46563d357fa",
+   "steps/08-pass2-2.log": "2bc0eb15a4deeda1fbeb2ec7b3ef171715a80008711b00d51b990c64d952a7a6",
+   "steps/20-pass1-8.json": "89881d910a2270adb14d0a9cb9acb0501de57211a3c429a4023a94dac383aba0",
+   "steps/14-pass2-5.log": "3c4b018ef62ac113c22e90e36a6080acca2cd5884dbce66c9cab4ad2fe019b89",
+   "steps/08-pass2-2.json": "28797676eadd47fd5e96461bee0621daf0754d83b1853156dd78fe37fbde61ff",
+   "steps/02-copy-for-pass2.log": "a7e4befc0f493f1431fad9ff622ea0d9d81cfc4b056db876768f6f827ef769b2",
+   "steps/10-pass2-3.json": "24e82ff05c6def6319a248ebb9b7695accc6b62258d7f9899907317f2b016e22",
+   "steps/09-pass1-3.json": "2ef626ca2871df24350daa1b2b66acdbe0cc947389371673c4076be0284ae1d1",
+   "steps/18-pass1-7.json": "0862d2fd8a3db2bc53ba8af5eb0c0ad5b44771abe900d3379826898d3e11b263",
+   "steps/04-pass2-0.log": "c2fa40d385401a5ff3ea3200888122ef983df680b346bd27fbb65df0564753d6",
+   "steps/20-pass1-8.log": "bd06eacf19ef77e68beb24acf91e2f332c67239e9fc96110aa82ee0d6acf1a3a",
+   "steps/09-pass1-3.log": "ea43cd0dd61257b84a9f6f491982c08fd084ae4d690662d6a879fd7e04858d96",
+   "steps/16-pass1-6-key.json": "80f17888163158628a41b2bf457bc6d200750b74861da641bd73186bcf6167fe"
+  },
+  "_path": "ctl_copy/out/ctl-cmp-v4.33.0-68a0641-e15f6-n68d5.a1"
+ }
+}

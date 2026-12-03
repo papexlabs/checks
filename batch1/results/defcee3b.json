@@ -1,0 +1,477 @@
+{
+ "claim_id": "defcee3b",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-3",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T19:49:00Z",
+   "ended": "2026-12-02T19:58:29Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "defcee3b",
+  "kind": "claim",
+  "title": "On Erd\u0151s's Multiplicative Representation Problem",
+  "url": "https://github.com/rishigajjala/erdos-796-lean",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "rishigajjala/erdos-796-lean",
+  "commit": "37f72e245ffec2bc31326d2388547f05ab02f13c",
+  "commit_source": "pinned in the claim",
+  "project_dir": ".",
+  "toolchain_expected": "leanprover/lean4:v4.30.0",
+  "recipe": "build-axioms",
+  "size": "M",
+  "repo_instructions": "README.md:39-43: `lake exe cache get; lake build Erdos796.FullProof; ./scripts/audit.sh`; scripts/audit.sh:15-21 builds Erdos796.FullProof and runs `lake env lean --trust=0 Audit.lean`, requiring exactly seven standard-axiom lines. CI .github/workflows/lean.yml:23-33: lean-action with build-args Erdos796.FullProof, use-mathlib-cache, leanchecker: true, then ./scripts/audit.sh.",
+  "deviations": [
+   "scripts/audit.sh itself is not run: its grep for sorry/admit/axiom/unsafe/native_decide/interval_decide (audit.sh:7-12) and its check that exactly seven lines read [propext, Classical.choice, Quot.sound] (audit.sh:23-31) are shell, not Lean",
+   "CI's lean-action `leanchecker: true` step (lean.yml:30) is not run"
+  ],
+  "notes": [
+   "Plain `lake build` would NOT check the proof: the default target lean_lib Erdos796 root (Erdos796.lean) imports only Erdos796.Core and Erdos796.Statement; the build target must be Erdos796.FullProof (README.md:41, lean.yml:28).",
+   "Depends on PrimeNumberTheoremAnd at 80c12dfd (lakefile.lean:12-14) via PrimeNumberTheoremAnd.Consequences and PrimeNumberTheoremAnd.IEANTN.Mertens; these are not in the Mathlib cache and must compile from source, hence M although own Lean is about 0.7 MB (78 files).",
+   "Mathlib commit c5ea0035 from the leanprover-community URL."
+  ],
+  "lean_bytes_in_project": 703396,
+  "build_targets": [
+   "Erdos796.FullProof"
+  ],
+  "theorems": [
+   {
+    "module": "Erdos796.FullProof",
+    "name": "Erdos796.erdosProblem796",
+    "where": "Erdos796/FullProof.lean:33"
+   },
+   {
+    "module": "Erdos796.FullProof",
+    "name": "Erdos796.hasSecondOrderConstant",
+    "where": "Erdos796/FullProof.lean:25"
+   },
+   {
+    "module": "Erdos796.FullProof",
+    "name": "Erdos796.Gamma_bounds",
+    "where": "Erdos796/FullProof.lean:38"
+   },
+   {
+    "module": "Erdos796.MertensExplicitUpper",
+    "name": "Erdos796.mertensM_lt_933_div_1000",
+    "where": "Erdos796/MertensExplicitUpper.lean:142"
+   },
+   {
+    "module": "Erdos796.FullProof",
+    "name": "Erdos796.secondOrderConstant_lt_fifteen",
+    "where": "Erdos796/FullProof.lean:49"
+   }
+  ],
+  "theorem_note": "README.md:49-57 'Main declarations' lists exactly these five, all assembled in Erdos796/FullProof.lean (namespace Erdos796, line 17): line 33 `theorem erdosProblem796 : ErdosProblem796`, 25 hasSecondOrderConstant, 38 Gamma_bounds, 49 secondOrderConstant_lt_fifteen; mertensM_lt_933_div_1000 is at MertensExplicitUpper.lean:142 (namespace Erdos796, line 13). Audit.lean:8-14 prints axioms of these plus finite_cutoff_100_lt, finite_cutoff_100_combined_lt, MertensM_lt_one.",
+  "repo_commands": [
+   [
+    "lake",
+    "env",
+    "lean",
+    "--trust=0",
+    "Audit.lean"
+   ]
+  ]
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "defcee3b",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "On Erd\u0151s's Multiplicative Representation Problem",
+  "claim_url": "https://github.com/rishigajjala/erdos-796-lean",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "rishigajjala/erdos-796-lean",
+  "commit_requested": "37f72e245ffec2bc31326d2388547f05ab02f13c",
+  "project_dir": ".",
+  "repo_instructions": "README.md:39-43: `lake exe cache get; lake build Erdos796.FullProof; ./scripts/audit.sh`; scripts/audit.sh:15-21 builds Erdos796.FullProof and runs `lake env lean --trust=0 Audit.lean`, requiring exactly seven standard-axiom lines. CI .github/workflows/lean.yml:23-33: lean-action with build-args Erdos796.FullProof, use-mathlib-cache, leanchecker: true, then ./scripts/audit.sh.",
+  "deviations": [
+   "scripts/audit.sh itself is not run: its grep for sorry/admit/axiom/unsafe/native_decide/interval_decide (audit.sh:7-12) and its check that exactly seven lines read [propext, Classical.choice, Quot.sound] (audit.sh:23-31) are shell, not Lean",
+   "CI's lean-action `leanchecker: true` step (lean.yml:30) is not run"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T19:49:00Z",
+  "finished_utc": "2026-12-02T19:56:29Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/jdefcee3bx9617d3299f/repo; cd /home/jdefcee3bx9617d3299f/repo; git remote add origin https://github.com/rishigajjala/erdos-796-lean.git; git fetch -q --depth 1 origin 37f72e245ffec2bc31326d2388547f05ab02f13c; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 0.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "55cdb1fded0c75074fc56a8e4bc9709d745356020751273838c4c881a0caa09c"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 102.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "8fb5f297ffaebd72e36bfc58e647dabbbb2c34eac90b02278bf7c6c7e154c2fa"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build Erdos796.FullProof",
+    "wall_s": 316.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "6f2e4f8a6800ed1bc46b31be1b61ff73a4c7f28c728800bc35f90b0666a589e0"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build Erdos796.FullProof Erdos796.MertensExplicitUpper",
+    "wall_s": 2.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "f1d6f342e4e78678df208aa1dac1361e1237895971961c8b7831333d88426e16"
+   },
+   {
+    "n": 5,
+    "name": "repo-cmd-0",
+    "command": "lake env lean --trust=0 Audit.lean",
+    "wall_s": 3.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "646d6c3404fd638792bf563a60bd1bce30407b1dfc460a420a8ba879a3931bae"
+   },
+   {
+    "n": 6,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/jdefcee3bx9617d3299f/tmp/PapexAxioms0.lean",
+    "wall_s": 3.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/06-print-axioms-0.log",
+    "log_sha256": "aa45969c28632ae229873b408e10cba5a82084356508a8f24ae3a2653e246d85"
+   },
+   {
+    "n": 7,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/jdefcee3bx9617d3299f/tmp/PapexAxioms1.lean",
+    "wall_s": 3.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/07-print-axioms-1.log",
+    "log_sha256": "8df6c7810747a1d173509e96ebf4d8675e7626fc9a30fce36bfb0040c1224cd1"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build Erdos796.FullProof",
+   "exit_code": 0,
+   "wall_s": 316.0,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "5min 15.951s",
+    "CPU time consumed": "29min 24.780s",
+    "Memory peak": "6.3M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 55008,
+     "peak_rss_kb": 5031776
+    },
+    {
+     "comm": "lean",
+     "pid": 55029,
+     "peak_rss_kb": 4671676
+    },
+    {
+     "comm": "lean",
+     "pid": 53961,
+     "peak_rss_kb": 4614788
+    },
+    {
+     "comm": "lean",
+     "pid": 54817,
+     "peak_rss_kb": 4607472
+    },
+    {
+     "comm": "lean",
+     "pid": 56070,
+     "peak_rss_kb": 4577152
+    },
+    {
+     "comm": "lean",
+     "pid": 54318,
+     "peak_rss_kb": 4483888
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "6f2e4f8a6800ed1bc46b31be1b61ff73a4c7f28c728800bc35f90b0666a589e0",
+   "modules_build": {
+    "command": "lake build Erdos796.FullProof Erdos796.MertensExplicitUpper",
+    "exit_code": 0,
+    "wall_s": 2.1,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "f1d6f342e4e78678df208aa1dac1361e1237895971961c8b7831333d88426e16",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "Erdos796.FullProof",
+     "file": "import Erdos796.FullProof\n\n#print axioms Erdos796.erdosProblem796\n#print axioms Erdos796.hasSecondOrderConstant\n#print axioms Erdos796.Gamma_bounds\n#print axioms Erdos796.secondOrderConstant_lt_fifteen\n",
+     "command": "lake env lean /home/jdefcee3bx9617d3299f/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 3.4,
+     "killed_by_runner": null,
+     "log": "steps/06-print-axioms-0.log",
+     "log_sha256": "aa45969c28632ae229873b408e10cba5a82084356508a8f24ae3a2653e246d85"
+    },
+    {
+     "module": "Erdos796.MertensExplicitUpper",
+     "file": "import Erdos796.MertensExplicitUpper\n\n#print axioms Erdos796.mertensM_lt_933_div_1000\n",
+     "command": "lake env lean /home/jdefcee3bx9617d3299f/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 3.4,
+     "killed_by_runner": null,
+     "log": "steps/07-print-axioms-1.log",
+     "log_sha256": "8df6c7810747a1d173509e96ebf4d8675e7626fc9a30fce36bfb0040c1224cd1"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "Erdos796.erdosProblem796",
+     "module": "Erdos796.FullProof",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos796.erdosProblem796' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos796.hasSecondOrderConstant",
+     "module": "Erdos796.FullProof",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos796.hasSecondOrderConstant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos796.Gamma_bounds",
+     "module": "Erdos796.FullProof",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos796.Gamma_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos796.mertensM_lt_933_div_1000",
+     "module": "Erdos796.MertensExplicitUpper",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos796.mertensM_lt_933_div_1000' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos796.secondOrderConstant_lt_fifteen",
+     "module": "Erdos796.FullProof",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos796.secondOrderConstant_lt_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "README.md:49-57 'Main declarations' lists exactly these five, all assembled in Erdos796/FullProof.lean (namespace Erdos796, line 17): line 33 `theorem erdosProblem796 : ErdosProblem796`, 25 hasSecondOrderConstant, 38 Gamma_bounds, 49 secondOrderConstant_lt_fifteen; mertensM_lt_933_div_1000 is at MertensExplicitUpper.lean:142 (namespace Erdos796, line 13). Audit.lean:8-14 prints axioms of these plus finite_cutoff_100_lt, finite_cutoff_100_combined_lt, MertensM_lt_one."
+  },
+  "notes": [
+   "Plain `lake build` would NOT check the proof: the default target lean_lib Erdos796 root (Erdos796.lean) imports only Erdos796.Core and Erdos796.Statement; the build target must be Erdos796.FullProof (README.md:41, lean.yml:28).",
+   "Depends on PrimeNumberTheoremAnd at 80c12dfd (lakefile.lean:12-14) via PrimeNumberTheoremAnd.Consequences and PrimeNumberTheoremAnd.IEANTN.Mertens; these are not in the Mathlib cache and must compile from source, hence M although own Lean is about 0.7 MB (78 files).",
+   "Mathlib commit c5ea0035 from the leanprover-community URL."
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "584e9d481d4a1e8253f5779c12467a49b4dfff59a1e1147ac209c91c4ab98ea3",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+   "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+  },
+  "isolation": {
+   "user": "jdefcee3bx9617d3299f",
+   "uid": 20002,
+   "id_output": "uid=20002(jdefcee3bx9617d3299f) gid=20002(jdefcee3bx9617d3299f) groups=20002(jdefcee3bx9617d3299f)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "37f72e245ffec2bc31326d2388547f05ab02f13c",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "lean_version": "Lean (version 4.30.0, aarch64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+  "tools": {
+   "lean": "Lean (version 4.30.0, aarch64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 102.2,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [
+   {
+    "command": "lake env lean --trust=0 Audit.lean",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 3.5,
+    "killed_by_runner": null,
+    "print_axioms_lines": [
+     {
+      "theorem": "Erdos796.finite_cutoff_100_lt",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos796.finite_cutoff_100_combined_lt",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos796.mertensM_lt_933_div_1000",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos796.MertensM_lt_one",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos796.secondOrderConstant_lt_fifteen",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos796.hasSecondOrderConstant",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "Erdos796.erdosProblem796",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     }
+    ],
+    "error_lines": [],
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "646d6c3404fd638792bf563a60bd1bce30407b1dfc460a420a8ba879a3931bae"
+   }
+  ],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "e9df022665f9a573932ab8acde1632c4e83463be40b6b3d07427d419d6c8adb7",
+   "steps/06-print-axioms-0.json": "d201be801203deb123bc86879b776d372b33cc2c058c81daa74b7463c1940ba3",
+   "steps/05-repo-cmd-0.json": "2f7e584a7d43d1ab2f75e76481c5d3853afca80d6ab8e74e83ccca18d9b9b02e",
+   "steps/06-print-axioms-0.log": "aa45969c28632ae229873b408e10cba5a82084356508a8f24ae3a2653e246d85",
+   "steps/04-build-modules.log": "f1d6f342e4e78678df208aa1dac1361e1237895971961c8b7831333d88426e16",
+   "steps/02-cache-get.log": "8fb5f297ffaebd72e36bfc58e647dabbbb2c34eac90b02278bf7c6c7e154c2fa",
+   "steps/07-print-axioms-1.log": "8df6c7810747a1d173509e96ebf4d8675e7626fc9a30fce36bfb0040c1224cd1",
+   "steps/01-clone.log": "55cdb1fded0c75074fc56a8e4bc9709d745356020751273838c4c881a0caa09c",
+   "steps/05-repo-cmd-0.log": "646d6c3404fd638792bf563a60bd1bce30407b1dfc460a420a8ba879a3931bae",
+   "steps/03-build.json": "f12270fa5270169d9845ea4595e83fde4d9950bb717a0b8a37f186368338527b",
+   "steps/02-cache-get.json": "5a09043e0ee32068bf04f6f54683baf5b2bbc52ef4d718d0c7ba05063520a2af",
+   "steps/07-print-axioms-1.json": "670b87c543c0091c2c27d6d76871719c3e1866a61421b0a3c5623b3b58800c93",
+   "steps/04-build-modules.json": "7516e20b8ed35d23a7fbf58c78c1f4b636a9948abaf425d9355783621740c60c",
+   "steps/03-build.log": "6f2e4f8a6800ed1bc46b31be1b61ff73a4c7f28c728800bc35f90b0666a589e0",
+   "steps/01-clone.json": "17f0eca143067cb9deaa4e0fca96d5eebf5c27737f9b55df7ad0a843d5044635"
+  },
+  "_path": "ctl_copy/out/defcee3b.a1"
+ }
+}

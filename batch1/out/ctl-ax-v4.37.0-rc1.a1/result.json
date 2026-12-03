@@ -1,0 +1,244 @@
+{
+ "schema": "papex-chk1-result/v1",
+ "claim_id": "ctl-ax-v4.37.0-rc1",
+ "attempt": 1,
+ "kind": "control",
+ "title": "negative controls for build-axioms with leanprover/lean4:v4.37.0-rc1",
+ "claim_url": null,
+ "statement_path": null,
+ "cls": "control",
+ "recipe": "build-axioms",
+ "repo": null,
+ "commit_requested": null,
+ "project_dir": ".",
+ "repo_instructions": null,
+ "deviations": [],
+ "config_choice": null,
+ "started_utc": "2026-12-02T19:10:55Z",
+ "finished_utc": "2026-12-02T19:11:58Z",
+ "steps": [
+  {
+   "n": 1,
+   "name": "lake-update",
+   "command": "lake update",
+   "wall_s": 0.3,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/01-lake-update.log",
+   "log_sha256": "1e29d04bbcf20282116e82ebac880acbde66fb1797bbc560ee31a18d851d33e2"
+  },
+  {
+   "n": 2,
+   "name": "build",
+   "command": "lake build",
+   "wall_s": 1.1,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/02-build.log",
+   "log_sha256": "818b59fed42c3af31266d1c7e418d22533b60856f0c5d53a61eff871cff1566d"
+  },
+  {
+   "n": 3,
+   "name": "build-modules",
+   "command": "lake build NegCtl.AxiomsCtl",
+   "wall_s": 0.2,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/03-build-modules.log",
+   "log_sha256": "39ffc338f23dccfa7e7bde8b67ad6358fd878a92a29efe93ae223046f6248fa5"
+  },
+  {
+   "n": 4,
+   "name": "print-axioms-0",
+   "command": "lake env lean /home/jctlaxv4370rc1x7a5ccd7b92/tmp/PapexAxioms0.lean",
+   "wall_s": 0.2,
+   "exit_code": 0,
+   "killed_by_runner": null,
+   "log": "steps/04-print-axioms-0.log",
+   "log_sha256": "3705e7e24c86f6e88a3305cdbf0aff4497b7dc53e0255865adee17920aa5a5c6"
+  }
+ ],
+ "passes": [],
+ "build": {
+  "outcome": "built",
+  "command": "lake build",
+  "exit_code": 0,
+  "wall_s": 1.1,
+  "killed_by_runner": null,
+  "systemd": {
+   "Finished with result": "success",
+   "Main processes terminated with": "code=exited/status=0",
+   "Service runtime": "1.077s",
+   "CPU time consumed": "1.867s",
+   "Memory peak": "8.8M",
+   "Memory swap peak": "0B"
+  },
+  "warnings_declaration_uses_sorry": 0,
+  "failure_line": null,
+  "peak_rss_kb_per_process": [],
+  "log": "steps/02-build.log",
+  "log_sha256": "818b59fed42c3af31266d1c7e418d22533b60856f0c5d53a61eff871cff1566d",
+  "modules_build": {
+   "command": "lake build NegCtl.AxiomsCtl",
+   "exit_code": 0,
+   "wall_s": 0.2,
+   "killed_by_runner": null,
+   "log": "steps/03-build-modules.log",
+   "log_sha256": "39ffc338f23dccfa7e7bde8b67ad6358fd878a92a29efe93ae223046f6248fa5",
+   "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+  }
+ },
+ "axioms": {
+  "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+  "runs": [
+   {
+    "module": "NegCtl.AxiomsCtl",
+    "file": "import NegCtl.AxiomsCtl\n\n#print axioms NegCtl.ax_good\n#print axioms NegCtl.ax_sorry\n#print axioms NegCtl.ax_extra\n#print axioms NegCtl.ax_classical\n",
+    "command": "lake env lean /home/jctlaxv4370rc1x7a5ccd7b92/tmp/PapexAxioms0.lean",
+    "exit_code": 0,
+    "wall_s": 0.2,
+    "killed_by_runner": null,
+    "log": "steps/04-print-axioms-0.log",
+    "log_sha256": "3705e7e24c86f6e88a3305cdbf0aff4497b7dc53e0255865adee17920aa5a5c6"
+   }
+  ],
+  "theorems": [
+   {
+    "theorem": "NegCtl.ax_good",
+    "module": "NegCtl.AxiomsCtl",
+    "axioms": [],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'NegCtl.ax_good' does not depend on any axioms",
+    "outcome": "only standard axioms"
+   },
+   {
+    "theorem": "NegCtl.ax_sorry",
+    "module": "NegCtl.AxiomsCtl",
+    "axioms": [
+     "sorryAx"
+    ],
+    "sorryAx": true,
+    "outside_standard_three": [
+     "sorryAx"
+    ],
+    "line": "'NegCtl.ax_sorry' depends on axioms: [sorryAx]",
+    "outcome": "axioms outside propext / Quot.sound / Classical.choice: sorryAx"
+   },
+   {
+    "theorem": "NegCtl.ax_extra",
+    "module": "NegCtl.AxiomsCtl",
+    "axioms": [
+     "NegCtl.axExtra"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [
+     "NegCtl.axExtra"
+    ],
+    "line": "'NegCtl.ax_extra' depends on axioms: [NegCtl.axExtra]",
+    "outcome": "axioms outside propext / Quot.sound / Classical.choice: NegCtl.axExtra"
+   },
+   {
+    "theorem": "NegCtl.ax_classical",
+    "module": "NegCtl.AxiomsCtl",
+    "axioms": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "sorryAx": false,
+    "outside_standard_three": [],
+    "line": "'NegCtl.ax_classical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "outcome": "only standard axioms"
+   }
+  ],
+  "theorem_source": "control theorems in /opt/chk1/controls/NegCtl/AxiomsCtl.lean"
+ },
+ "notes": [
+  "control project: `lake update` (writes lake-manifest.json, which `lake comparator` requires; builds nothing) exit 0"
+ ],
+ "limits_s": {
+  "clone": 1800,
+  "cache": 3600,
+  "build": 21600,
+  "kernel1": 57600,
+  "kernel2": 28800,
+  "axioms": 3600,
+  "direct": 28800
+ },
+ "plan_sha256": "3a217a75a9a17ac4414906faec7b4d7be993f7e25accb9b997c9a871dd8456dc",
+ "box": {
+  "itype": "r7g.2xlarge",
+  "ami": "ami-REDACTED",
+  "kernel": "7.0.0-1014-aws",
+  "os": "Ubuntu 24.04.5 LTS",
+  "nproc": 8,
+  "hostname": "ip-REDACTED"
+ },
+ "isolation": {
+  "user": "jctlaxv4370rc1x7a5ccd7b92",
+  "uid": 20002,
+  "id_output": "uid=20002(jctlaxv4370rc1x7a5ccd7b92) gid=20002(jctlaxv4370rc1x7a5ccd7b92) groups=20002(jctlaxv4370rc1x7a5ccd7b92)",
+  "sudo": "none",
+  "home_mode": "700",
+  "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+  "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+  "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+  "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+  "one_job_per_user": true
+ },
+ "commit_checked_out": "negative-control project /opt/chk1/controls (no git); file hashes in control_files",
+ "control_files": {
+  "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+  "ctl-A2.stmt.json": "705728b6ec96cec6974401f4868368302d63223641b51bb8375a0cd804e5cd73",
+  "ctl-A3.axiom.json": "1db32a361188c226a6f40a0b119f7328dd309c7417c94bd2d69fe96188286740",
+  "controls.json": "5dfa1ef855760f56e10753ef94042bc9dafdc6aac70e04e46a50ace462abdea3",
+  "ctl-A0.toy.json": "dcfc350813de31f46ab77ff43d74e82026391585fc5704ec6db0a431403883e6",
+  "ctl-A6.native.json": "006bd66ea52ec6aab03661d89e91a962d12a1f4d1e28187f0da44d2d889304f6",
+  "ctl-A5.kernel.json": "276e1d2584bb793ef95d52f9f13f873e4e28e9b30a0cb3cf625d528664999855",
+  "lakefile.toml": "27f2a4b071cff7e00ab4c7b1827388c0bc200afbb3e698fa67754c013cdeb18d",
+  "ctl-A4.sorry.json": "b46b02d099c4f7017e547f3acfee723ccb926d023076b2c834a5d807d05799bb",
+  "NegCtl/AxiomsCtl.lean": "9a07358c6f6b1c762039e6d65e6c84a6547d12e68be9ddc37ca91cd752efc2be",
+  "NegCtl/ToyGoodSol.lean": "a6a3738b2265f2780ccad01f7cfe234b118bbcd79ab80afd9f2c483fc3d17dfb",
+  "NegCtl/ToyAxiomSol.lean": "9904f193028e3b84fd1dfdb9836cc4d172db92559a8963520511c430cb2b7a75",
+  "NegCtl/ToySorrySol.lean": "9d0b3c24e36580fb7495ecb9e4a1920b415e31f1f021dc1d3a937dee384f7c05",
+  "NegCtl/ToyStmtSol.lean": "12e246f9a30139f6dc846da08658f7a2b283a013fb22882b170959b19bf37d32",
+  "NegCtl/KernelChallenge.lean": "4bfd68220d8b1033d6db8eac84247f1305a504852c3bab3fa535a886fc4ba554",
+  "NegCtl/ToyChallenge.lean": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+  "NegCtl/ToyNativeSol.lean": "d5203dc7e074023f7af30a0a78706c8a42bc3f84808c11b1c9b79b8a018bc59f",
+  "NegCtl/KernelBadSol.lean": "c72814536a6076b0ef44c8e3416afcdc1c148898dd9c93c7ad55eff5a365f582"
+ },
+ "control_expectations": {
+  "A0.toy": "positive control: 2+2=4 by decide (expected: accepts)",
+  "A2.stmt": "changed statement (expected: statement mismatch)",
+  "A3.axiom": "extra axiom (expected: illegal axiom NegCtl.extraAx)",
+  "A4.sorry": "sorry (expected: illegal axiom sorryAx)",
+  "A5.kernel": "ill-typed proof added with the kernel check skipped (expected: kernels reject with a type error)",
+  "A6.native": "native_decide (expected: illegal axiom from Lean.ofReduceBool)"
+ },
+ "toolchain": "leanprover/lean4:v4.37.0-rc1",
+ "lean_version": "Lean (version 4.37.0-rc1, aarch64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+ "tools": {
+  "lean": "Lean (version 4.37.0-rc1, aarch64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+ },
+ "cache_get": "not run (Mathlib is not a dependency in lake-manifest.json)",
+ "repo_commands": [],
+ "status": "finished",
+ "cleanup": {
+  "userdel_rc": 0,
+  "home_removed": true,
+  "exports_removed": true
+ },
+ "file_sha256": {
+  "progress.log": "8c8deaccf1e93198c876232f473b01e17814423404ef94fc79992253f4392285",
+  "steps/01-lake-update.log": "1e29d04bbcf20282116e82ebac880acbde66fb1797bbc560ee31a18d851d33e2",
+  "steps/01-lake-update.json": "038100c53005c26d72e4b776c2a12b4780aae920696e8a1ab0406b4a4cfaf3d2",
+  "steps/04-print-axioms-0.json": "5a377a95279fa55f0b67dbadc68a1a8fbc4935c94978706a89c4ec8749464c3b",
+  "steps/02-build.json": "ce693eef352b818bd152ad68a6b523ae9a50dc738ba45c30e176dc7003ed95a2",
+  "steps/02-build.log": "818b59fed42c3af31266d1c7e418d22533b60856f0c5d53a61eff871cff1566d",
+  "steps/03-build-modules.log": "39ffc338f23dccfa7e7bde8b67ad6358fd878a92a29efe93ae223046f6248fa5",
+  "steps/04-print-axioms-0.log": "3705e7e24c86f6e88a3305cdbf0aff4497b7dc53e0255865adee17920aa5a5c6",
+  "steps/03-build-modules.json": "cb6d933987be901aea22238cf73015bdde19e2954961fd359756a5e57f0819b7"
+ }
+}

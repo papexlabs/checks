@@ -1,0 +1,293 @@
+{
+ "claim_id": "c634a891",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-4",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T20:11:07Z",
+   "ended": "2026-12-02T20:23:36Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "c634a891",
+  "kind": "claim",
+  "title": "Advancing Mathematics Research with AI-Driven Formal Proof Search (Erd\u0151s Problem #152)",
+  "url": "https://github.com/google-deepmind/alphaproof-nexus-results",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "google-deepmind/alphaproof-nexus-results",
+  "commit": "0647711a71183c1ea492ad60860776617ce1ea88",
+  "commit_source": "pinned in the claim",
+  "project_dir": ".",
+  "toolchain_expected": "leanprover/lean4:v4.27.0",
+  "recipe": "build-axioms",
+  "size": "M",
+  "repo_instructions": "README.md:36-41: `lake exe cache get; lake build` builds the project and verifies all proofs (default target lean_lib APNOutputs, globs APNOutputs.+, lakefile.toml:2,16-18); README.md:43-44 suggests `LEAN_NUM_THREADS=64 lake build` on large machines. CI .github/workflows/lean_action_ci.yml:20-21: leanprover/lean-action@v1 (default build) and docgen-action.",
+  "deviations": [
+   "docgen-action documentation build (lean_action_ci.yml:21) not run",
+   "NaturalLanguageProofs/*.pdf prose proofs are not checked"
+  ],
+  "notes": [
+   "This module name (erdos_152) has no dot inside a component, so it needs no guillemets and `lake build APNOutputs.ErdosProblems.erdos_152` parses normally.",
+   "Module names contain dots inside one component: Lake's glob names the file APNOutputs/ErdosProblems/erdos_12.parts.i.lean as module APNOutputs.ErdosProblems.\u00aberdos_12.parts.i\u00bb. The generated check file must import it with the guillemets exactly as given; a CLI `lake build APNOutputs.ErdosProblems.\u00ab...\u00bb` may not parse, but plain `lake build` (default target APNOutputs) already builds every file, so the per-module build is redundant.",
+   "Every APNOutputs file names its result `target_theorem_0` inside a per-problem namespace that is never closed (allowed at end of file); the statement uses formal-conjectures' answer(...) form.",
+   "Plain `lake build` compiles all 71 APNOutputs files (about 2.25 MB, incl. heavy AICollaborator/OEIS proofs), hence M; formal_conjectures 7862bf6a is required by Reservoir scope (lakefile.toml:12-14), Mathlib a3a10db0 (v4.27.0) via its manifest."
+  ],
+  "lean_bytes_in_project": 2250570,
+  "build_targets": [],
+  "theorems": [
+   {
+    "module": "APNOutputs.ErdosProblems.erdos_152",
+    "name": "Erdos152.target_theorem_0",
+    "where": "APNOutputs/ErdosProblems/erdos_152.lean:505"
+   }
+  ],
+  "theorem_note": "Title says Erd\u0151s Problem #152; the only #152 file is APNOutputs/ErdosProblems/erdos_152.lean: `namespace Erdos152` (line 23), line 505 `theorem target_theorem_0` with answer(True) \u2194 Tendsto f atTop atTop. Claim kind 'proof'.",
+  "repo_commands": []
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "c634a891",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Advancing Mathematics Research with AI-Driven Formal Proof Search (Erd\u0151s Problem #152)",
+  "claim_url": "https://github.com/google-deepmind/alphaproof-nexus-results",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "google-deepmind/alphaproof-nexus-results",
+  "commit_requested": "0647711a71183c1ea492ad60860776617ce1ea88",
+  "project_dir": ".",
+  "repo_instructions": "README.md:36-41: `lake exe cache get; lake build` builds the project and verifies all proofs (default target lean_lib APNOutputs, globs APNOutputs.+, lakefile.toml:2,16-18); README.md:43-44 suggests `LEAN_NUM_THREADS=64 lake build` on large machines. CI .github/workflows/lean_action_ci.yml:20-21: leanprover/lean-action@v1 (default build) and docgen-action.",
+  "deviations": [
+   "docgen-action documentation build (lean_action_ci.yml:21) not run",
+   "NaturalLanguageProofs/*.pdf prose proofs are not checked"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T20:11:07Z",
+  "finished_utc": "2026-12-02T20:20:51Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/jc634a891x4981be523c/repo; cd /home/jc634a891x4981be523c/repo; git remote add origin https://github.com/google-deepmind/alphaproof-nexus-results.git; git fetch -q --depth 1 origin 0647711a71183c1ea492ad60860776617ce1ea88; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 1.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "30ac45edc161d45701ef91218ebc1f43b2a1f2252af0e45ec0c2cbc63afb54fc"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 107.1,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "04fb39cd66374c19d94b004e18c98e195b423bf4493ba349dbe8b653c3a5fe71"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build",
+    "wall_s": 460.5,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "6f5319d34c6cd722808163e60110a209f446d9921a21f95d287d1ba2cbf5633e"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build APNOutputs.ErdosProblems.erdos_152",
+    "wall_s": 3.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "63f3cc830847aa143cec88a45fa8234849f254e3baf819c4339d7e310dfdf675"
+   },
+   {
+    "n": 5,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/jc634a891x4981be523c/tmp/PapexAxioms0.lean",
+    "wall_s": 5.3,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-print-axioms-0.log",
+    "log_sha256": "986ed95f3892c0e3f999da5312462cd39e704a162bbfc3830dc92de523dc3054"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build",
+   "exit_code": 0,
+   "wall_s": 460.5,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "7min 40.450s",
+    "CPU time consumed": "56min 14.910s",
+    "Memory peak": "5.6M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 72,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 65801,
+     "peak_rss_kb": 7649420
+    },
+    {
+     "comm": "lean",
+     "pid": 67083,
+     "peak_rss_kb": 7373812
+    },
+    {
+     "comm": "lean",
+     "pid": 66483,
+     "peak_rss_kb": 7297104
+    },
+    {
+     "comm": "lean",
+     "pid": 66430,
+     "peak_rss_kb": 7264548
+    },
+    {
+     "comm": "lean",
+     "pid": 67000,
+     "peak_rss_kb": 7254356
+    },
+    {
+     "comm": "lean",
+     "pid": 67128,
+     "peak_rss_kb": 7198108
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "6f5319d34c6cd722808163e60110a209f446d9921a21f95d287d1ba2cbf5633e",
+   "modules_build": {
+    "command": "lake build APNOutputs.ErdosProblems.erdos_152",
+    "exit_code": 0,
+    "wall_s": 3.8,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "63f3cc830847aa143cec88a45fa8234849f254e3baf819c4339d7e310dfdf675",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "APNOutputs.ErdosProblems.erdos_152",
+     "file": "import APNOutputs.ErdosProblems.erdos_152\n\n#print axioms Erdos152.target_theorem_0\n",
+     "command": "lake env lean /home/jc634a891x4981be523c/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 5.3,
+     "killed_by_runner": null,
+     "log": "steps/05-print-axioms-0.log",
+     "log_sha256": "986ed95f3892c0e3f999da5312462cd39e704a162bbfc3830dc92de523dc3054"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "Erdos152.target_theorem_0",
+     "module": "APNOutputs.ErdosProblems.erdos_152",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos152.target_theorem_0' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "Title says Erd\u0151s Problem #152; the only #152 file is APNOutputs/ErdosProblems/erdos_152.lean: `namespace Erdos152` (line 23), line 505 `theorem target_theorem_0` with answer(True) \u2194 Tendsto f atTop atTop. Claim kind 'proof'."
+  },
+  "notes": [
+   "This module name (erdos_152) has no dot inside a component, so it needs no guillemets and `lake build APNOutputs.ErdosProblems.erdos_152` parses normally.",
+   "Module names contain dots inside one component: Lake's glob names the file APNOutputs/ErdosProblems/erdos_12.parts.i.lean as module APNOutputs.ErdosProblems.\u00aberdos_12.parts.i\u00bb. The generated check file must import it with the guillemets exactly as given; a CLI `lake build APNOutputs.ErdosProblems.\u00ab...\u00bb` may not parse, but plain `lake build` (default target APNOutputs) already builds every file, so the per-module build is redundant.",
+   "Every APNOutputs file names its result `target_theorem_0` inside a per-problem namespace that is never closed (allowed at end of file); the statement uses formal-conjectures' answer(...) form.",
+   "Plain `lake build` compiles all 71 APNOutputs files (about 2.25 MB, incl. heavy AICollaborator/OEIS proofs), hence M; formal_conjectures 7862bf6a is required by Reservoir scope (lakefile.toml:12-14), Mathlib a3a10db0 (v4.27.0) via its manifest."
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "b655553e4dae0932b19b90676ce9b59675cdc6ddf37d4d433a5ec9b39bdb39f4",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+   "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+  },
+  "isolation": {
+   "user": "jc634a891x4981be523c",
+   "uid": 20000,
+   "id_output": "uid=20000(jc634a891x4981be523c) gid=20000(jc634a891x4981be523c) groups=20000(jc634a891x4981be523c)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "0647711a71183c1ea492ad60860776617ce1ea88",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "lean_version": "Lean (version 4.27.0, aarch64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)",
+  "tools": {
+   "lean": "Lean (version 4.27.0, aarch64-unknown-linux-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 107.1,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "c3c1fc0820c55b438fab26c151b4a32dabbb5439b3aee22e1e21458d5ae40eff",
+   "steps/05-print-axioms-0.log": "986ed95f3892c0e3f999da5312462cd39e704a162bbfc3830dc92de523dc3054",
+   "steps/05-print-axioms-0.json": "ec02a0151d34ce5b698083a16439ac40b6bac82eee681e57e8bf828b823a9f14",
+   "steps/04-build-modules.log": "63f3cc830847aa143cec88a45fa8234849f254e3baf819c4339d7e310dfdf675",
+   "steps/02-cache-get.log": "04fb39cd66374c19d94b004e18c98e195b423bf4493ba349dbe8b653c3a5fe71",
+   "steps/01-clone.log": "30ac45edc161d45701ef91218ebc1f43b2a1f2252af0e45ec0c2cbc63afb54fc",
+   "steps/03-build.json": "c52d7c644fe82411825db7c05b8d877a3c961b23834f7ad312c3c547848ab40b",
+   "steps/02-cache-get.json": "09d9cc9f6adee237c9fd422ae68724d4e5cf4f19eb684f2f55ccc9acef865e1f",
+   "steps/04-build-modules.json": "cb4b345451a2dd947f310f655bc948fa5b8767873e1ea83ac8ae80675b1f79e9",
+   "steps/03-build.log": "6f5319d34c6cd722808163e60110a209f446d9921a21f95d287d1ba2cbf5633e",
+   "steps/01-clone.json": "25a3ad01def58983d386217ba201815f4c5b8307a429e140776d37c2cb5d55a6"
+  },
+  "_path": "ctl_copy/out/c634a891.a1"
+ }
+}

@@ -1,0 +1,732 @@
+{
+ "claim_id": "20fa3b2a",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-4",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T19:20:29Z",
+   "ended": "2026-12-02T19:23:36Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "20fa3b2a",
+  "kind": "claim",
+  "title": "Dual Smale mean value conjecture for degree eight",
+  "url": "https://github.com/ivan-fr/dual-smale-n8",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "ivan-fr/dual-smale-n8",
+  "commit": "d6102f4fde96a299eff15fcb662fb799918c09e7",
+  "commit_source": "pinned in the claim",
+  "project_dir": "lean",
+  "toolchain_expected": "leanprover/lean4:v4.36.0",
+  "recipe": "build-axioms",
+  "size": "S",
+  "repo_instructions": "README.md:28-38: `cd lean; lake exe cache get; lake build DualSmale; lake env lean check_axioms.lean`, then the Rust certifier. CI .github/workflows/ci.yml:21-39 runs the same Lean steps plus a grep for sorry/admit/native_decide and a grep that every `depends on axioms:` line lists only propext / Classical.choice / Quot.sound.",
+  "deviations": [
+   "CI ci.yml:30-33 shell grep for `sorry|admit|native_decide` not run (the runner reports axioms instead)",
+   "CI ci.yml:35-38 grep of axioms.log against the standard-axiom allow-list not run as such; the runner's own axiom report covers it",
+   "README.md:35-38 and CI ci.yml:41-54 Rust certifier (`cargo test --release`, `cargo run --release`) not run: the runner runs only Lean, so the degree-8 covering on which the claim rests is NOT checked",
+   "Paper (paper/Dual_Smale_Degree_Eight.tex) not built"
+  ],
+  "notes": [
+   "SCOPE: a passing run checks only the Lean ingredients (about 140 KB of Lean); the degree-8 statement itself is computer-assisted outside Lean.",
+   "Mathlib pinned in lean/lake-manifest.json at fc4f59e5."
+  ],
+  "lean_bytes_in_project": 143092,
+  "build_targets": [
+   "DualSmale"
+  ],
+  "theorems": [
+   {
+    "module": "DualSmale.LocalMinimum",
+    "name": "DualSmale.dual_smale_strict_local_minimum",
+    "where": "lean/DualSmale/LocalMinimum.lean:591 `theorem dual_smale_strict_local_minimum {n : \u2115} (hn : 3 \u2264 n) (w : Fin (n - 2) \u2192 \u2102)`"
+   },
+   {
+    "module": "DualSmale.LocalMinimum",
+    "name": "DualSmale.n_mul_P1Form_shift",
+    "where": "lean/DualSmale/LocalMinimum.lean:470 `theorem n_mul_P1Form_shift {n : \u2115} (hn : 2 \u2264 n) (\u03b4 : Fin (n - 2) \u2192 \u2102) :`"
+   },
+   {
+    "module": "DualSmale.LocalMinimum",
+    "name": "DualSmale.dual_smale_strict_local_minimum_strict",
+    "where": "lean/DualSmale/LocalMinimum.lean:960 `theorem dual_smale_strict_local_minimum_strict {n : \u2115} (hn : 3 \u2264 n) (w : Fin (n - 2) \u2192 \u2102)`"
+   },
+   {
+    "module": "DualSmale.LocalMinimum",
+    "name": "DualSmale.universal_local_quadratic_lower_bound",
+    "where": "lean/DualSmale/LocalMinimum.lean:28 `theorem universal_local_quadratic_lower_bound {n : \u2115} (hn : 3 \u2264 n)`"
+   },
+   {
+    "module": "DualSmale.LocalMinimum",
+    "name": "DualSmale.stage0_H8_local_ball",
+    "where": "lean/DualSmale/LocalMinimum.lean:90 `theorem stage0_H8_local_ball {a v : \u2102} (ha : \u2016a\u2016 \u2264 1) (hv : \u2016v\u2016 \u2264 1)`"
+   },
+   {
+    "module": "DualSmale.EqualModulusEight",
+    "name": "DualSmale.circle_clique_no_seven",
+    "where": "lean/DualSmale/EqualModulusEight.lean:142 `theorem circle_clique_no_seven (\u03b8 : Fin 7 \u2192 \u211d)`"
+   },
+   {
+    "module": "DualSmale.DegreesUpToSeven",
+    "name": "DualSmale.dual_smale_real_critical_points_all_n",
+    "where": "lean/DualSmale/DegreesUpToSeven.lean:26 `theorem dual_smale_real_critical_points_all_n {n : \u2115} (hn : 2 \u2264 n)`"
+   },
+   {
+    "module": "DualSmale.IntervalSoundness",
+    "name": "DualSmale.sym_multiset_binary_split_cover",
+    "where": "lean/DualSmale/IntervalSoundness.lean:138 `theorem sym_multiset_binary_split_cover {\u03b1 : Type*} {m : \u2115} (L R : Set \u03b1)`"
+   }
+  ],
+  "theorem_note": "Claim links the repository root (no statementPath). README.md:11-17 lists the Lean layer (24 main theorems) and names `universal_local_quadratic_lower_bound`, `n_mul_P1Form_shift`, `dual_smale_strict_local_minimum` and the Stage 0 local ball for H_8 (README.md:14), the circle-clique theorem ruling out equal-modulus counterexamples at n = 8 (README.md:16) and the interval-rule soundness (README.md:17). lean/check_axioms.lean prints all 27 axiom lines and runs as a repo command. IMPORTANT: no Lean declaration states the degree-8 conjecture itself; the full degree-8 certification is the Rust certifier (README.md:19-22), which this runner does not run.",
+  "repo_commands": [
+   [
+    "lake",
+    "env",
+    "lean",
+    "check_axioms.lean"
+   ]
+  ]
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "20fa3b2a",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Dual Smale mean value conjecture for degree eight",
+  "claim_url": "https://github.com/ivan-fr/dual-smale-n8",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "ivan-fr/dual-smale-n8",
+  "commit_requested": "d6102f4fde96a299eff15fcb662fb799918c09e7",
+  "project_dir": "lean",
+  "repo_instructions": "README.md:28-38: `cd lean; lake exe cache get; lake build DualSmale; lake env lean check_axioms.lean`, then the Rust certifier. CI .github/workflows/ci.yml:21-39 runs the same Lean steps plus a grep for sorry/admit/native_decide and a grep that every `depends on axioms:` line lists only propext / Classical.choice / Quot.sound.",
+  "deviations": [
+   "CI ci.yml:30-33 shell grep for `sorry|admit|native_decide` not run (the runner reports axioms instead)",
+   "CI ci.yml:35-38 grep of axioms.log against the standard-axiom allow-list not run as such; the runner's own axiom report covers it",
+   "README.md:35-38 and CI ci.yml:41-54 Rust certifier (`cargo test --release`, `cargo run --release`) not run: the runner runs only Lean, so the degree-8 covering on which the claim rests is NOT checked",
+   "Paper (paper/Dual_Smale_Degree_Eight.tex) not built"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T19:20:29Z",
+  "finished_utc": "2026-12-02T19:23:21Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j20fa3b2ax6ad5fcb39d/repo; cd /home/j20fa3b2ax6ad5fcb39d/repo; git remote add origin https://github.com/ivan-fr/dual-smale-n8.git; git fetch -q --depth 1 origin d6102f4fde96a299eff15fcb662fb799918c09e7; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 0.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "0e557eca6aa1c63ef97dade5effa49264b3fad6b43954eff75da665e5bb83735"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 93.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "a27817ee93f654f2b793dce811b8056335b593b70c0f4830a9d84b5314fecbb2"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build DualSmale",
+    "wall_s": 42.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "08f295ee03d3190f0da42ebe154a1ea1b10b6c9522fab9d81e7f894f8c3b7013"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build DualSmale.DegreesUpToSeven DualSmale.EqualModulusEight DualSmale.IntervalSoundness DualSmale.LocalMinimum",
+    "wall_s": 2.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "d66aecff7b5c35ec6bfafe865c583174552e81d75203610514d174f7d4277b50"
+   },
+   {
+    "n": 5,
+    "name": "repo-cmd-0",
+    "command": "lake env lean check_axioms.lean",
+    "wall_s": 2.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "de2fd109f607dc0d8436bda8cf7a558060ab4779287fbd8fa804d4a9261dcd2f"
+   },
+   {
+    "n": 6,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms0.lean",
+    "wall_s": 2.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/06-print-axioms-0.log",
+    "log_sha256": "c70a72b5723c74f119640e230fd2c0524a4ab703d51a6abad78f6450d4202c60"
+   },
+   {
+    "n": 7,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms1.lean",
+    "wall_s": 2.6,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/07-print-axioms-1.log",
+    "log_sha256": "4f462ddf85bc16d17f6af006d7b2b02bc49db67dc494ed456f45371e9fce4853"
+   },
+   {
+    "n": 8,
+    "name": "print-axioms-2",
+    "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms2.lean",
+    "wall_s": 2.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/08-print-axioms-2.log",
+    "log_sha256": "1706e11a83393a3882160070affc1806a383173cebd3fb892b615a9239c4d06b"
+   },
+   {
+    "n": 9,
+    "name": "print-axioms-3",
+    "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms3.lean",
+    "wall_s": 2.7,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/09-print-axioms-3.log",
+    "log_sha256": "25d511d38395fd15a10bc70426e0b064eb87e43436f476f4fb711f0abdcb2533"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build DualSmale",
+   "exit_code": 0,
+   "wall_s": 42.8,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "42.743s",
+    "CPU time consumed": "1min 20.304s",
+    "Memory peak": "8.6M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 18843,
+     "peak_rss_kb": 4370440
+    },
+    {
+     "comm": "lean",
+     "pid": 18847,
+     "peak_rss_kb": 4105416
+    },
+    {
+     "comm": "lean",
+     "pid": 18751,
+     "peak_rss_kb": 4015432
+    },
+    {
+     "comm": "lean",
+     "pid": 18794,
+     "peak_rss_kb": 4012492
+    },
+    {
+     "comm": "lean",
+     "pid": 18851,
+     "peak_rss_kb": 3975456
+    },
+    {
+     "comm": "lean",
+     "pid": 18884,
+     "peak_rss_kb": 3746080
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "08f295ee03d3190f0da42ebe154a1ea1b10b6c9522fab9d81e7f894f8c3b7013",
+   "modules_build": {
+    "command": "lake build DualSmale.DegreesUpToSeven DualSmale.EqualModulusEight DualSmale.IntervalSoundness DualSmale.LocalMinimum",
+    "exit_code": 0,
+    "wall_s": 2.2,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "d66aecff7b5c35ec6bfafe865c583174552e81d75203610514d174f7d4277b50",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "DualSmale.DegreesUpToSeven",
+     "file": "import DualSmale.DegreesUpToSeven\n\n#print axioms DualSmale.dual_smale_real_critical_points_all_n\n",
+     "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 2.8,
+     "killed_by_runner": null,
+     "log": "steps/06-print-axioms-0.log",
+     "log_sha256": "c70a72b5723c74f119640e230fd2c0524a4ab703d51a6abad78f6450d4202c60"
+    },
+    {
+     "module": "DualSmale.EqualModulusEight",
+     "file": "import DualSmale.EqualModulusEight\n\n#print axioms DualSmale.circle_clique_no_seven\n",
+     "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 2.6,
+     "killed_by_runner": null,
+     "log": "steps/07-print-axioms-1.log",
+     "log_sha256": "4f462ddf85bc16d17f6af006d7b2b02bc49db67dc494ed456f45371e9fce4853"
+    },
+    {
+     "module": "DualSmale.IntervalSoundness",
+     "file": "import DualSmale.IntervalSoundness\n\n#print axioms DualSmale.sym_multiset_binary_split_cover\n",
+     "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms2.lean",
+     "exit_code": 0,
+     "wall_s": 2.7,
+     "killed_by_runner": null,
+     "log": "steps/08-print-axioms-2.log",
+     "log_sha256": "1706e11a83393a3882160070affc1806a383173cebd3fb892b615a9239c4d06b"
+    },
+    {
+     "module": "DualSmale.LocalMinimum",
+     "file": "import DualSmale.LocalMinimum\n\n#print axioms DualSmale.dual_smale_strict_local_minimum\n#print axioms DualSmale.n_mul_P1Form_shift\n#print axioms DualSmale.dual_smale_strict_local_minimum_strict\n#print axioms DualSmale.universal_local_quadratic_lower_bound\n#print axioms DualSmale.stage0_H8_local_ball\n",
+     "command": "lake env lean /home/j20fa3b2ax6ad5fcb39d/tmp/PapexAxioms3.lean",
+     "exit_code": 0,
+     "wall_s": 2.7,
+     "killed_by_runner": null,
+     "log": "steps/09-print-axioms-3.log",
+     "log_sha256": "25d511d38395fd15a10bc70426e0b064eb87e43436f476f4fb711f0abdcb2533"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "DualSmale.dual_smale_strict_local_minimum",
+     "module": "DualSmale.LocalMinimum",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.dual_smale_strict_local_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "DualSmale.n_mul_P1Form_shift",
+     "module": "DualSmale.LocalMinimum",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.n_mul_P1Form_shift' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "DualSmale.dual_smale_strict_local_minimum_strict",
+     "module": "DualSmale.LocalMinimum",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.dual_smale_strict_local_minimum_strict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "DualSmale.universal_local_quadratic_lower_bound",
+     "module": "DualSmale.LocalMinimum",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.universal_local_quadratic_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "DualSmale.stage0_H8_local_ball",
+     "module": "DualSmale.LocalMinimum",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.stage0_H8_local_ball' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "DualSmale.circle_clique_no_seven",
+     "module": "DualSmale.EqualModulusEight",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.circle_clique_no_seven' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "DualSmale.dual_smale_real_critical_points_all_n",
+     "module": "DualSmale.DegreesUpToSeven",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.dual_smale_real_critical_points_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "DualSmale.sym_multiset_binary_split_cover",
+     "module": "DualSmale.IntervalSoundness",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'DualSmale.sym_multiset_binary_split_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "Claim links the repository root (no statementPath). README.md:11-17 lists the Lean layer (24 main theorems) and names `universal_local_quadratic_lower_bound`, `n_mul_P1Form_shift`, `dual_smale_strict_local_minimum` and the Stage 0 local ball for H_8 (README.md:14), the circle-clique theorem ruling out equal-modulus counterexamples at n = 8 (README.md:16) and the interval-rule soundness (README.md:17). lean/check_axioms.lean prints all 27 axiom lines and runs as a repo command. IMPORTANT: no Lean declaration states the degree-8 conjecture itself; the full degree-8 certification is the Rust certifier (README.md:19-22), which this runner does not run."
+  },
+  "notes": [
+   "SCOPE: a passing run checks only the Lean ingredients (about 140 KB of Lean); the degree-8 statement itself is computer-assisted outside Lean.",
+   "Mathlib pinned in lean/lake-manifest.json at fc4f59e5."
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "94e16b65302caee3c27593dd26c21c3347fefb2aa5fde9ccfd6145eab94da9a8",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "isolation": {
+   "user": "j20fa3b2ax6ad5fcb39d",
+   "uid": 20003,
+   "id_output": "uid=20003(j20fa3b2ax6ad5fcb39d) gid=20003(j20fa3b2ax6ad5fcb39d) groups=20003(j20fa3b2ax6ad5fcb39d)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "d6102f4fde96a299eff15fcb662fb799918c09e7",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "tools": {
+   "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 93.9,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [
+   {
+    "command": "lake env lean check_axioms.lean",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 2.7,
+    "killed_by_runner": null,
+    "print_axioms_lines": [
+     {
+      "theorem": "DualSmale.laguerre_polar_outside_closedUnitDisk",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.grace_walsh_szego_unitDisk",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.grace_walsh_szego_disk",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.dualSmaleQuotient_at_one",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.exact_p1_deg8_integer_identity",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.exact_G8_integer_identity",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.exact_H8_integer_identity",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.exact_qj_deg8_integer_identity",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.universal_local_quadratic_lower_bound",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.n_mul_P1Form_shift",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.dual_smale_strict_local_minimum",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.dual_smale_strict_local_minimum_strict",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.stage0_H8_local_ball",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.dual_smale_real_critical_points_all_n",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.dual_smale_deg2",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.dual_smale_deg3",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.dual_smale_deg4",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.G5_unit_circle",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.G6_unit_circle",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.G7_unit_circle",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.circle_clique_no_six",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.circle_clique_no_seven",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.re_dir_mul_le_norm",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.convex_combo_re_le_max",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.avg_re_le_bound",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.correlated_ratio_lower_bound",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     },
+     {
+      "theorem": "DualSmale.sym_multiset_binary_split_cover",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ]
+     }
+    ],
+    "error_lines": [],
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "de2fd109f607dc0d8436bda8cf7a558060ab4779287fbd8fa804d4a9261dcd2f"
+   }
+  ],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "68ace03e21d14e85113cffdaa8cce139b11b1a9ba71a41ea7256e2af9efc5c36",
+   "steps/06-print-axioms-0.json": "b222a7f43f021d0b1774bd74d804e18d4b0efcec99c646bbef72bcc1dce1632c",
+   "steps/05-repo-cmd-0.json": "ec89566dcd8c487635ba464fc0aeb2e521be50016f56da21ba5eba4bf3cb06c4",
+   "steps/06-print-axioms-0.log": "c70a72b5723c74f119640e230fd2c0524a4ab703d51a6abad78f6450d4202c60",
+   "steps/04-build-modules.log": "d66aecff7b5c35ec6bfafe865c583174552e81d75203610514d174f7d4277b50",
+   "steps/02-cache-get.log": "a27817ee93f654f2b793dce811b8056335b593b70c0f4830a9d84b5314fecbb2",
+   "steps/07-print-axioms-1.log": "4f462ddf85bc16d17f6af006d7b2b02bc49db67dc494ed456f45371e9fce4853",
+   "steps/09-print-axioms-3.json": "aa29170990eb64b673066c5d7371b345cc5afdfda8e491ddb8b191cb5c309eb0",
+   "steps/01-clone.log": "0e557eca6aa1c63ef97dade5effa49264b3fad6b43954eff75da665e5bb83735",
+   "steps/09-print-axioms-3.log": "25d511d38395fd15a10bc70426e0b064eb87e43436f476f4fb711f0abdcb2533",
+   "steps/05-repo-cmd-0.log": "de2fd109f607dc0d8436bda8cf7a558060ab4779287fbd8fa804d4a9261dcd2f",
+   "steps/03-build.json": "8d095086e0f03d484290965a02b66d5134546f9f63276277be84d8df832209b1",
+   "steps/08-print-axioms-2.json": "b57585b104ed9b785877606029e003f6a665f4abaa1c8b5b4f9938dbfb1c65d1",
+   "steps/02-cache-get.json": "aca03d47c1b69a66c2bd0aa31be94d2f912ab7b5e4e9a83ce3731eac7d5fa84a",
+   "steps/07-print-axioms-1.json": "aa746e642b138eda654bd30dc0fd439cd90df3edf6913bab4d39dec5239c96bb",
+   "steps/04-build-modules.json": "ad806f6498253b95672c6f0a844557cd2b9c6faa4b1103bad67e1375283f1cbe",
+   "steps/03-build.log": "08f295ee03d3190f0da42ebe154a1ea1b10b6c9522fab9d81e7f894f8c3b7013",
+   "steps/08-print-axioms-2.log": "1706e11a83393a3882160070affc1806a383173cebd3fb892b615a9239c4d06b",
+   "steps/01-clone.json": "997e7bb9410065d8f95c0fd2958785b1b18601264fe2b073607a6e7dfcb9da87"
+  },
+  "_path": "ctl_copy/out/20fa3b2a.a1"
+ }
+}

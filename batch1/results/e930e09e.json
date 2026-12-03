@@ -1,0 +1,667 @@
+{
+ "claim_id": "e930e09e",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "chk1-std-2",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-02T21:01:19Z",
+   "ended": "2026-12-02T22:22:38Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "e930e09e",
+  "kind": "claim",
+  "title": "Universal Radial Laws for Random Polynomials: Erd\u0151s Problem #522 and Non-Universal Fluctuations",
+  "url": "https://github.com/chreia/erdos-522",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "chreia/erdos-522",
+  "commit": "c261d2e4754f4eacf7548f4cde346199dede6454",
+  "commit_source": "pinned in the claim",
+  "project_dir": "lean",
+  "toolchain_expected": "leanprover/lean4:v4.34.0",
+  "recipe": "build-axioms",
+  "size": "M",
+  "repo_instructions": "README.md:55-65: `cd erdos-522/lean; lake exe cache get; lake build; lake env lean checks/MainTheorems.lean; lake env leanchecker --fresh Erdos522.All; lake env leanchecker --fresh Fluctuations`. CI .github/workflows/lean.yml:19-29: leanprover/lean-action in lean/ with build-args `--wfail`, then `lake env lean checks/MainTheorems.lean`.",
+  "deviations": [
+   "CI lean.yml:23 build flag `--wfail` not passed by the runner (lakefile.toml already sets warningAsError = true for the package)",
+   "Erdos522Web.lean at the repository root (3.2 MB single-file web-editor version, README.md:69) not checked; it is outside the lean/ project",
+   "data/ (certified counts of Appendix A) not checked"
+  ],
+  "notes": [
+   "Upper end of M: about 14.8 MB of .lean under lean/, incl. vendored path packages vendor/SLT (2.8 MB) and vendor/ProbabilityApproximation (2.4 MB) that compile from source; CI timeout is 360 min (lean.yml:12). The two `leanchecker --fresh` replays can take long.",
+   "Mathlib pinned at commit 5ed29652 (lakefile.toml:21); vendored packages request v4.34.0 but the root manifest wins.",
+   "Libraries: Erdos522 (roots Erdos522, Erdos522.All) and Fluctuations; both are default targets."
+  ],
+  "lean_bytes_in_project": 17961873,
+  "build_targets": [],
+  "theorems": [
+   {
+    "module": "Erdos522.Probability.RademacherZeroDistribution",
+    "name": "Erdos522.erdos_522",
+    "where": "lean/Erdos522/Probability/RademacherZeroDistribution.lean:26 `theorem erdos_522 :`"
+   },
+   {
+    "module": "Erdos522.Bridge.FormalConjectures",
+    "name": "FormalConjectures.Erdos522Mirror.erdos_522",
+    "where": "lean/Erdos522/Bridge/FormalConjectures.lean:238 `theorem erdos_522 :`"
+   },
+   {
+    "module": "Fluctuations.SignsAnyCoupling",
+    "name": "Fluctuations.erdos_522_any_coupling",
+    "where": "lean/Fluctuations/SignsAnyCoupling.lean:199 `theorem erdos_522_any_coupling {\u03a9 : Type u} [MeasurableSpace \u03a9] (\u03bc : Measure \u03a9)`"
+   },
+   {
+    "module": "Erdos522.Probability.RademacherRadialRateAt",
+    "name": "Erdos522.ae_rademacher_radial_rate_one_div_thirty_four_log_seven_halves",
+    "where": "lean/Erdos522/Probability/RademacherRadialRateAt.lean:184 `theorem ae_rademacher_radial_rate_one_div_thirty_four_log_seven_halves :`"
+   },
+   {
+    "module": "Fluctuations.Framework",
+    "name": "Fluctuations.mainA",
+    "where": "lean/Fluctuations/Framework.lean:49 `theorem mainA (\u03bc : Measure \u03a9) [IsProbabilityMeasure \u03bc]`"
+   },
+   {
+    "module": "Fluctuations.Gaussian",
+    "name": "Fluctuations.mainB",
+    "where": "lean/Fluctuations/Gaussian.lean:438 `theorem mainB (h\u03be : IsStandardGaussianSequence \u03bc \u03be) :`"
+   },
+   {
+    "module": "Fluctuations.NonUniversality",
+    "name": "Fluctuations.mainD",
+    "where": "lean/Fluctuations/NonUniversality.lean:50 `theorem mainD (\u03bc : Measure \u03a9) [IsProbabilityMeasure \u03bc]`"
+   },
+   {
+    "module": "Fluctuations.SignVariance",
+    "name": "Fluctuations.signVariance",
+    "where": "lean/Fluctuations/SignVariance.lean:54 `theorem signVariance (\u03bc : Measure \u03a9) [IsProbabilityMeasure \u03bc] (\u03b5 : \u2115 \u2192 \u03a9 \u2192 \u211d)`"
+   }
+  ],
+  "theorem_note": "Claim links the repository root; title covers Erd\u0151s #522 and the fluctuation results. lean/CORRESPONDENCE.md:20-40 maps each paper result to Lean: Corollary 1.2 = Erdos522.erdos_522, FormalConjectures.Erdos522Mirror.erdos_522 (the Formal Conjectures statement, README.md:105-108) and Fluctuations.erdos_522_any_coupling; Theorem 1.1 = ae_rademacher_radial_rate_... (one of 10 law variants); Theorem 1.3 = mainA; Theorem 1.4 = mainB; Theorem 1.8 = mainD; Theorem 1.9 = signVariance. All 173 main theorems are checked by lean/checks/MainTheorems.lean (a repo command).",
+  "repo_commands": [
+   [
+    "lake",
+    "env",
+    "lean",
+    "checks/MainTheorems.lean"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "Erdos522.All"
+   ],
+   [
+    "lake",
+    "env",
+    "leanchecker",
+    "--fresh",
+    "Fluctuations"
+   ]
+  ]
+ },
+ "result": {
+  "schema": "papex-chk1-result/v1",
+  "claim_id": "e930e09e",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Universal Radial Laws for Random Polynomials: Erd\u0151s Problem #522 and Non-Universal Fluctuations",
+  "claim_url": "https://github.com/chreia/erdos-522",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "chreia/erdos-522",
+  "commit_requested": "c261d2e4754f4eacf7548f4cde346199dede6454",
+  "project_dir": "lean",
+  "repo_instructions": "README.md:55-65: `cd erdos-522/lean; lake exe cache get; lake build; lake env lean checks/MainTheorems.lean; lake env leanchecker --fresh Erdos522.All; lake env leanchecker --fresh Fluctuations`. CI .github/workflows/lean.yml:19-29: leanprover/lean-action in lean/ with build-args `--wfail`, then `lake env lean checks/MainTheorems.lean`.",
+  "deviations": [
+   "CI lean.yml:23 build flag `--wfail` not passed by the runner (lakefile.toml already sets warningAsError = true for the package)",
+   "Erdos522Web.lean at the repository root (3.2 MB single-file web-editor version, README.md:69) not checked; it is outside the lean/ project",
+   "data/ (certified counts of Appendix A) not checked"
+  ],
+  "config_choice": null,
+  "started_utc": "2026-12-02T21:01:19Z",
+  "finished_utc": "2026-12-02T22:21:17Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/je930e09ex3406226252/repo; cd /home/je930e09ex3406226252/repo; git remote add origin https://github.com/chreia/erdos-522.git; git fetch -q --depth 1 origin c261d2e4754f4eacf7548f4cde346199dede6454; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 4.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "cf02a825a52dae7067f971ac887eb830d0d9d470e71abb1ad8eb13883b4099e8"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 89.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "65db53035fbb3c0fa51deeda90dd59b4115cee5fe5181ecbcb070f61749d3112"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build",
+    "wall_s": 1303.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "c92e050f8976d210ab8ec0885b5d3cf4df91889c4717f0f72fbeae5533418063"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build Erdos522.Bridge.FormalConjectures Erdos522.Probability.RademacherRadialRateAt Erdos522.Probability.RademacherZeroDistribution Fluctuations.Framework Fluctuations.Gaussian Fluctuations.NonUniversality Fluctuations.SignVariance Fluctuations.SignsAnyCoupling",
+    "wall_s": 5.3,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "eb2b7b41a1cd2542d3ca50a2b788c9f118951731ab65a9dea9035bea23593285"
+   },
+   {
+    "n": 5,
+    "name": "repo-cmd-0",
+    "command": "lake env lean checks/MainTheorems.lean",
+    "wall_s": 7.4,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "fe1fe346a397b71b50d804768135521288104e5b29d71bc6afcd149d202a7eb9"
+   },
+   {
+    "n": 6,
+    "name": "repo-cmd-1",
+    "command": "lake env leanchecker --fresh Erdos522.All",
+    "wall_s": 903.2,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/06-repo-cmd-1.log",
+    "log_sha256": "ac39f66f1fa6cba494f8a12e0ed098993a255e67800c7dd9299c8b42e2260637"
+   },
+   {
+    "n": 7,
+    "name": "repo-cmd-2",
+    "command": "lake env leanchecker --fresh Fluctuations",
+    "wall_s": 2414.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/07-repo-cmd-2.log",
+    "log_sha256": "f5570df6939d3509d153e6a961aec6c2db56a4340eb9039739e60f5cb0fae668"
+   },
+   {
+    "n": 8,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms0.lean",
+    "wall_s": 4.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/08-print-axioms-0.log",
+    "log_sha256": "e82b84d57c430ee503293b97b0d693d988b70dae334c851635e03e52bb52b9d8"
+   },
+   {
+    "n": 9,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms1.lean",
+    "wall_s": 4.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/09-print-axioms-1.log",
+    "log_sha256": "828c452d66b125e5d272b580a44dbd6c4e1c3682c46fd1b11005156fb85fda77"
+   },
+   {
+    "n": 10,
+    "name": "print-axioms-2",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms2.lean",
+    "wall_s": 4.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/10-print-axioms-2.log",
+    "log_sha256": "cc555ed8df4385e8a18acd90f151a7bd39fa087de360ff3dd01c9c2ed3bf7009"
+   },
+   {
+    "n": 11,
+    "name": "print-axioms-3",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms3.lean",
+    "wall_s": 5.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/11-print-axioms-3.log",
+    "log_sha256": "3fa43e7712057db67c6042437bf33fbc74d158c77ce12ce1b6d2527bd27a5dfb"
+   },
+   {
+    "n": 12,
+    "name": "print-axioms-4",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms4.lean",
+    "wall_s": 6.0,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/12-print-axioms-4.log",
+    "log_sha256": "7655fdd45aa508cf49303c41d15182f57f5a3753362ace744235f2444adce745"
+   },
+   {
+    "n": 13,
+    "name": "print-axioms-5",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms5.lean",
+    "wall_s": 5.9,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/13-print-axioms-5.log",
+    "log_sha256": "c64d8d14430b9a0223824759b14dfe6348e9ac01f86ddaab71a96e4670fce1ac"
+   },
+   {
+    "n": 14,
+    "name": "print-axioms-6",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms6.lean",
+    "wall_s": 5.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/14-print-axioms-6.log",
+    "log_sha256": "012cb175381af3f0e5dd498a8a9fe5ac0351e0a53cb783eb2b6c8109be257aeb"
+   },
+   {
+    "n": 15,
+    "name": "print-axioms-7",
+    "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms7.lean",
+    "wall_s": 5.8,
+    "exit_code": 0,
+    "killed_by_runner": null,
+    "log": "steps/15-print-axioms-7.log",
+    "log_sha256": "852bd715a9e1aaf1a5bb1271160bfbb5fb9cc3eb3efd15591b7633918a7de0ab"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build",
+   "exit_code": 0,
+   "wall_s": 1303.2,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "21min 43.137s",
+    "CPU time consumed": "2h 41min 35.550s",
+    "Memory peak": "8.4M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 84079,
+     "peak_rss_kb": 8346752
+    },
+    {
+     "comm": "lean",
+     "pid": 86006,
+     "peak_rss_kb": 7922392
+    },
+    {
+     "comm": "lean",
+     "pid": 87925,
+     "peak_rss_kb": 7751272
+    },
+    {
+     "comm": "lean",
+     "pid": 89699,
+     "peak_rss_kb": 7638488
+    },
+    {
+     "comm": "lean",
+     "pid": 88978,
+     "peak_rss_kb": 7593504
+    },
+    {
+     "comm": "lean",
+     "pid": 89679,
+     "peak_rss_kb": 7585488
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "c92e050f8976d210ab8ec0885b5d3cf4df91889c4717f0f72fbeae5533418063",
+   "modules_build": {
+    "command": "lake build Erdos522.Bridge.FormalConjectures Erdos522.Probability.RademacherRadialRateAt Erdos522.Probability.RademacherZeroDistribution Fluctuations.Framework Fluctuations.Gaussian Fluctuations.NonUniversality Fluctuations.SignVariance Fluctuations.SignsAnyCoupling",
+    "exit_code": 0,
+    "wall_s": 5.3,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "eb2b7b41a1cd2542d3ca50a2b788c9f118951731ab65a9dea9035bea23593285",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "Erdos522.Bridge.FormalConjectures",
+     "file": "import Erdos522.Bridge.FormalConjectures\n\n#print axioms FormalConjectures.Erdos522Mirror.erdos_522\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 4.0,
+     "killed_by_runner": null,
+     "log": "steps/08-print-axioms-0.log",
+     "log_sha256": "e82b84d57c430ee503293b97b0d693d988b70dae334c851635e03e52bb52b9d8"
+    },
+    {
+     "module": "Erdos522.Probability.RademacherRadialRateAt",
+     "file": "import Erdos522.Probability.RademacherRadialRateAt\n\n#print axioms Erdos522.ae_rademacher_radial_rate_one_div_thirty_four_log_seven_halves\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 4.0,
+     "killed_by_runner": null,
+     "log": "steps/09-print-axioms-1.log",
+     "log_sha256": "828c452d66b125e5d272b580a44dbd6c4e1c3682c46fd1b11005156fb85fda77"
+    },
+    {
+     "module": "Erdos522.Probability.RademacherZeroDistribution",
+     "file": "import Erdos522.Probability.RademacherZeroDistribution\n\n#print axioms Erdos522.erdos_522\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms2.lean",
+     "exit_code": 0,
+     "wall_s": 4.0,
+     "killed_by_runner": null,
+     "log": "steps/10-print-axioms-2.log",
+     "log_sha256": "cc555ed8df4385e8a18acd90f151a7bd39fa087de360ff3dd01c9c2ed3bf7009"
+    },
+    {
+     "module": "Fluctuations.Framework",
+     "file": "import Fluctuations.Framework\n\n#print axioms Fluctuations.mainA\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms3.lean",
+     "exit_code": 0,
+     "wall_s": 5.9,
+     "killed_by_runner": null,
+     "log": "steps/11-print-axioms-3.log",
+     "log_sha256": "3fa43e7712057db67c6042437bf33fbc74d158c77ce12ce1b6d2527bd27a5dfb"
+    },
+    {
+     "module": "Fluctuations.Gaussian",
+     "file": "import Fluctuations.Gaussian\n\n#print axioms Fluctuations.mainB\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms4.lean",
+     "exit_code": 0,
+     "wall_s": 6.0,
+     "killed_by_runner": null,
+     "log": "steps/12-print-axioms-4.log",
+     "log_sha256": "7655fdd45aa508cf49303c41d15182f57f5a3753362ace744235f2444adce745"
+    },
+    {
+     "module": "Fluctuations.NonUniversality",
+     "file": "import Fluctuations.NonUniversality\n\n#print axioms Fluctuations.mainD\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms5.lean",
+     "exit_code": 0,
+     "wall_s": 5.9,
+     "killed_by_runner": null,
+     "log": "steps/13-print-axioms-5.log",
+     "log_sha256": "c64d8d14430b9a0223824759b14dfe6348e9ac01f86ddaab71a96e4670fce1ac"
+    },
+    {
+     "module": "Fluctuations.SignVariance",
+     "file": "import Fluctuations.SignVariance\n\n#print axioms Fluctuations.signVariance\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms6.lean",
+     "exit_code": 0,
+     "wall_s": 5.8,
+     "killed_by_runner": null,
+     "log": "steps/14-print-axioms-6.log",
+     "log_sha256": "012cb175381af3f0e5dd498a8a9fe5ac0351e0a53cb783eb2b6c8109be257aeb"
+    },
+    {
+     "module": "Fluctuations.SignsAnyCoupling",
+     "file": "import Fluctuations.SignsAnyCoupling\n\n#print axioms Fluctuations.erdos_522_any_coupling\n",
+     "command": "lake env lean /home/je930e09ex3406226252/tmp/PapexAxioms7.lean",
+     "exit_code": 0,
+     "wall_s": 5.8,
+     "killed_by_runner": null,
+     "log": "steps/15-print-axioms-7.log",
+     "log_sha256": "852bd715a9e1aaf1a5bb1271160bfbb5fb9cc3eb3efd15591b7633918a7de0ab"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "Erdos522.erdos_522",
+     "module": "Erdos522.Probability.RademacherZeroDistribution",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos522.erdos_522' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "FormalConjectures.Erdos522Mirror.erdos_522",
+     "module": "Erdos522.Bridge.FormalConjectures",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'FormalConjectures.Erdos522Mirror.erdos_522' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Fluctuations.erdos_522_any_coupling",
+     "module": "Fluctuations.SignsAnyCoupling",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Fluctuations.erdos_522_any_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Erdos522.ae_rademacher_radial_rate_one_div_thirty_four_log_seven_halves",
+     "module": "Erdos522.Probability.RademacherRadialRateAt",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Erdos522.ae_rademacher_radial_rate_one_div_thirty_four_log_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Fluctuations.mainA",
+     "module": "Fluctuations.Framework",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Fluctuations.mainA' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Fluctuations.mainB",
+     "module": "Fluctuations.Gaussian",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Fluctuations.mainB' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Fluctuations.mainD",
+     "module": "Fluctuations.NonUniversality",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Fluctuations.mainD' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "Fluctuations.signVariance",
+     "module": "Fluctuations.SignVariance",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'Fluctuations.signVariance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "Claim links the repository root; title covers Erd\u0151s #522 and the fluctuation results. lean/CORRESPONDENCE.md:20-40 maps each paper result to Lean: Corollary 1.2 = Erdos522.erdos_522, FormalConjectures.Erdos522Mirror.erdos_522 (the Formal Conjectures statement, README.md:105-108) and Fluctuations.erdos_522_any_coupling; Theorem 1.1 = ae_rademacher_radial_rate_... (one of 10 law variants); Theorem 1.3 = mainA; Theorem 1.4 = mainB; Theorem 1.8 = mainD; Theorem 1.9 = signVariance. All 173 main theorems are checked by lean/checks/MainTheorems.lean (a repo command)."
+  },
+  "notes": [
+   "Upper end of M: about 14.8 MB of .lean under lean/, incl. vendored path packages vendor/SLT (2.8 MB) and vendor/ProbabilityApproximation (2.4 MB) that compile from source; CI timeout is 360 min (lean.yml:12). The two `leanchecker --fresh` replays can take long.",
+   "Mathlib pinned at commit 5ed29652 (lakefile.toml:21); vendored packages request v4.34.0 but the root manifest wins.",
+   "Libraries: Erdos522 (roots Erdos522, Erdos522.All) and Fluctuations; both are default targets."
+  ],
+  "limits_s": {
+   "clone": 1800,
+   "cache": 3600,
+   "build": 21600,
+   "kernel1": 57600,
+   "kernel2": 28800,
+   "axioms": 3600,
+   "direct": 28800
+  },
+  "plan_sha256": "b7ae0fc1e55455c01e361754d8cff876811c2970ca7e61185e3fa0854d065c18",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "1b23ed04c8b0bba14927acde00c75399af9c26d929e68559f27969b2eb085aec",
+   "note": "SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)"
+  },
+  "isolation": {
+   "user": "je930e09ex3406226252",
+   "uid": 20000,
+   "id_output": "uid=20000(je930e09ex3406226252) gid=20000(je930e09ex3406226252) groups=20000(je930e09ex3406226252)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "commit_checked_out": "c261d2e4754f4eacf7548f4cde346199dede6454",
+  "toolchain": "leanprover/lean4:v4.34.0",
+  "lean_version": "Lean (version 4.34.0, aarch64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+  "tools": {
+   "lean": "Lean (version 4.34.0, aarch64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 89.8,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [
+   {
+    "command": "lake env lean checks/MainTheorems.lean",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 7.4,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/05-repo-cmd-0.log",
+    "log_sha256": "fe1fe346a397b71b50d804768135521288104e5b29d71bc6afcd149d202a7eb9"
+   },
+   {
+    "command": "lake env leanchecker --fresh Erdos522.All",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 903.2,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/06-repo-cmd-1.log",
+    "log_sha256": "ac39f66f1fa6cba494f8a12e0ed098993a255e67800c7dd9299c8b42e2260637"
+   },
+   {
+    "command": "lake env leanchecker --fresh Fluctuations",
+    "env_set": null,
+    "stack_unlimited": false,
+    "exit_code": 0,
+    "wall_s": 2414.9,
+    "killed_by_runner": null,
+    "print_axioms_lines": [],
+    "error_lines": [],
+    "log": "steps/07-repo-cmd-2.log",
+    "log_sha256": "f5570df6939d3509d153e6a961aec6c2db56a4340eb9039739e60f5cb0fae668"
+   }
+  ],
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "c08c42f7f0b3106855c2995f70d0f54c534685f17636671f32dc92bcaaf55bef",
+   "steps/13-print-axioms-5.json": "e9e1e7ce34ad8b6124d4fff37ef066f9b6a8b6ee0f785ad9ea22b2876d7b711e",
+   "steps/09-print-axioms-1.log": "828c452d66b125e5d272b580a44dbd6c4e1c3682c46fd1b11005156fb85fda77",
+   "steps/13-print-axioms-5.log": "c64d8d14430b9a0223824759b14dfe6348e9ac01f86ddaab71a96e4670fce1ac",
+   "steps/08-print-axioms-0.json": "2cb9a683bd0a4508784686d726f75f75143b28dd263253d256adb61aa19db9af",
+   "steps/11-print-axioms-3.json": "4727cbbfc234c031eef9f8b34b616cf60da4617f0ec0047863c4e31f5e47c8d7",
+   "steps/05-repo-cmd-0.json": "b9f161af8f7e70d076a775c08ebf83b68676602a5f25bd247e437e829966931f",
+   "steps/15-print-axioms-7.log": "852bd715a9e1aaf1a5bb1271160bfbb5fb9cc3eb3efd15591b7633918a7de0ab",
+   "steps/12-print-axioms-4.json": "5d7077a6c5cb01bd46cde54bbc0139a7754ad3deeeeef4e129500f22a0864d74",
+   "steps/08-print-axioms-0.log": "e82b84d57c430ee503293b97b0d693d988b70dae334c851635e03e52bb52b9d8",
+   "steps/14-print-axioms-6.json": "8c0093ba318525926b96f7ae2b03c07457d0d9b7a3e5e2e856edf54ddece2099",
+   "steps/04-build-modules.log": "eb2b7b41a1cd2542d3ca50a2b788c9f118951731ab65a9dea9035bea23593285",
+   "steps/02-cache-get.log": "65db53035fbb3c0fa51deeda90dd59b4115cee5fe5181ecbcb070f61749d3112",
+   "steps/12-print-axioms-4.log": "7655fdd45aa508cf49303c41d15182f57f5a3753362ace744235f2444adce745",
+   "steps/07-repo-cmd-2.log": "f5570df6939d3509d153e6a961aec6c2db56a4340eb9039739e60f5cb0fae668",
+   "steps/01-clone.log": "cf02a825a52dae7067f971ac887eb830d0d9d470e71abb1ad8eb13883b4099e8",
+   "steps/10-print-axioms-2.json": "ede34e5db0dfa5ffd6c85d6d3a114f7606bfc1de86c39c4e58db26c3515b899d",
+   "steps/09-print-axioms-1.json": "afea651dee11b68aba1ab2e78ad476a81ef0f96617b91818b1651a53644408de",
+   "steps/05-repo-cmd-0.log": "fe1fe346a397b71b50d804768135521288104e5b29d71bc6afcd149d202a7eb9",
+   "steps/03-build.json": "e60421739e767843d86e0f9e294bfe0f8ec2f9a81c12202a65bc378af30d6b3c",
+   "steps/02-cache-get.json": "d910b6373367ec17fc21a55dd230daf699fb8b384912cd650098c4c5d759e592",
+   "steps/06-repo-cmd-1.json": "2b44e84653bb6e703518492570e382236433c2573e3fe8ed714946803c0a1a3f",
+   "steps/11-print-axioms-3.log": "3fa43e7712057db67c6042437bf33fbc74d158c77ce12ce1b6d2527bd27a5dfb",
+   "steps/10-print-axioms-2.log": "cc555ed8df4385e8a18acd90f151a7bd39fa087de360ff3dd01c9c2ed3bf7009",
+   "steps/04-build-modules.json": "6e623f3972f7f62acf2fef748768acf5869ce1c8a91981730fd7603ef8d61a2c",
+   "steps/06-repo-cmd-1.log": "ac39f66f1fa6cba494f8a12e0ed098993a255e67800c7dd9299c8b42e2260637",
+   "steps/03-build.log": "c92e050f8976d210ab8ec0885b5d3cf4df91889c4717f0f72fbeae5533418063",
+   "steps/15-print-axioms-7.json": "9efc663b929305b26983d550d52b9e767de0bef102433ade81d9e4635ebbb264",
+   "steps/01-clone.json": "07431ea20831a612355e489ec8c4c904d28ed664e5693d2c57c4ec5256a2bcf6",
+   "steps/14-print-axioms-6.log": "012cb175381af3f0e5dd498a8a9fe5ac0351e0a53cb783eb2b6c8109be257aeb",
+   "steps/07-repo-cmd-2.json": "cd21025c1b518d678568886ec1cda48d2b1ff8c1c3bb486109294f6b5df5ec39"
+  },
+  "_path": "ctl_copy/out/e930e09e.a1"
+ }
+}
