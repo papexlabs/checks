@@ -35,6 +35,7 @@ batch1b/    3 December 2026: the claims the batch-1 runner itself spoiled, run a
 ```
 bressan1/           3 December 2026: one claim (nitromannitol/Bressan-Mixing, three Comparator configs), same files as a batch; start at its README.md
 t261204b/          4 December 2026: one claim (Dominik-O22/erdos424-density), run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md (the trigger's summary of the records) and PUBLIC-NOTES.md (what differs from the files written on the machines)
+t261204d/           4 December 2026: five claims run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 readings/bressan/   an AI-assisted reading of that repository's Lean statements against the papers; a reading, not a measurement
 ```
 
