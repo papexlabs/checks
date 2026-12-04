@@ -6,7 +6,7 @@
 #   - kernel.apparmor_restrict_unprivileged_userns=0, because `lake comparator` sandboxes with bwrap, which needs
 #     unprivileged user namespaces (Ubuntu 24.04 restricts them by default)
 #   - iptables: uid 20000-29999 (the per-job throwaway users) may not reach 169.254.0.0/16 (instance metadata)
-#     or PRIVATE-IP/16 (this VPC: the controller and other boxes); DNS goes through systemd-resolved (root)
+#     or 172.31.0.0/16 (this VPC: the controller and other boxes); DNS goes through systemd-resolved (root)
 #   - /opt/elan (root's elan; toolchains are installed here by root and linked read-only into each job's home)
 #   - rust + go (root only), nanoda ammkrn/nanoda_lib 7aa17cf6 and landrun 811cfff built from upstream
 #   - /srv/chk1/{plans,out,exports} root 700/711/711 (job.py gives each job's export folder to its group, 750)
@@ -29,7 +29,7 @@ for c in iptables ip6tables; do
   $c -C OUTPUT -m owner --uid-owner 20000-29999 -j CHK1JOBS 2>/dev/null || $c -I OUTPUT 1 -m owner --uid-owner 20000-29999 -j CHK1JOBS
 done
 iptables -A CHK1JOBS -d 169.254.0.0/16 -j REJECT
-iptables -A CHK1JOBS -d PRIVATE-IP/16 -j REJECT
+iptables -A CHK1JOBS -d 172.31.0.0/16 -j REJECT
 ip6tables -A CHK1JOBS -d fd00:ec2::/32 -j REJECT
 mkdir -p /srv/chk1/plans /srv/chk1/out /srv/chk1/exports /opt/chk1/bin /opt/chk1/src
 chmod 711 /srv/chk1 /srv/chk1/out /srv/chk1/exports; chmod 700 /srv/chk1/plans

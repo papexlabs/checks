@@ -267,7 +267,7 @@ def make_user():
                 "(the job user can read them, not change them)",
         unit_properties="PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes "
                         "MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
-        network="iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+        network="iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or 172.31.0.0/16 (VPC)",
         box_credentials="the box has no IAM role, no AWS credentials and no SSH private key",
         one_job_per_user=True)
 

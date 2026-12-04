@@ -1,39 +1,12 @@
 #!/usr/bin/env python3
-"""job.py PLAN.json : run ONE claim (or one negative-control set) of Papex checks batch 1 / 1b on a chk1 worker box.
-
-Version 2 (2026-12-03, for batch 1b). Version 1 is runner/archive-batch1/job.py.1b23ed04. What changed, and why
-(runs/batch1/second-read-2026-12-03.md):
-  - lake-comparator follows the repository's own order when the plan gives one (plan["build_before_comparator"]:
-    the README's `lake build` after the cache step and before `lake comparator`). A README `lake build` the runner
-    does not run is recorded in deviations. (Batch 1 ran no `lake build`; eafe1f38 then failed in the sandbox.)
-  - Saved exports are readable, not writable, by the job's user: /srv/chk1/exports 711, the job's folder
-    root:<job group> 750, files root:<job group> 640. Their SHA-256 and readability are checked again before pass 2
-    uses them. (Batch 1 saved them root-only, so pass 2 from export could not read them.)
-  - A pass the runner stops records stopped_by_runner = true and exit_code = null. A pass that ends on its own is never
-    marked stopped: the stop counts only if the process ended after the runner's signal was sent. (Batch 1 marked
-    13 natural endings as stopped and recorded exit code 0 for 7 real stops.)
-  - Every step records the binary of each kernel-like process (path and SHA-256 of /proc/PID/exe, polled every
-    0.1 s). Every pass that can run nanoda records which nanoda the runner set and whether the one seen matches.
-  - When the repository pins no Comparator and the runner's pick cannot parse the shipped config because a key is
-    missing, pass 1 runs again with the minimal key added (enable_nanoda: false), recorded as a runner deviation.
-  - The kernel phase of a step starts at a "Running ... kernel" line, at the first kernel process, or when both
-    exports have finished (old Comparators print buffered and run Lean's kernel inside their own process).
-  - plan["pass2"] = "same-checkout": pass 2 runs in pass 1's checkout (no second full build; a deviation).
-  - plan["pass2_stop_after_nanoda_exit"]: a standalone pass 2 stops 5 s after nanoda exits 0 (read from process
-    accounting), because Comparator's own lines stay in its buffer until it exits.
-  - job.py's SHA-256 is in every result, controls included. The process list comes from process accounting by
-    the job user's uid, so short processes the sampler missed are listed too.
-  - v2.1 (same day, before any claim ran): an exec log from fanotify (FAN_OPEN_EXEC on the box's filesystems) gives
-    the exact path and SHA-256 of every kernel-like file a step executes, even for processes that end in
-    milliseconds (the 0.1 s poll misses those; v2's first control runs showed it). Process accounting's window for
-    a step no longer reaches 5 s back into the previous step (pacct.py --tree).
+"""job.py PLAN.json : run ONE claim (or one negative-control set) of Papex checks batch 1 on a chk1 worker box.
 
 Runs as root inside its own transient systemd unit (started by the controller over SSH). Every step that
 touches the claimed repository runs as a throwaway unprivileged user created for this job only (no sudo, home
 700, uid 20000-29999, blocked by iptables from the instance metadata service and the VPC), in its own transient
 systemd unit (PrivateTmp, ProtectSystem=strict, NoNewPrivileges, MemoryMax, TasksMax, a time limit). The runner
-and the results are owned by root: /srv/chk1/out/<CID>.a<N>/ is root 700. At the end the user, its processes
-and its files are removed.
+and the results are owned by root: /srv/chk1/out/<CID>.a<N>/ is root 700, so no repository can read or change
+another's results or its own. At the end the user, its processes and its files are removed.
 
 Recipes (chosen per claim on the Mac, in the plan):
   lake-comparator        toolchain >= v4.35: `lake comparator --config CFG` (Lean's own, bwrap sandbox)
@@ -42,12 +15,11 @@ Recipes (chosen per claim on the Mac, in the plan):
   build-axioms           `lake exe cache get` (if Mathlib), `lake build`, then `#print axioms` of the theorems
   not-run                write the reason only
 Class A: pass 1 = the config as shipped; pass 2 = nanoda on (ammkrn/nanoda_lib 7aa17cf6), Comparator stopped
-5 s after nanoda's verdict; if nanoda overflowed a worker-thread stack, nanoda once more directly on the same
-export with stack_size_bytes = 1 GiB (labelled `direct`).
+5 s after nanoda's verdict line; if nanoda overflowed a worker-thread stack, nanoda once more directly on the
+same export with stack_size_bytes = 1 GiB (labelled `direct`).
 Output vocabulary is fixed (see VOCAB); a crash, a time limit or a kill is never a rejection."""
-import ctypes, hashlib, json, os, pwd, re, shutil, struct, subprocess, sys, threading, time
+import hashlib, json, os, pwd, re, shutil, signal, subprocess, sys, threading, time
 
-JOB_PY_VERSION = "v2.1 2026-12-03 (batch 1b)"
 CHK = "/opt/chk1"
 BIN = CHK + "/bin"
 OUTROOT = os.environ.get("CHK1_TEST_ROOT", "/srv/chk1") + "/out"
@@ -58,17 +30,9 @@ NANODA_NEW_ID = {"repo": "https://github.com/ammkrn/nanoda_lib.git", "commit": "
 LANDRUN = BIN + "/landrun-811cfff"
 STD_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 LOG_CAP = 200 * 1024 * 1024
-VOCAB = {"build": ["built", "build_failed", "no_answer", "not_run"],
+VOCAB = {"build": ["built", "build_failed", "not_run"],
          "kernel": ["accepts", "rejects", "no_answer", "not_run"],
-         "check": ["pass", "fail", "not_reached", "not_run", "not shown in the log"]}
-# processes whose binary is recorded (comm is at most 15 characters)
-KERNEL_COMM = re.compile(r"^(nanoda|leanchecker|lean4lean|con-ron|con-leche|lean4export|leanexport|comparator)")
-CAPTURE_COMM = re.compile(r"^(nanoda|leanchecker|lean4lean|con-ron|con-leche)")
-EXPORT_COMM = ("lean4export", "leanexport")
-# Comparator commits that run `nanoda_bin` from PATH (no COMPARATOR_NANODA): Main.lean `cmd := "nanoda_bin"`
-CMP_NANODA_ON_PATH = ("7a0cae3", "71b52ec")
-CFG_PARSE = re.compile(r"uncaught exception: Comparator\.Config\.(\w+): (\w+) expected")
-MINIMAL_KEYS = {"enable_nanoda": False}
+         "check": ["pass", "fail", "not_reached", "not_run"]}
 
 plan = json.load(open(sys.argv[1]))
 CID = plan["claim_id"]
@@ -76,29 +40,23 @@ ATT = int(plan.get("attempt", 1))
 OUT = os.path.join(OUTROOT, f"{CID}.a{ATT}")
 os.makedirs(OUT + "/steps", exist_ok=True)
 os.chmod(OUT, 0o700)
-os.makedirs(EXPROOT, exist_ok=True)
-os.chmod(EXPROOT, 0o711)
 EXP = os.path.join(EXPROOT, f"{CID}.a{ATT}")
 os.makedirs(EXP, exist_ok=True)
-os.chmod(EXP, 0o700)          # root:<job group> 750 once the job user exists (make_user)
+os.chmod(EXP, 0o700)
 USER = "j" + re.sub(r"[^a-z0-9]", "", CID.lower())[:14] + "x" + hashlib.sha1(f"{CID}.a{ATT}".encode()).hexdigest()[:10]
 HOME = "/home/" + USER
-JOB_UID = None
-JOB_GID = None
 LIM = dict(clone=1800, cache=3600, build=6 * 3600, kernel1=16 * 3600, kernel2=8 * 3600, axioms=3600, direct=8 * 3600)
 LIM.update(plan.get("limits", {}))
 MEM_MAX = plan.get("mem_max", "90%")
 step_no = [0]
-result = dict(schema="papex-chk1-result/v2", claim_id=CID, attempt=ATT, kind=plan.get("kind", "claim"),
+result = dict(schema="papex-chk1-result/v1", claim_id=CID, attempt=ATT, kind=plan.get("kind", "claim"),
               title=plan.get("title"), claim_url=plan.get("url"), statement_path=plan.get("statementPath"),
               cls=plan.get("cls"), recipe=plan.get("recipe"), repo=plan.get("repo"),
-              commit_requested=plan.get("commit"), commit_source=plan.get("commit_source"), project_dir=plan.get("project_dir", "."),
+              commit_requested=plan.get("commit"), project_dir=plan.get("project_dir", "."),
               repo_instructions=plan.get("repo_instructions"), deviations=list(plan.get("deviations", [])),
               config_choice=plan.get("config_choice"), started_utc=None, finished_utc=None, steps=[], passes=[],
               build=dict(outcome="not_run"), axioms=None, notes=list(plan.get("notes", [])), limits_s=LIM,
               plan_sha256=hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())
-_hash_cache = {}
-_hash_lock = threading.Lock()
 
 
 def now():
@@ -111,35 +69,6 @@ def sha256(path):
         for b in iter(lambda: f.read(1 << 22), b""):
             h.update(b)
     return h.hexdigest()
-
-
-def hash_fd(fd, rec):
-    """SHA-256 of an open file (a process's /proc/PID/exe), cached by device, inode, size and mtime"""
-    try:
-        st = os.fstat(fd)
-        key = (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
-        with _hash_lock:
-            hit = _hash_cache.get(key)
-        if hit is None:
-            h = hashlib.sha256()
-            os.lseek(fd, 0, 0)
-            while True:
-                b = os.read(fd, 1 << 22)
-                if not b:
-                    break
-                h.update(b)
-            hit = h.hexdigest()
-            with _hash_lock:
-                _hash_cache[key] = hit
-        rec["sha256"] = hit
-        rec["bytes"] = st.st_size
-    except Exception as e:
-        rec["error"] = f"hash failed: {str(e)[:120]}"
-    finally:
-        try:
-            os.close(fd)
-        except Exception:
-            pass
 
 
 def save():
@@ -157,92 +86,8 @@ def sh(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
-# ---------------------------------------------------------------- exec log (fanotify)
-FAN_CLASS_NOTIF, FAN_CLOEXEC, FAN_OPEN_EXEC, FAN_Q_OVERFLOW = 0x0, 0x1, 0x1000, 0x4000
-FAN_MARK_ADD, FAN_MARK_FILESYSTEM = 0x1, 0x100
-FAN_EVENT = struct.Struct("=IBBHQii")   # struct fanotify_event_metadata: event_len, vers, reserved, metadata_len, mask, fd, pid
-
-
-class ExecLog:
-    """every exec of a kernel-like file (KERNEL_COMM names) on the box's filesystems, from fanotify FAN_OPEN_EXEC.
-    The event carries an open descriptor of the executed file, so its path and SHA-256 are exact even when the
-    process ends within milliseconds. Events come from the whole box (other jobs too): a step keeps only the pids
-    that process accounting lists for its own user in its own time window."""
-
-    def __init__(self, paths):
-        self.events, self.error, self.overflow, self.fd = [], None, 0, None
-        self.lock = threading.Lock()
-        try:
-            libc = ctypes.CDLL(None, use_errno=True)
-            libc.fanotify_init.argtypes = [ctypes.c_uint, ctypes.c_uint]
-            libc.fanotify_mark.argtypes = [ctypes.c_int, ctypes.c_uint, ctypes.c_uint64, ctypes.c_int, ctypes.c_char_p]
-            fd = libc.fanotify_init(FAN_CLASS_NOTIF | FAN_CLOEXEC, os.O_RDONLY | getattr(os, "O_LARGEFILE", 0))
-            if fd < 0:
-                raise OSError(ctypes.get_errno(), "fanotify_init failed")
-            self.marked = []
-            for pth in paths:
-                if os.path.exists(pth):
-                    if libc.fanotify_mark(fd, FAN_MARK_ADD | FAN_MARK_FILESYSTEM, FAN_OPEN_EXEC, -100, pth.encode()) < 0:
-                        raise OSError(ctypes.get_errno(), "fanotify_mark failed on " + pth)
-                    self.marked.append(pth)
-            self.fd = fd
-            threading.Thread(target=self.reader, daemon=True).start()
-        except Exception as e:
-            self.error = str(e)[:200]
-
-    def reader(self):
-        while True:
-            try:
-                data = os.read(self.fd, 1 << 16)
-            except InterruptedError:
-                continue
-            except Exception as e:
-                self.error = "reader stopped: " + str(e)[:160]
-                return
-            off = 0
-            while off + FAN_EVENT.size <= len(data):
-                ev_len, _, _, _, mask, efd, pid = FAN_EVENT.unpack_from(data, off)
-                off += ev_len or FAN_EVENT.size
-                if mask & FAN_Q_OVERFLOW:
-                    self.overflow += 1
-                if efd < 0:
-                    continue
-                try:
-                    path = os.readlink(f"/proc/self/fd/{efd}")
-                except Exception:
-                    path = "?"
-                if KERNEL_COMM.match(os.path.basename(path)):
-                    rec = dict(pid=pid, path=path, t=time.time())
-                    hash_fd(efd, rec)          # closes efd
-                    with self.lock:
-                        self.events.append(rec)
-                else:
-                    os.close(efd)
-
-    def for_step(self, pids, t0, t1):
-        with self.lock:
-            return [dict(pid=e["pid"], path=e["path"], sha256=e.get("sha256"), bytes=e.get("bytes"), t_s=round(e["t"] - t0, 1),
-                         **({"error": e["error"]} if e.get("error") else {}))
-                    for e in self.events if e["pid"] in pids and t0 - 1 <= e["t"] <= t1 + 2]
-
-    def status(self):
-        return dict(source="fanotify FAN_OPEN_EXEC, FAN_MARK_FILESYSTEM on " + ", ".join(getattr(self, "marked", []) or ["nothing"]),
-                    working=self.fd is not None and self.error is None, error=self.error, queue_overflows=self.overflow)
-
-
-EXECLOG = None
-
-
-def pacct_status(pid, t0):
-    """the exit status of one process from process accounting ("exit N" / "killed by signal N"), or None"""
-    r = sh(["python3", "-I", CHK + "/pacct.py", str(int(t0)), str(pid)])
-    m = re.search(r"status=\[([^\]]*)\]", r.stdout)
-    return m.group(1) if m else None
-
-
 # ---------------------------------------------------------------- the throwaway user
 def make_user():
-    global JOB_UID, JOB_GID
     sh(["pkill", "-KILL", "-u", USER])
     sh(["userdel", "-r", USER])
     r = sh(["useradd", "--create-home", "--home-dir", HOME, "--shell", "/bin/bash", "--user-group",
@@ -251,9 +96,6 @@ def make_user():
         raise SystemExit("useradd failed: " + r.stderr)
     os.chmod(HOME, 0o700)
     pw = pwd.getpwnam(USER)
-    JOB_UID, JOB_GID = pw.pw_uid, pw.pw_gid
-    os.chown(EXP, 0, JOB_GID)
-    os.chmod(EXP, 0o750)
     for d in ("tmp", ".elan/bin", ".elan/toolchains", ".cache"):
         os.makedirs(os.path.join(HOME, d), exist_ok=True)
     sh(["chown", "-R", f"{USER}:{USER}", HOME])
@@ -263,11 +105,9 @@ def make_user():
         user=USER, uid=pw.pw_uid, id_output=groups,
         sudo=("none" if "not allowed" in sudo else sudo.strip()[:300]),
         home_mode="700", results_owner="root (dir mode 700, pulled by the controller with sudo rsync)",
-        exports="/srv/chk1/exports 711 root; this job's export folder root:<job group> 750; saved exports root:<job group> 640 "
-                "(the job user can read them, not change them)",
         unit_properties="PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes "
                         "MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
-        network="iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or PRIVATE-IP/16 (VPC)",
+        network="iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or 172.31.0.0/16 (VPC)",
         box_credentials="the box has no IAM role, no AWS credentials and no SSH private key",
         one_job_per_user=True)
 
@@ -279,7 +119,7 @@ def drop_user():
     r = sh(["userdel", "-r", USER])
     shutil.rmtree(HOME, ignore_errors=True)
     shutil.rmtree(EXP, ignore_errors=True)
-    result["cleanup"] = dict(userdel_rc=r.returncode, home_removed=not os.path.exists(HOME), exports_removed=not os.path.exists(EXP))
+    result["cleanup"] = dict(userdel_rc=r.returncode, home_removed=not os.path.exists(HOME), exports_removed=True)
 
 
 # ---------------------------------------------------------------- toolchains (installed by root, read-only to the job)
@@ -313,15 +153,10 @@ def install_toolchain(tc):
     return d
 
 
-def bundled_nanoda(tcbin):
-    bn = os.path.join(tcbin, "nanoda_bin")
-    return dict(binary=bn, sha256=sha256(bn)) if os.path.exists(bn) else "not present in this toolchain's bin/"
-
-
 # ---------------------------------------------------------------- one step = one transient unit as the job user
 class Step:
-    def __init__(self, name, argv, cwd, limit_s, env=None, phase_limits=None, stop_on=None, stop_after_exit=None,
-                 watch_kernels=False, extra_props=(), as_root=False):
+    def __init__(self, name, argv, cwd, limit_s, env=None, phase_limits=None, stop_on=None, watch_kernels=False,
+                 extra_props=(), as_root=False):
         step_no[0] += 1
         self.n = step_no[0]
         self.name = name
@@ -330,7 +165,6 @@ class Step:
         self.env = dict(env or {})
         self.phase_limits = phase_limits or {}
         self.stop_on = stop_on
-        self.stop_after_exit = stop_after_exit
         self.watch_kernels = watch_kernels
         self.extra_props = list(extra_props)
         self.as_root = as_root
@@ -338,20 +172,8 @@ class Step:
         self.phases = []
         self.hwm = {}
         self.seen_pids = {}
-        self.comm_of = {}
-        self.binaries = []
-        self.exit_events = []
-        self.export_exits = 0
-        self.kernel_t = None
-        self.kernel_t_why = None
         self.exports = []
         self.killed = None
-        self.stop_kind = None
-        self.stop_note = None
-        self.stopped_by_runner = False
-        self.kill_sent_t = None
-        self.done = False
-        self.threads = []
         self.lines = 0
 
     def base_env(self):
@@ -405,61 +227,28 @@ class Step:
                 tail = (tail + [line])[-40:]
                 self.on_line(line)
             rc = p.wait()
-            t_end = time.time()
-            self.done = True
             stop.set()
             th.join(10)
-        for t in self.threads:
-            t.join(900)
         self.ended = now()
-        self.seconds = round(t_end - t0, 1)
+        self.seconds = round(time.time() - t0, 1)
         summary = {}
         for l in tail:
             m = re.match(r"^(Finished with result|Main processes terminated with|Service runtime|CPU time consumed|Memory peak|Memory swap peak|IP traffic received|IP traffic sent|IO bytes read|IO bytes written): (.*)$", l)
             if m:
                 summary[m.group(1)] = m.group(2)
         self.systemd = summary
-        main = summary.get("Main processes terminated with", "")
-        fin = summary.get("Finished with result", "")
-        # stopped by the runner only if the process ended after the runner's signal was sent
-        if self.killed is not None:
-            if self.kill_sent_t is not None and t_end >= self.kill_sent_t - 0.5:
-                self.stopped_by_runner = True
-            else:
-                self.stop_note = (f"the runner had set a stop ({self.killed}) but the process ended on its own before the "
-                                  f"runner's signal was sent (systemd: {fin or '?'}; {main or '?'})")
-                self.killed = None
-                self.stop_kind = None
-        elif fin == "timeout":
-            self.killed = f"the unit's time limit RuntimeMaxSec={int(self.limit)} s was reached; systemd stopped it"
-            self.stop_kind = "unit_time_limit"
-            self.stopped_by_runner = True
-        m = re.match(r"code=exited/status=(\d+)", main)
-        if self.stopped_by_runner:
-            self.rc = None
-        elif m:
-            self.rc = int(m.group(1))
-        elif main.startswith("code=killed") or fin.startswith("oom"):
-            self.rc = None
-        else:
-            self.rc = rc
+        self.rc = rc
         self.log_sha256 = sha256(self.log)
-        plines, pcount = self.pacct()
-        apids = {int(m.group(1)) for m in (re.search(r" pid=(\d+) ", l) for l in plines) if m} | set(self.seen_pids)
-        self.execs = EXECLOG.for_step(apids, t0, t_end) if EXECLOG else []
         rec = dict(n=self.n, name=self.name, unit=self.unit, user="root" if self.as_root else USER, cwd=self.cwd,
                    command=self.command, env={k: v for k, v in env.items() if k not in ("HOME", "USER", "LOGNAME", "LANG")},
                    limit_s=self.limit, started_utc=self.started, ended_utc=self.ended, wall_s=self.seconds,
-                   exit_code=self.rc, stopped_by_runner=self.stopped_by_runner, stop_kind=self.stop_kind,
-                   killed_by_runner=self.killed, stop_note=self.stop_note, systemd=summary,
-                   kernel_phase_start=(dict(t_s=round(self.kernel_t, 1), why=self.kernel_t_why) if self.kernel_t is not None else None),
-                   phases=self.phases, binaries=self.binaries, execs=self.execs, exit_events=self.exit_events,
+                   exit_code=rc, systemd=summary, killed_by_runner=self.killed, phases=self.phases,
                    peak_rss_kb_per_process=sorted(({"comm": c, "pid": pid, "peak_rss_kb": v} for (pid, c), v in self.hwm.items()),
                                                   key=lambda x: -x["peak_rss_kb"])[:40],
-                   process_exit_status=plines, process_count=pcount, log=os.path.relpath(self.log, OUT), log_sha256=self.log_sha256,
+                   process_exit_status=self.pacct(), log=os.path.relpath(self.log, OUT), log_sha256=self.log_sha256,
                    log_bytes=os.path.getsize(self.log), output_lines=self.lines)
         json.dump(rec, open(self.log[:-4] + ".json", "w"), indent=1)
-        result["steps"].append({k: rec[k] for k in ("n", "name", "command", "wall_s", "exit_code", "stopped_by_runner", "killed_by_runner", "log", "log_sha256")})
+        result["steps"].append({k: rec[k] for k in ("n", "name", "command", "wall_s", "exit_code", "killed_by_runner", "log", "log_sha256")})
         save()
         self.rec = rec
         return self
@@ -477,14 +266,9 @@ class Step:
             self.phases.append(dict(t_utc=now(), t_s=el, line=s[:400]))
         if self.stop_on and self.killed is None and re.search(self.stop_on, s):
             self.killed = f"stopped by the runner 5 s after the line {s[:200]!r} (the remaining kernels of this pass are not waited for)"
-            self.stop_kind = "after_line"
             threading.Timer(5, self.kill, args=("SIGTERM",)).start()
 
     def kill(self, sig="SIGTERM"):
-        if self.done:
-            return
-        if sig == "SIGTERM" and self.kill_sent_t is None:
-            self.kill_sent_t = time.time()
         sh(["systemctl", "kill", "--kill-whom=all", "--signal=" + sig, self.unit + ".service"])
         if sig == "SIGTERM":
             threading.Timer(30, self.kill, args=("SIGKILL",)).start()
@@ -495,96 +279,36 @@ class Step:
         except Exception:
             return []
 
-    def note_binary(self, pid, comm, el):
-        rec = dict(comm=comm, pid=pid, t_s=round(el, 1))
-        try:
-            rec["exe"] = os.readlink(f"/proc/{pid}/exe")
-            fd = os.open(f"/proc/{pid}/exe", os.O_RDONLY)
-        except Exception as e:
-            rec["error"] = f"exe not readable: {str(e)[:120]}"
-            self.binaries.append(rec)
-            return
-        self.binaries.append(rec)
-        t = threading.Thread(target=hash_fd, args=(fd, rec), daemon=True)
-        t.start()
-        self.threads.append(t)
-
-    def on_exit(self, pid, el, alive):
-        comm = self.comm_of.get(pid, "?")
-        if comm in EXPORT_COMM:
-            self.export_exits += 1
-        if self.stop_after_exit and self.killed is None and re.match(self.stop_after_exit, comm):
-            st = None
-            for _ in range(10):
-                st = pacct_status(pid, self.t0)
-                if st:
-                    break
-                time.sleep(0.2)
-            still = bool(self.cgroup_pids())
-            self.exit_events.append(dict(comm=comm, pid=pid, t_s=round(el, 1), status=st, others_still_running=still))
-            if st == "exit 0" and still:
-                self.killed = (f"stopped by the runner 5 s after {comm} (pid {pid}) exited 0 (process accounting) while "
-                               "Comparator was still running")
-                self.stop_kind = "after_exit"
-                threading.Timer(5, self.kill, args=("SIGTERM",)).start()
-
     def sampler(self, stop):
-        tick = 0
-        alive = set()
-        while not stop.wait(0.1):
-            tick += 1
+        first_kernel_t = None
+        while not stop.wait(2):
             el = time.time() - self.t0
-            pids = self.cgroup_pids()
-            cur = set(pids)
-            for pid in pids:
+            for pid in self.cgroup_pids():
                 try:
-                    comm = open(f"/proc/{pid}/comm").read().strip()
+                    st = open(f"/proc/{pid}/status").read()
                 except Exception:
                     continue
-                if self.comm_of.get(pid) != comm:
-                    self.comm_of[pid] = comm
-                    self.seen_pids.setdefault(pid, comm)
-                    if KERNEL_COMM.match(comm):
-                        self.note_binary(pid, comm, el)
-                        if self.watch_kernels and CAPTURE_COMM.match(comm):
-                            t = threading.Thread(target=self.capture_export, args=(pid, comm), daemon=True)
-                            t.start()
-                            self.threads.append(t)
-            for pid in alive - cur:
-                self.on_exit(pid, el, cur)
-            alive = cur
-            if tick % 20 == 0:
-                for pid in pids:
-                    try:
-                        st = open(f"/proc/{pid}/status").read()
-                    except Exception:
-                        continue
-                    comm = re.search(r"^Name:\s*(\S+)", st, re.M)
-                    comm = comm.group(1) if comm else "?"
-                    hw = re.search(r"^VmHWM:\s*(\d+)", st, re.M)
-                    hw = int(hw.group(1)) if hw else 0
-                    key = (pid, comm)
-                    if hw > self.hwm.get(key, -1):
-                        self.hwm[key] = hw
-            if self.kernel_t is None:
-                why = None
-                if any(p["line"].startswith("Running ") for p in self.phases):
-                    why = "a 'Running ... kernel on solution' line"
-                elif any(CAPTURE_COMM.match(b["comm"]) for b in self.binaries):
-                    why = "a kernel process started"
-                elif self.export_exits >= 2 and not any(self.comm_of.get(x) in EXPORT_COMM for x in cur):
-                    why = "both exports had finished"
-                if why:
-                    self.kernel_t, self.kernel_t_why = el, why
+                comm = re.search(r"^Name:\s*(\S+)", st, re.M)
+                comm = comm.group(1) if comm else "?"
+                hw = re.search(r"^VmHWM:\s*(\d+)", st, re.M)
+                hw = int(hw.group(1)) if hw else 0
+                key = (pid, comm)
+                if hw > self.hwm.get(key, -1):
+                    self.hwm[key] = hw
+                if pid not in self.seen_pids:
+                    self.seen_pids[pid] = comm
+                    if self.watch_kernels and comm in ("nanoda_bin", "leanchecker", "lean4lean", "con-ron", "con-leche", "leanchecker-paranoid"):
+                        self.capture_export(pid, comm)
+            started = [p for p in self.phases if p["line"].startswith("Running ")]
+            if started and first_kernel_t is None:
+                first_kernel_t = started[0]["t_s"]
             lim_b = self.phase_limits.get("build")
             lim_k = self.phase_limits.get("kernel")
-            if self.killed is None and lim_b and self.kernel_t is None and el > lim_b:
+            if self.killed is None and lim_b and first_kernel_t is None and el > lim_b:
                 self.killed = f"build/export phase time limit {lim_b} s reached (no kernel had started); SIGTERM by the runner"
-                self.stop_kind = "time_limit"
                 self.kill()
-            if self.killed is None and lim_k and self.kernel_t is not None and el - self.kernel_t > lim_k:
+            if self.killed is None and lim_k and first_kernel_t is not None and el - first_kernel_t > lim_k:
                 self.killed = f"kernel phase time limit {lim_k} s reached; SIGTERM by the runner"
-                self.stop_kind = "time_limit"
                 self.kill()
 
     def capture_export(self, pid, comm):
@@ -596,50 +320,34 @@ class Step:
         path = None
         cfg = None
         last = args[-1] if args else ""
-        if last.endswith(".json") or comm.startswith("nanoda"):
+        if last.endswith(".json") or comm == "nanoda_bin":
             try:
                 cfg = json.load(open(last))
                 path = cfg.get("export_file_path")
             except Exception:
                 path = None
-            if cfg is not None and not path:
-                return          # nanoda reads the export from stdin (older Comparators): no file to save
         if not path and os.path.isfile(last):
             path = last
         if not path or not os.path.isfile(path):
             return
-        dst = os.path.join(EXP, f"step{self.n:02d}-{comm}-{pid}.export")
+        dst = os.path.join(EXP, f"step{self.n:02d}-{comm}.export")
         try:
             shutil.copyfile(path, dst)
-            os.chown(dst, 0, JOB_GID)
-            os.chmod(dst, 0o640)
             info = dict(kernel_process=comm, pid=pid, source=path, copy=dst, bytes=os.path.getsize(dst), sha256=sha256(dst),
-                        captured_utc=now(), mode="root:<job group> 640")
+                        captured_utc=now())
             if cfg is not None:
-                cj = dst[:-7] + ".kernel-config.json"
-                json.dump(cfg, open(cj, "w"))
-                os.chown(cj, 0, JOB_GID)
-                os.chmod(cj, 0o640)
+                json.dump(cfg, open(dst[:-7] + ".kernel-config.json", "w"))
                 info["kernel_config"] = cfg
             self.exports.append(info)
         except Exception as e:
             self.exports.append(dict(kernel_process=comm, source=path, error=str(e)[:200]))
 
     def pacct(self):
-        """every process of this step from process accounting: by the job user's uid in the step's time window
-        (root steps: by the pids the sampler saw); kernel-like processes first"""
-        a = ["python3", "-I", CHK + "/pacct.py", str(int(self.t0)), "--end", str(int(time.time()) + 2)]
-        if self.as_root or JOB_UID is None:
-            pids = [str(p) for p in self.seen_pids][:400]
-            if not pids:
-                return [], 0
-            a += pids
-        else:
-            a += ["--uid", str(JOB_UID), "--tree", ",".join(str(p) for p in self.seen_pids) or "0"]
-        r = sh(a)
-        lines = [l for l in r.stdout.splitlines() if l]
-        lines.sort(key=lambda l: 0 if KERNEL_COMM.match(l) else 1)
-        return lines[:400], len(lines)
+        pids = [str(p) for p in self.seen_pids]
+        if not pids:
+            return []
+        r = sh(["python3", "-I", CHK + "/pacct.py", str(int(self.t0))] + pids[:400])
+        return [l for l in r.stdout.splitlines() if l][:200]
 
 
 # ---------------------------------------------------------------- classification (fixed vocabulary)
@@ -647,7 +355,6 @@ MATCH_FAIL = re.compile(r"(Const not found in (challenge|solution)|Const does no
                         r"constant kind don't match|theorem statement do not match|Challenge constant is not a definition|"
                         r"Solution constant is not a definition)")
 AXIOM_FAIL = re.compile(r"(Illegal axiom detected|Solution constant is not a theorem|Constant not found in solution)")
-LOST = "not shown in the log (output lost when the process was killed)"
 
 
 def read_log(path):
@@ -667,20 +374,6 @@ def segment(lines, start_pat, end_pat):
     return out
 
 
-def ended_by_kill(step):
-    fin = step.systemd.get("Finished with result", "")
-    return step.stopped_by_runner or fin.startswith("oom") or step.systemd.get("Main processes terminated with", "").startswith("code=killed")
-
-
-def kill_reason(step):
-    fin = step.systemd.get("Finished with result", "")
-    if fin.startswith("oom"):
-        return f"killed for memory (systemd: {fin}; unit memory peak {step.systemd.get('Memory peak', '?')}; MemoryMax {MEM_MAX})"
-    if step.killed:
-        return step.killed
-    return f"killed ({step.systemd.get('Main processes terminated with', '?')})"
-
-
 def classify_pass(step, cfg_used, extra=None):
     lines = read_log(step.log)
     text = "\n".join(lines)
@@ -691,19 +384,13 @@ def classify_pass(step, cfg_used, extra=None):
         if m and m.group(1) not in order:
             order.append(m.group(1))
     reached_kernels = bool(order)
-    kproc = [b for b in step.binaries if CAPTURE_COMM.match(b["comm"])]
-    # build: a kernel line, a check line, a kernel process, or both exports finished (the solution was built)
-    build_ok = (reached_kernels or bool(kproc) or step.kernel_t_why == "both exports had finished"
-                or bool(re.search(r"Challenge and solution|Const |Illegal axiom|Your solution is okay", text)))
+    # build
+    build_ok = reached_kernels or bool(re.search(r"Challenge and solution|Const |Illegal axiom|Your solution is okay", text))
     built = "built" if build_ok else "build_failed"
     build_line = None
     if not build_ok:
-        if ended_by_kill(step):
-            built = "no_answer"
-            build_line = kill_reason(step) + " (during the build or export)"
-        else:
-            errs = [l for l in lines if re.search(r"(error|Error|uncaught exception|failed)", l)]
-            build_line = (errs[-1] if errs else (lines[-1] if lines else ""))[:400]
+        errs = [l for l in lines if re.search(r"(error|Error|uncaught exception|failed)", l)]
+        build_line = (errs[-1] if errs else (lines[-1] if lines else ""))[:400]
     # statement match / axioms
     m_line = next((l for l in lines if MATCH_FAIL.search(l)), None)
     a_line = next((l for l in lines if AXIOM_FAIL.search(l)), None)
@@ -715,10 +402,6 @@ def classify_pass(step, cfg_used, extra=None):
     elif reached_kernels:
         basis = f"pass (Comparator prints {first_run!r} only after the statement match and the axiom check succeed: code order, read in the Comparator source)"
         sm, sm_line, ax, ax_line = "pass", basis, "pass", basis
-    elif build_ok and ended_by_kill(step):
-        basis = (f"the run was killed before Comparator's buffered output reached the log; the kernel phase had begun "
-                 f"({step.kernel_t_why}); Comparator starts a kernel only after both checks succeed")
-        sm, sm_line, ax, ax_line = LOST, basis, LOST, basis
     else:
         sm, sm_line, ax, ax_line = "not_reached", None, "not_reached", None
     # kernels
@@ -752,6 +435,7 @@ def classify_pass(step, cfg_used, extra=None):
                 after = lines[vi + 1: vi + 8]
             km = [l.strip() for l in (seg + after) if re.search(r"(\(kernel\)|while replaying declaration|kernel exception)", l)]
             if km and not re.search(r"(stack overflow|out of memory|Killed|signal|deep recursion|maximum recursion)", " ".join(km), re.I):
+                # the kernel's own message: the matching lines and the line after each
                 idx = [i for i, l in enumerate(seg + after) if re.search(r"(\(kernel\)|while replaying declaration|kernel exception)", l)]
                 ctx = [(seg + after)[j].strip() for i in idx for j in (i, i + 1) if j < len(seg + after)]
                 kernels[k] = dict(outcome="rejects", line=verdict_line, kernel_message=" | ".join(dict.fromkeys(ctx))[:600])
@@ -772,33 +456,15 @@ def classify_pass(step, cfg_used, extra=None):
         if reason is None:
             reason = "no verdict line (the run ended before this kernel finished): " + (step.killed or f"exit {step.rc}, systemd {step.systemd.get('Finished with result', '?')}")
         kernels[k] = dict(outcome="no_answer", reason=reason, line=verdict_line)
-    if not order and build_ok and ended_by_kill(step) and step.kernel_t is not None:
-        # the run was killed in its kernel phase and Comparator's buffered lines were lost: name what was running
-        why = kill_reason(step)
-        nan = [b for b in step.binaries if b["comm"].startswith("nanoda")]
-        lc = [b for b in step.binaries if b["comm"].startswith("leanchecker")]
-        if nan and not any(e.get("comm", "").startswith("nanoda") and e.get("status") == "exit 0" for e in step.exit_events):
-            kernels["nanoda"] = dict(outcome="no_answer", reason=f"{why}; the nanoda process was running (seen at {nan[0]['t_s']} s)", line=None,
-                                     inferred_from="process record (Comparator's own lines were lost)")
-        elif lc:
-            kernels["Lean default"] = dict(outcome="no_answer", reason=f"{why}; leanchecker was running (seen at {lc[0]['t_s']} s)", line=None,
-                                           inferred_from="process record (Comparator's own lines were lost)")
-        elif result.get("recipe") == "standalone-comparator":
-            kernels["Lean default"] = dict(outcome="no_answer", reason=f"{why}; the kernel phase had begun ({step.kernel_t_why}) and "
-                                           "this Comparator runs Lean's kernel inside its own process", line=None,
-                                           inferred_from="process record (Comparator's own lines were lost)")
     okay = sum(1 for l in lines if l.strip() == "Your solution is okay!")
     ex = (extra or {})
     return dict(build=built, build_failure_line=build_line, statement_match=sm, statement_match_line=sm_line,
                 axiom_check=ax, axiom_check_line=ax_line, kernels=kernels, kernel_order=order,
-                okay_lines=okay, exit_code=step.rc, stopped_by_runner=step.stopped_by_runner, stop_kind=step.stop_kind,
-                stop_reason=(step.killed if step.stopped_by_runner else None), stop_note=step.stop_note,
-                killed_by_runner=(step.killed if step.stopped_by_runner else None),
-                systemd=step.systemd, wall_s=step.seconds, phases=step.phases, exports=step.exports,
-                kernel_phase_start=step.rec.get("kernel_phase_start"), binaries=step.binaries, exit_events=step.exit_events,
+                okay_lines=okay, exit_code=step.rc, systemd=step.systemd, wall_s=step.seconds,
+                killed_by_runner=step.killed, phases=step.phases, exports=step.exports,
                 peak_rss_kb_per_process=step.rec["peak_rss_kb_per_process"][:12],
-                process_exit_status=step.rec["process_exit_status"][:60], process_count=step.rec["process_count"],
-                command=step.command, log=os.path.relpath(step.log, OUT), log_sha256=step.log_sha256, config_used=cfg_used, **ex)
+                process_exit_status=step.rec["process_exit_status"][:40], command=step.command,
+                log=os.path.relpath(step.log, OUT), log_sha256=step.log_sha256, config_used=cfg_used, **ex)
 
 
 # ---------------------------------------------------------------- steps shared by the recipes
@@ -824,15 +490,11 @@ class Fatal(Exception):
 
 
 def setup_source():
-    """the claim's repository, or (kind=control) a negative-control project from /opt/chk1/controls*"""
+    """the claim's repository, or (kind=control) the negative-control project from /opt/chk1/controls"""
     if plan.get("kind") != "control":
         return git_clone()
-    cdname = plan.get("control_dir", "controls")
-    if not re.fullmatch(r"controls(-[a-z0-9]+)?", cdname):
-        raise Fatal(f"control_dir not accepted: {cdname!r}")
-    cdir = os.path.join(CHK, cdname)
     install_toolchain(plan["toolchain"])
-    shutil.copytree(cdir, HOME + "/repo", ignore=shutil.ignore_patterns("._*", ".DS_Store"))
+    shutil.copytree(CHK + "/controls", HOME + "/repo", ignore=shutil.ignore_patterns("._*", ".DS_Store"))
     open(HOME + "/repo/lean-toolchain", "w").write(plan["toolchain"] + "\n")
     sh(["chown", "-R", f"{USER}:{USER}", HOME + "/repo"])
     files = {}
@@ -840,9 +502,9 @@ def setup_source():
         for fn in fs:
             pth = os.path.join(root, fn)
             files[os.path.relpath(pth, HOME + "/repo")] = sha256(pth)
-    result["commit_checked_out"] = f"negative-control project /opt/chk1/{cdname} (no git); file hashes in control_files"
+    result["commit_checked_out"] = "negative-control project /opt/chk1/controls (no git); file hashes in control_files"
     result["control_files"] = files
-    result["control_expectations"] = json.load(open(cdir + "/controls.json"))
+    result["control_expectations"] = json.load(open(CHK + "/controls/controls.json"))
     s = Step("lake-update", ["lake", "update"], HOME + "/repo", 1800, env={"_TCBIN": ""}).run()
     result["notes"].append(f"control project: `lake update` (writes lake-manifest.json, which `lake comparator` requires; builds nothing) exit {s.rc}")
 
@@ -913,14 +575,16 @@ def file_hashes(proj, cfg):
 
 def nanoda_overflow_direct(pass_rec, tcdir):
     """after a worker-thread stack overflow: nanoda once more directly on the same export, 1 GiB worker stacks"""
-    ex = next((e for e in pass_rec.get("exports", []) if e.get("kernel_process", "").startswith("nanoda") and e.get("copy")), None)
+    ex = next((e for e in pass_rec.get("exports", []) if e.get("kernel_process") == "nanoda_bin" and e.get("copy")), None)
     if not ex or "kernel_config" not in ex:
         return None
     c = dict(ex["kernel_config"])
+    c["export_file_path"] = ex["copy"]
+    c["stack_size_bytes"] = 1073741824
     cpath = os.path.join(HOME, "tmp", "nanoda-direct.json")
+    json.dump(c, open(cpath, "w"))
     shutil.copyfile(ex["copy"], HOME + "/tmp/direct.export")
     c["export_file_path"] = HOME + "/tmp/direct.export"
-    c["stack_size_bytes"] = 1073741824
     json.dump(c, open(cpath, "w"))
     sh(["chown", "-R", f"{USER}:{USER}", HOME + "/tmp"])
     s = Step("nanoda-direct-bigworker", [NANODA_NEW, cpath], HOME + "/tmp", LIM["direct"], extra_props=["LimitSTACK=infinity"]).run()
@@ -932,133 +596,22 @@ def nanoda_overflow_direct(pass_rec, tcdir):
         out = dict(outcome="rejects", kernel_message=next((l for l in lines if "panicked at" in l), "") + " | assertion failed: self.def_eq(u, v)")
     else:
         why = s.killed or ("stack overflow" if "overflowed its stack" in txt else None)
-        if why is None and s.systemd.get("Finished with result", "").startswith("oom"):
-            why = kill_reason(s)
         pm = next((l.strip() for l in lines if "panicked at" in l), None)
         out = dict(outcome="no_answer", reason=why or (f"panic: {pm}" if pm else f"exit {s.rc}, systemd {s.systemd.get('Finished with result', '?')}"))
     out.update(label="direct run (not through Comparator): nanoda_bin on the same export bytes with Comparator's nanoda config plus stack_size_bytes = 1 GiB",
                command=s.command, config=c, export_sha256=sha256(HOME + "/tmp/direct.export"), exit_code=s.rc, wall_s=s.seconds,
-               binaries=s.binaries, peak_rss_kb_per_process=s.rec["peak_rss_kb_per_process"][:4], log=os.path.relpath(s.log, OUT), log_sha256=s.log_sha256)
+               peak_rss_kb_per_process=s.rec["peak_rss_kb_per_process"][:4], log=os.path.relpath(s.log, OUT), log_sha256=s.log_sha256)
     return out
 
 
-def nanoda_label(path):
-    rp = os.path.realpath(path)
-    if rp == os.path.realpath(NANODA_NEW):
-        return "ammkrn/nanoda_lib 7aa17cf6"
-    m = re.search(r"nanoda_bin-([0-9a-f]{7,})$", rp)
-    if m:
-        n1 = (plan.get("tools") or {}).get("nanoda_pass1") or {}
-        repo = (n1.get("repo") or "").replace("https://github.com/", "").replace(".git", "") if isinstance(n1, dict) else ""
-        return f"{repo or 'nanoda_lib'} {m.group(1)[:7]}"
-    return f"nanoda bundled with the toolchain ({rp})"
-
-
-def nanoda_setting(lake_native, pass_no, tcbin, n1bin, cmp_commit):
-    """the nanoda binary the runner's setup makes this pass run, and how"""
-    bundled = os.path.join(tcbin, "nanoda_bin")
-    has_b = os.path.exists(bundled)
-    if lake_native:
-        if pass_no == 1 and has_b:
-            path, how = bundled, "lake comparator resolves `nanoda_bin` on PATH; the toolchain's bin/ comes first and holds one"
-        elif pass_no == 1:
-            path, how = NANODA_NEW, ("this toolchain bundles no nanoda_bin; the runner's link HOME/nbin/nanoda_bin -> "
-                                     "/opt/chk1/bin/nanoda_bin-7aa17cf6 is on PATH after the toolchain's bin/")
-        else:
-            path, how = NANODA_NEW, "external_kernels.nanoda = /opt/chk1/bin/nanoda_bin-7aa17cf6 (an absolute path)"
-    else:
-        nb = n1bin if pass_no == 1 else NANODA_NEW
-        on_path = (cmp_commit or "").startswith(CMP_NANODA_ON_PATH)
-        if on_path and has_b:
-            path, how = bundled, (f"this Comparator runs `nanoda_bin` from PATH; the toolchain's bin/ comes first and holds one, "
-                                  f"so it is used instead of the runner's link to {nb}")
-        elif on_path:
-            path, how = nb, f"this Comparator runs `nanoda_bin` from PATH; the runner's link tbin-p{pass_no}/nanoda_bin -> {nb} (the toolchain's bin/ holds none)"
-        else:
-            path, how = nb, f"COMPARATOR_NANODA={nb}"
-    return dict(expected_path=path, expected_realpath=os.path.realpath(path), expected_sha256=sha256(path),
-                build=nanoda_label(path), how=how)
-
-
-def nanoda_check(step, setting):
-    ex = [e for e in getattr(step, "execs", []) if os.path.basename(e["path"]).startswith("nanoda")]
-    if ex:
-        shas = {e.get("sha256") for e in ex}
-        paths = sorted({e["path"] for e in ex})
-        if shas == {setting["expected_sha256"]}:
-            chk = (f"matches the runner's setting: {setting['build']} (exec log: {len(ex)} exec(s) of {', '.join(paths)}, "
-                   f"sha256 {setting['expected_sha256'][:12]}...)")
-        else:
-            chk = (f"DIFFERS from the runner's setting {setting['build']} (sha256 {setting['expected_sha256'][:12]}...): exec log: " +
-                   ", ".join(sorted({f"{e['path']} sha256 {str(e.get('sha256'))[:12]}..." for e in ex})))
-        return dict(nanoda_binaries=ex, nanoda_check=chk)
-    seen = [b for b in step.binaries if b["comm"].startswith("nanoda")]
-    acct = [l for l in step.rec.get("process_exit_status", []) if l.startswith("nanoda")]
-    if not seen:
-        return dict(nanoda_binaries=[], nanoda_check=("no nanoda exec in the exec log and no nanoda process seen by the 0.1 s poll" +
-                    (f"; process accounting lists {len(acct)} nanoda process(es): " + " | ".join(acct[:3]) if acct else
-                     "; process accounting lists none (nanoda did not run)")))
-    shas = {b.get("sha256") for b in seen}
-    if shas == {setting["expected_sha256"]}:
-        chk = f"matches the runner's setting: {setting['build']} (sha256 {setting['expected_sha256'][:12]}...)"
-    else:
-        chk = f"DIFFERS from the runner's setting {setting['build']} (sha256 {setting['expected_sha256'][:12]}...): seen " + ", ".join(
-            f"{b.get('exe')} sha256 {str(b.get('sha256'))[:12]}..." for b in seen)
-    return dict(nanoda_binaries=seen, nanoda_check=chk)
-
-
-def comparator_pinned():
-    if "comparator_pinned_by_repo" in plan:
-        return bool(plan["comparator_pinned_by_repo"])
-    if plan.get("kind") == "control":
-        return False
-    src = (((plan.get("tools") or {}).get("comparator") or {}).get("source")) or ""
-    return not src.startswith("no pin")
-
-
 # ---------------------------------------------------------------- recipes
-def build_before_comparator(proj):
-    """the repository's own `lake build` step between the cache step and Comparator (README order), if the plan has one"""
-    pre = plan.get("build_before_comparator")
-    readme_build = bool(re.search(r"`lake build", plan.get("repo_instructions") or ""))
-    if not pre:
-        if readme_build and plan.get("kind") != "control":
-            result["deviations"].append("the repository's instructions run `lake build` before Comparator; the runner did not "
-                                        "(Comparator builds the modules it needs inside its own sandbox)")
-        return True
-    ps = Step("lake-build", pre["argv"], proj, LIM["build"], env={"_TCBIN": ""}).run()
-    plines = read_log(ps.log)
-    fin = ps.systemd.get("Finished with result", "")
-    if ps.rc == 0 and not ps.killed:
-        outcome, fl = "built", None
-    elif fin.startswith("oom") or ps.stopped_by_runner:
-        outcome, fl = "no_answer", kill_reason(ps)
-    else:
-        outcome = "build_failed"
-        fl = next((l.strip()[:400] for l in reversed(plines) if re.search(r"\berror\b", l, re.I)), (plines[-1] if plines else "")[:400])
-    result["build_before_comparator"] = dict(outcome=outcome, command=ps.command, source=pre.get("source"), exit_code=ps.rc,
-                                             wall_s=ps.seconds, stopped_by_runner=ps.stopped_by_runner, systemd=ps.systemd,
-                                             failure_line=fl, peak_rss_kb_per_process=ps.rec["peak_rss_kb_per_process"][:6],
-                                             log=os.path.relpath(ps.log, OUT), log_sha256=ps.log_sha256)
-    result["notes"].append(f"the runner followed the repository's order: cache step, `{ps.command}`, then Comparator ({pre.get('source')})")
-    save()
-    if outcome != "built":
-        result["build"] = dict(outcome=outcome, failure_line=fl,
-                               how=f"the repository's own `{ps.command}` before Comparator ({pre.get('source')}); Comparator was not run")
-        return False
-    return True
-
-
 def recipe_comparator(lake_native):
     setup_source()
     proj = project_path()
     tc, tcdir = read_toolchain(proj)
     tcbin = tcdir + "/bin"
-    tools = dict(nanoda_pass2=dict(NANODA_NEW_ID, binary=NANODA_NEW, sha256=sha256(NANODA_NEW)),
-                 nanoda_bundled_with_toolchain=bundled_nanoda(tcbin))
+    tools = dict(nanoda_pass2=dict(NANODA_NEW_ID, binary=NANODA_NEW, sha256=sha256(NANODA_NEW)))
     nbin_dir = None
-    n1bin = None
-    cmp_commit = None
     if lake_native:
         h = sh([tcbin + "/lake", "help", "comparator"])
         if h.returncode != 0:
@@ -1066,8 +619,11 @@ def recipe_comparator(lake_native):
         tools["comparator"] = dict(kind="lake comparator (part of the toolchain)", lake=sh([tcbin + "/lake", "--version"]).stdout.strip(),
                                    built_with_lean=result.get("lean_version"))
         tools["sandbox"] = dict(kind="bwrap", version=sh(["bwrap", "--version"]).stdout.strip(), path=shutil.which("bwrap"))
+        bn = tcbin + "/nanoda_bin"
+        tools["nanoda_bundled_with_toolchain"] = dict(binary=bn, sha256=sha256(bn)) if os.path.exists(bn) else "not present in this toolchain's bin/"
         tools["leanchecker"] = dict(binary=tcbin + "/leanchecker", sha256=sha256(tcbin + "/leanchecker")) if os.path.exists(tcbin + "/leanchecker") else None
-        if not os.path.exists(tcbin + "/nanoda_bin"):
+        nbin_dir = None
+        if not os.path.exists(bn):
             nbin_dir = HOME + "/nbin"
             os.makedirs(nbin_dir, exist_ok=True)
             os.symlink(NANODA_NEW, nbin_dir + "/nanoda_bin")
@@ -1075,7 +631,6 @@ def recipe_comparator(lake_native):
     else:
         t = plan["tools"]
         cmpb = build_tool_comparator(t["comparator"])
-        cmp_commit = cmpb["commit"]
         l4e = build_tool_lean4export(t["lean4export"], tc)
         tools["comparator"] = cmpb
         tools["lean4export"] = l4e
@@ -1088,11 +643,11 @@ def recipe_comparator(lake_native):
                                 why=lr.get("why") or lr.get("source") or "this runner's default landrun")
         n1 = t.get("nanoda_pass1")
         if n1 == "7aa17cf6" or n1 is None:
-            tools["nanoda_pass1"] = dict(NANODA_NEW_ID, binary=NANODA_NEW, sha256=sha256(NANODA_NEW), note="used only if the config pass 1 runs enables nanoda")
+            tools["nanoda_pass1"] = dict(NANODA_NEW_ID, binary=NANODA_NEW, note="used only if the shipped config enables nanoda")
             n1bin = NANODA_NEW
         else:
             n1bin = build_tool_nanoda(n1)
-            tools["nanoda_pass1"] = dict(n1, binary=n1bin, sha256=sha256(n1bin), note="used only if the config pass 1 runs enables nanoda")
+            tools["nanoda_pass1"] = dict(n1, binary=n1bin, sha256=sha256(n1bin), note="used only if the shipped config enables nanoda")
         # older Comparators find landrun, lean4export and nanoda_bin on PATH instead of COMPARATOR_* variables
         pathdirs = {}
         for tag, nb in (("p1", n1bin), ("p2", NANODA_NEW)):
@@ -1105,35 +660,14 @@ def recipe_comparator(lake_native):
     result["tools"] = tools
     save()
     cache_get(proj, tcbin)
-    if not build_before_comparator(proj):
-        return
     configs = plan["configs"]
-    mode2 = plan.get("pass2", "full")
     if len(configs) > 1:
         result["deviations"].append("several configs run one after another in the same checkout (pass 1) and the same pass-2 copy: "
                                     "configs after the first find the modules the earlier Comparator runs built (Comparator's "
                                     "assumption 2 holds strictly only for the first config)")
-    if mode2 == "same-checkout":
-        result["deviations"].append("pass 2 runs in pass 1's checkout (plan: pass2=same-checkout), so it reuses the modules pass 1 "
-                                    "built instead of building them again in a fresh copy; the kernels still check the whole export")
     proj2 = proj.replace(HOME + "/repo", HOME + "/repo-pass2", 1)
-    if mode2 == "full":
+    if plan.get("pass2", "full") == "full":
         copy_tree(HOME + "/repo", HOME + "/repo-pass2")
-
-    def pass1_step(i, cfgpath, suffix=""):
-        if lake_native:
-            argv = ["lake", "comparator", "--config", cfgpath]
-            env = {"_TCBIN": tcbin + (":" + nbin_dir if nbin_dir else "")}
-            props = []
-        else:
-            argv = ["lake", "env", tools["comparator"]["binary"], cfgpath]
-            env = {"_TCBIN": tcbin + ":" + pathdirs["p1"], "COMPARATOR_LANDRUN": lrbin, "COMPARATOR_LEAN4EXPORT": tools["lean4export"]["binary"],
-                   "COMPARATOR_NANODA": n1bin}
-            props = ["RestrictAddressFamilies=~AF_UNIX"]
-        s = Step(f"pass1-{i}{suffix}", argv, proj, LIM["build"] + LIM["kernel1"] + 600, env=env, extra_props=props,
-                 phase_limits=dict(build=LIM["build"], kernel=LIM["kernel1"]), watch_kernels=True).run()
-        return s, env, props
-
     for i, cfg_rel in enumerate(configs):
         cfg = os.path.join(proj, cfg_rel)
         if not os.path.isfile(cfg):
@@ -1141,42 +675,31 @@ def recipe_comparator(lake_native):
             continue
         fh = file_hashes(proj, cfg)
         shipped = fh.get("config", {})
-        if lake_native and nbin_dir and (shipped.get("enable_nanoda") or "nanoda" in (shipped.get("external_kernels") or {})):
-            result["deviations"].append("the shipped config asks for nanoda_bin but this toolchain bundles none; "
-                                        "pass 1 found ammkrn/nanoda_lib 7aa17cf6 as nanoda_bin on PATH")
         # pass 1: the config as shipped
-        s1, env, props = pass1_step(i, cfg)
-        cfg1, c1, added, first_try = cfg, dict(shipped), None, None
-        m = CFG_PARSE.search("\n".join(read_log(s1.log)))
-        if m and m.group(1) not in shipped and m.group(1) in MINIMAL_KEYS and not comparator_pinned():
-            first_try = classify_pass(s1, cfg_rel, dict(label="pass1, first try: the config as shipped", parse_error=m.group(0)))
-            added = {m.group(1): MINIMAL_KEYS[m.group(1)]}
-            c1 = dict(shipped, **added)
-            cfg1 = os.path.join(HOME, "tmp", f"pass1-{i}.json")
-            json.dump(c1, open(cfg1, "w"), indent=2)
-            sh(["chown", f"{USER}:{USER}", cfg1])
-            name = tools["comparator"].get("tag") or (tools["comparator"].get("commit") or "?")[:7]
-            result["deviations"].append(f"runner deviation: the repository pins no Comparator, and the runner's pick (Comparator {name}) "
-                                        f"cannot read the shipped config {cfg_rel} without `{m.group(1)}` ('{m.group(0)}'); the runner "
-                                        f"added `\"{m.group(1)}\": {json.dumps(added[m.group(1)])}` (the minimal key, keeping the shipped "
-                                        f"behaviour) and ran pass 1 again")
-            s1, env, props = pass1_step(i, cfg1, "-key")
-        st1 = nanoda_setting(lake_native, 1, tcbin, n1bin, cmp_commit) if (c1.get("enable_nanoda") or "nanoda" in (c1.get("external_kernels") or {})) else None
-        p1 = classify_pass(s1, cfg_rel, dict(label="pass1: config as shipped" + (" plus the runner's minimal key" if added else ""), pass_no=1,
-                                              enable_nanoda_in_config=shipped.get("enable_nanoda"), external_kernels_in_config=shipped.get("external_kernels"),
-                                              config_key_added=added, config_run=(os.path.relpath(cfg1, HOME) if added else cfg_rel),
-                                              config_run_sha256=sha256(cfg1), first_try=first_try, nanoda_setting=st1,
-                                              **{k: v for k, v in fh.items() if k != "config"}))
-        if st1:
-            p1.update(nanoda_check(s1, st1))
+        if lake_native:
+            argv = ["lake", "comparator", "--config", cfg]
+            env = {"_TCBIN": tcbin + (":" + nbin_dir if nbin_dir else "")}
+            props = []
+            if nbin_dir and (shipped.get("enable_nanoda") or "nanoda" in (shipped.get("external_kernels") or {})):
+                result["deviations"].append("the shipped config asks for nanoda_bin but this toolchain bundles none; "
+                                            "pass 1 found ammkrn/nanoda_lib 7aa17cf6 as nanoda_bin on PATH")
+        else:
+            argv = ["lake", "env", tools["comparator"]["binary"], cfg]
+            env = {"_TCBIN": tcbin + ":" + pathdirs["p1"], "COMPARATOR_LANDRUN": lrbin, "COMPARATOR_LEAN4EXPORT": tools["lean4export"]["binary"],
+                   "COMPARATOR_NANODA": n1bin}
+            props = ["RestrictAddressFamilies=~AF_UNIX"]
+        s1 = Step(f"pass1-{i}", argv, proj, LIM["build"] + LIM["kernel1"] + 600, env=env, extra_props=props,
+                  phase_limits=dict(build=LIM["build"], kernel=LIM["kernel1"]), watch_kernels=True).run()
+        p1 = classify_pass(s1, cfg_rel, dict(label="pass1: config as shipped", pass_no=1, enable_nanoda_in_config=shipped.get("enable_nanoda"),
+                                              external_kernels_in_config=shipped.get("external_kernels"), **{k: v for k, v in fh.items() if k != "config"}))
         result["passes"].append(p1)
         save()
-        # pass 2 would only repeat pass 1 when the config already enables nanoda and pass 1 ran 7aa17cf6
-        nanoda_on = bool(c1.get("enable_nanoda"))
-        same = nanoda_on and st1 is not None and st1["expected_realpath"] == os.path.realpath(NANODA_NEW)
+        # pass 2 would only repeat pass 1 when the shipped config already enables nanoda and pass 1 ran 7aa17cf6
+        nanoda_on = bool(shipped.get("enable_nanoda"))
+        same = nanoda_on and ((not lake_native and n1bin == NANODA_NEW) or (lake_native and nbin_dir is not None))
         if same:
             nk1 = next((v for k, v in p1["kernels"].items() if "noda" in k), None)
-            p2 = dict(label="pass2: not run separately: the config already enables nanoda and pass 1 ran ammkrn/nanoda_lib "
+            p2 = dict(label="pass2: not run separately: the shipped config already enables nanoda and pass 1 ran ammkrn/nanoda_lib "
                             "7aa17cf6, so a second pass would repeat pass 1; the nanoda cell is pass 1's", pass_no=2, config=cfg_rel,
                       same_as_pass1=True, kernels={"nanoda": dict(nk1) if nk1 else dict(outcome="not_run", reason="nanoda did not run in pass 1")})
             if nk1 and nk1.get("outcome") == "no_answer" and "stack overflow in thread 'thread_" in (nk1.get("reason") or ""):
@@ -1191,7 +714,7 @@ def recipe_comparator(lake_native):
             continue
         # pass 2: nanoda on, current nanoda
         cfg2 = os.path.join(HOME, "tmp", f"pass2-{i}.json")
-        c2 = dict(c1)
+        c2 = dict(shipped)
         lean1 = next((v for k, v in p1["kernels"].items() if k.startswith("Lean")), {})
         want_verbose = lake_native and lean1.get("outcome") == "no_answer" and "rejected" in (lean1.get("line") or "")
         if lake_native:
@@ -1205,73 +728,46 @@ def recipe_comparator(lake_native):
             c2["enable_nanoda"] = True
         json.dump(c2, open(cfg2, "w"), indent=2)
         sh(["chown", f"{USER}:{USER}", cfg2])
-        export_check = None
-        if mode2 in ("full", "same-checkout"):
+        if plan.get("pass2", "full") == "full":
             if lake_native:
                 argv2 = ["lake", "comparator", "--config", cfg2]
                 env2 = {"_TCBIN": tcbin}
             else:
                 argv2 = ["lake", "env", tools["comparator"]["binary"], cfg2]
                 env2 = dict(env, COMPARATOR_NANODA=NANODA_NEW, _TCBIN=tcbin + ":" + pathdirs["p2"])
-            if mode2 == "full":
-                cwd2 = proj2
-                label = "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1"
-            else:
-                cwd2 = proj
-                label = "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in pass 1's checkout (plan: pass2=same-checkout)"
+            cwd2 = proj2
+            label = "pass2: nanoda on (ammkrn/nanoda_lib 7aa17cf6), in a copy of the checkout made before pass 1"
         else:
-            # big repositories: judge the export pass 1 built (lake comparator only)
+            # big repositories: judge the exports pass 1 built (lake comparator only)
             ch = next((e for e in p1.get("exports", []) if e.get("copy")), None)
             argv2 = None
             label = "pass2: not run as a second Comparator pass (plan: pass2=export)"
-            why_not = "no solution export from pass 1"
             if lake_native and ch:
-                ok_hash = os.path.exists(ch["copy"]) and sha256(ch["copy"]) == ch["sha256"]
-                readable = sh(["runuser", "-u", USER, "--", "test", "-r", ch["copy"]]).returncode == 0
-                export_check = dict(path=ch["copy"], sha256=ch["sha256"], sha256_matches_capture=ok_hash, readable_by_job_user=readable)
-                if ok_hash and readable:
-                    argv2 = ["lake", "comparator", "--config", cfg2, "--solution-from-export", ch["copy"]]
-                    label = "pass2: nanoda on, `lake comparator --solution-from-export` with the solution export pass 1 built"
-                else:
-                    why_not = "the saved export failed its check before use: " + json.dumps(export_check)
+                argv2 = ["lake", "comparator", "--config", cfg2, "--solution-from-export", ch["copy"]]
+                label = "pass2: nanoda on, `lake comparator --solution-from-export` with the solution export pass 1 built"
             env2, cwd2 = {"_TCBIN": tcbin}, proj
         if argv2 is None:
-            result["passes"].append(dict(label=label, pass_no=2, config=cfg_rel, export_check=export_check,
-                                         kernels={"nanoda": dict(outcome="not_run", reason=why_not)}))
+            result["passes"].append(dict(label=label, pass_no=2, config=cfg_rel, kernels={"nanoda": dict(outcome="not_run", reason="no solution export from pass 1")}))
             save()
             continue
         # every external kernel has finished once Comparator starts Lean's own kernel, which pass 1 already ran
         stop = r"(?i)^Running Lean default kernel on solution"
-        sae = r"^nanoda" if (not lake_native and plan.get("pass2_stop_after_nanoda_exit")) else None
         s2 = Step(f"pass2-{i}", argv2, cwd2, LIM["build"] + LIM["kernel2"] + 600, env=env2, extra_props=props,
-                  phase_limits=dict(build=LIM["build"], kernel=LIM["kernel2"]), stop_on=stop, stop_after_exit=sae, watch_kernels=True).run()
-        st2 = nanoda_setting(lake_native, 2, tcbin, n1bin, cmp_commit)
-        p2 = classify_pass(s2, os.path.relpath(cfg2, HOME), dict(label=label, pass_no=2, config_pass2=c2, config_pass2_sha256=sha256(cfg2),
-                                                                 export_check=export_check, nanoda_setting=st2,
-                                                                 stop_after_nanoda_exit=bool(sae)))
-        p2.update(nanoda_check(s2, st2))
-        if s2.stopped_by_runner and s2.stop_kind == "after_exit":
-            ev = next((e for e in s2.exit_events if e.get("status") == "exit 0"), None)
-            p2["kernels"]["nanoda"] = dict(outcome="accepts", line=None, basis="process_exit",
-                                           reason=None, evidence=ev,
-                                           note="nanoda exited 0 (process accounting) and Comparator was still running; this Comparator "
-                                                "counts exit 0 as acceptance (Main.lean runNanoda: `if ret != 0 then throw`); its own "
-                                                "accept line was in its output buffer, lost when the runner stopped the pass")
+                  phase_limits=dict(build=LIM["build"], kernel=LIM["kernel2"]), stop_on=stop, watch_kernels=True).run()
+        p2 = classify_pass(s2, os.path.relpath(cfg2, HOME), dict(label=label, pass_no=2, config_pass2=c2, config_pass2_sha256=sha256(cfg2)))
         # the Lean kernel is not waited for in pass 2
         for k in list(p2["kernels"]):
             if not ("noda" in k):
-                if p2["kernels"][k]["outcome"] == "no_answer" and s2.stopped_by_runner and s2.stop_kind in ("after_line", "after_exit"):
+                if p2["kernels"][k]["outcome"] == "no_answer" and s2.killed and "stopped by the runner" in s2.killed:
                     p2["kernels"][k] = dict(outcome="not_run", reason="pass 2 stops after nanoda's verdict; the Lean kernel ran in pass 1")
         if not any("noda" in k for k in p2["kernels"]):
             if p2["statement_match"] == "pass" and p2["axiom_check"] == "pass":
                 p2["kernels"]["nanoda"] = dict(outcome="no_answer", reason="nanoda did not start: " + (s2.killed or f"exit {s2.rc}"))
-            elif p2["statement_match"] == LOST:
-                p2["kernels"]["nanoda"] = dict(outcome="no_answer", reason="the run was killed before nanoda started: " + kill_reason(s2))
             else:
                 p2["kernels"]["nanoda"] = dict(outcome="not_run", reason=f"Comparator stopped before the kernels (statement match {p2['statement_match']}, axiom check {p2['axiom_check']})")
         lv = p2["kernels"].get("lean-unsilenced")
         if lv:
-            lean1["unsilenced_rerun_in_pass2"] = dict(lv, note="leanchecker --from-export without --silent on pass 2's solution export")
+            lean1["unsilenced_rerun_in_pass2"] = dict(lv, note="leanchecker --from-export without --silent on pass 2's solution export (same source, built in the pre-pass-1 copy)")
         nk = p2["kernels"].get("nanoda", {})
         if nk.get("outcome") == "no_answer" and "stack overflow in thread 'thread_" in (nk.get("reason") or ""):
             d = nanoda_overflow_direct(p2, tcdir)
@@ -1283,18 +779,10 @@ def recipe_comparator(lake_native):
         for e in p1.get("exports", []) + p2.get("exports", []):
             if e.get("copy") and os.path.exists(e["copy"]):
                 os.unlink(e["copy"])
-    # build outcome of the claim: the repository's `lake build` (if run), then the builds Comparator ran in pass 1
+    # build outcome of the claim = the Comparator builds of pass 1
     b = [p.get("build") for p in result["passes"] if p.get("pass_no") == 1]
-    pre = result.get("build_before_comparator")
-    if b and all(x == "built" for x in b):
-        out = "built"
-    elif b:
-        out = next(x for x in b if x != "built")
-    else:
-        out = "not_run"
-    result["build"] = dict(outcome=out, how=(f"`{pre['command']}` (README order), then " if pre else "") +
-                           "the builds Comparator runs in its sandbox in pass 1" +
-                           (" (pass 1 with the runner's minimal config key, see deviations)" if any(p.get("config_key_added") for p in result["passes"]) else ""))
+    result["build"] = dict(outcome=("built" if b and all(x == "built" for x in b) else ("build_failed" if b else "not_run")),
+                           how="the builds Comparator runs in its sandbox in pass 1 (no `lake build` before Comparator, see deviations)")
 
 
 def build_tool_comparator(t):
@@ -1491,8 +979,8 @@ def main():
     box.update(kernel=os.uname().release, os=sh(["bash", "-c", ". /etc/os-release; echo $PRETTY_NAME"]).stdout.strip(),
                nproc=os.cpu_count(), hostname=os.uname().nodename)
     result["box"] = box
-    result["runner"] = dict(job_py_sha256=sha256(os.path.abspath(__file__)), job_py_version=JOB_PY_VERSION,
-                            note="SHA-256 of the job.py that ran this attempt")
+    result["runner"] = dict(job_py_sha256=sha256(os.path.abspath(__file__)),
+                            note="SHA-256 of the job.py that ran this attempt (the runner changed during the batch; see runner/box/job.py history in the report)")
     save()
     progress(f"START {CID} attempt {ATT} recipe {plan.get('recipe')}")
     rec = plan.get("recipe")
@@ -1502,9 +990,6 @@ def main():
             result["not_run_reason"] = plan.get("not_run_reason")
         else:
             make_user()
-            global EXECLOG
-            EXECLOG = ExecLog(["/", "/opt", "/opt/elan", "/opt/chk1", "/home", HOME, "/srv/chk1", "/tmp"])
-            result["exec_log"] = EXECLOG.status()
             save()
             if rec == "lake-comparator":
                 recipe_comparator(True)
@@ -1531,8 +1016,6 @@ def main():
             except Exception as e:
                 result["cleanup"] = dict(error=str(e)[:300])
         result["finished_utc"] = now()
-        if EXECLOG:
-            result["exec_log"] = EXECLOG.status()
         save()
         logs = {}
         for root, _, files in os.walk(OUT):

@@ -27,7 +27,7 @@ batch1b/    3 December 2026: the claims the batch-1 runner itself spoiled, run a
   summary*.md     one line per claim and per control set (`summary*.json` is the same as data)
   results/        the latest result per claim
   out/CLAIM.aN/   attempt N of a claim: result.json, progress.log, steps/ (one log per step)
-  runner/box/     the scripts that ran on the machines, as they ran
+  runner/box/     the scripts that ran on the machines, byte for byte (see "Runner files")
   SHA256SUMS            hashes of the files as published here
   ORIGINAL-SHA256SUMS   hashes of the files as written on the machines
 ```
@@ -46,6 +46,20 @@ Each batch also ran control sets: small projects with a known outcome (a changed
 ## What was changed before publishing
 
 Machine and account identifiers (instance, volume and network ids, private addresses, local folder names) are replaced by placeholders such as `i-REDACTED` and `<papex-checks>`. Nothing else is edited, with one exception: in `bressan1/` one planning note (an internal ticket number and a budget line) is left out of two records. Because replacing a string changes a file's bytes, a SHA-256 that a `result.json` gives for a log is the hash of the file on the machine: look it up in `ORIGINAL-SHA256SUMS`, not in `SHA256SUMS`.
+
+In the records, `PRIVATE-IP/16` stands for `172.31.0.0/16`, the default network range of an AWS account: the publishing step replaced it together with the machines' own addresses.
+
+## Runner files
+
+The scripts under `runner/` are not edited at all: each is the file that ran, byte for byte, and `172.31.0.0/16` is left in them. A record names its runner in `runner.job_py_sha256`; that is the SHA-256 of a `job.py` here.
+
+- `batch1/runner/box/job.py` (`1b23ed04…`) is the file named by the 36 batch-1 attempts that name a runner. The other 95 attempts (32 of claims and all 63 of control sets) carry no `runner.job_py_sha256`: they ran with earlier versions of `job.py`, which did not record their own hash and were not kept.
+- The other files in `batch1/runner/box/` are the ones last changed before the batch started (2 December 2026, 18:42 UTC), and `build_tool.sh`, last changed 39 minutes into the batch. Batch 1's own `box_setup.sh` and control list were changed for batch 1b and not kept; the later versions are in `batch1b/runner/box/`.
+- `batch1b/runner/box/job.py` (`97116a4f…`) ran batch 1b and `bressan1`. `batch1b/runner/job-v2/job.py` (`14d87d98…`) ran the first five batch-1b attempts, which were then run again; `pacct.py` was changed at the same time and its earlier version was not kept.
+
+### Correction, 4 December 2026
+
+As first published here, the runner scripts had `172.31.0.0` replaced by `PRIVATE-IP`, so their hashes did not match the records and the firewall line in `box_setup.sh` could not run as printed; and `batch1/runner/box/` held the batch-1b scripts, not batch 1's. Both are corrected in the commit that adds this note. No result, log or summary changed.
 
 ## Reading one record
 
