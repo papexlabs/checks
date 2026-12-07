@@ -37,6 +37,7 @@ bressan1/           3 December 2026: one claim (nitromannitol/Bressan-Mixing, th
 t261204b/          4 December 2026: one claim (Dominik-O22/erdos424-density), run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md (the trigger's summary of the records) and PUBLIC-NOTES.md (what differs from the files written on the machines)
 t261204d/           4 December 2026: five claims run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 t261206b/           6 December 2026: nine claims run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
+tr261207/           7 December 2026: one claim run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 readings/bressan/   an AI-assisted reading of that repository's Lean statements against the papers; a reading, not a measurement
 ```
 
