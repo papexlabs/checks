@@ -1,0 +1,3551 @@
+{
+ "claim_id": "ctl-ax-v4.30.0-rc1-cur",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "tr261206-std-1",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-06T20:28:10Z",
+   "ended": "2026-12-06T20:31:12Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "ctl-ax-v4.30.0-rc1-cur",
+  "kind": "control",
+  "batch": "tr261206",
+  "title": "negative controls for build-axioms with leanprover/lean4:v4.30.0-rc1",
+  "recipe": "build-axioms",
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "project_dir": ".",
+  "size": "S",
+  "repo": null,
+  "commit": null,
+  "cls": "control",
+  "used_by": [
+   "0f625ab9"
+  ],
+  "theorems": [
+   {
+    "module": "NegCtl.AxiomsCtl",
+    "name": "NegCtl.ax_good"
+   },
+   {
+    "module": "NegCtl.AxiomsCtl",
+    "name": "NegCtl.ax_sorry"
+   },
+   {
+    "module": "NegCtl.AxiomsCtl",
+    "name": "NegCtl.ax_extra"
+   },
+   {
+    "module": "NegCtl.AxiomsCtl",
+    "name": "NegCtl.ax_classical"
+   },
+   {
+    "module": "NegCtl.AxiomsNative",
+    "name": "NegCtl.ax_native"
+   }
+  ],
+  "theorem_note": "control theorems in /opt/chk1/controls/NegCtl/",
+  "build_targets": [],
+  "current_checkers": {
+   "rule": "new runs replay with current checkers (decided 4 December 2026); rows published before that are not re-run",
+   "pinned_utc": "2026-12-04",
+   "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "version": "4.36.0",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "released_utc": "2026-11-16T15:45:27Z",
+    "why": "the latest stable Lean release on 2026-12-04. It carries the 28 July 2026 kernel fix (leanprover/lean4 PR #14577, merge a39eab69, first released in v4.32.2 and v4.33.0-rc2, on the master line from v4.34.0-rc1); GitHub compare a39eab69...v4.36.0 = ahead by 650, behind by 0",
+    "sources": [
+     "https://github.com/leanprover/lean4/releases/tag/v4.36.0",
+     "https://github.com/leanprover/lean4/pull/14577",
+     "https://lean-lang.org/doc/reference/latest/releases/v4.32.2/"
+    ]
+   },
+   "bundles": {
+    "4.35.0": {
+     "nanoda": "3a240721",
+     "con-leche": "67f04630",
+     "con-ron": "dd8d8218",
+     "lean4lean": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "4.36.0": {
+     "nanoda": "4c544ed4",
+     "con-leche": "b46cb0e6",
+     "con-ron": "cb54c9a4",
+     "lean4lean": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "4.37.0-rc2": {
+     "nanoda": "8de7e0c4",
+     "con-leche": "b3998526",
+     "con-ron": "45af676e",
+     "lean4lean": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "source": "src/CMakeLists.txt of leanprover/lean4 at each tag (ExternalProject GIT_TAG lines); the lean4lean pin is a branch name, so the binary's SHA-256 in the result is what identifies it"
+   },
+   "nanoda": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "date_utc": "2026-11-30T10:45:53Z",
+    "why": "the default-branch head of ammkrn/nanoda_lib on 2026-12-04 (GitHub commits/HEAD); the same build batch 1b's pass 2 ran",
+    "reads_export_format": ">= 3.1.0 and < 3.2.0 (src/parser.rs lines 21-35 at this commit)",
+    "source": "https://github.com/ammkrn/nanoda_lib/commit/7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+   },
+   "paranoid": {
+    "how": "`lake comparator --paranoid` and `lake check --paranoid` of core Lean (Lake), from v4.35.0-rc2 (PR #15145, merge 669e6b41, 2026-09-14). They run, besides Lean's own leanchecker, the checkers the toolchain bundles: leanchecker-paranoid (leanchecker linked with the mimalloc_paranoid allocator, PR #14884), lean4lean, nanoda_bin, con-leche, con-ron (src/lake/Lake/CLI/Check.lean, bundledKernels, at v4.36.0).",
+    "standalone_comparator": "leanprover/comparator has no --paranoid flag (Main.lean takes one config path; HEAD 865edc14, archived 2026-10-14; its README says it moved into core as `lake comparator` / `lake check` as of Lean v4.35.0). For projects on older toolchains, --paranoid therefore runs with the current toolchain's lake, on exports made by the project's own exporter.",
+    "source": "https://github.com/leanprover/lean4/pull/15145"
+   },
+   "export_format": {
+    "note": "lean4export tags v4.15.0 .. v4.36.0-rc1 (as re-pointed on 2026-04-30) and core leanexport v4.35.0-rc1 .. v4.37.0-rc2 write format 3.1.0; lean4export v4.28.0-rc1 wrote 3.0.0; Lean master writes 3.2.0 since PR #16595 (2026-12-02), which nanoda 7aa17cf6 does not read. Neither Comparator's nor core Lean's export parser checks the format version.",
+    "source": "lean4export Export.lean exportMetadata; lean4 src/LeanExport/Basic.lean; nanoda_lib src/parser.rs"
+   }
+  },
+  "current_checkers_lean4export": {
+   "commit": "fb517af7d71065b28c256348afdf764308acc369",
+   "tag": "v4.30.0-rc1",
+   "source": "lean4export tag matching the toolchain (or its .0 release); the toolchain ships no leanexport"
+  },
+  "limits": {
+   "clone": 900,
+   "cache": 1800,
+   "build": 1800,
+   "kernel1": 1800,
+   "kernel2": 1800,
+   "kernel3": 900,
+   "axioms": 1800,
+   "direct": 900,
+   "export": 600
+  }
+ },
+ "result": {
+  "schema": "papex-chk1-result/v2",
+  "claim_id": "ctl-ax-v4.30.0-rc1-cur",
+  "attempt": 1,
+  "kind": "control",
+  "title": "negative controls for build-axioms with leanprover/lean4:v4.30.0-rc1",
+  "claim_url": null,
+  "statement_path": null,
+  "cls": "control",
+  "recipe": "build-axioms",
+  "repo": null,
+  "commit_requested": null,
+  "commit_source": null,
+  "project_dir": ".",
+  "repo_instructions": null,
+  "deviations": [],
+  "config_choice": null,
+  "started_utc": "2026-12-06T20:28:10Z",
+  "finished_utc": "2026-12-06T20:29:16Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "lake-update",
+    "command": "lake update",
+    "wall_s": 0.1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/01-lake-update.log",
+    "log_sha256": "cf1ce8dd95310f4fa0d1ddb2542baf8e69f24c92f6e19f801a22d281899989d2"
+   },
+   {
+    "n": 2,
+    "name": "build",
+    "command": "lake build",
+    "wall_s": 0.9,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/02-build.log",
+    "log_sha256": "6047c1b71816b86b4bb67dc235f1e8e6b25e239a1eac437e6699da91697c2a1c"
+   },
+   {
+    "n": 3,
+    "name": "build-modules",
+    "command": "lake build NegCtl.AxiomsCtl NegCtl.AxiomsNative",
+    "wall_s": 0.2,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/03-build-modules.log",
+    "log_sha256": "431a59af72daa759d23377da759af250c7a7043abee3500a8b7e176b99272378"
+   },
+   {
+    "n": 4,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/jctlaxv4300rc1cx5272dcbdec/tmp/PapexAxioms0.lean",
+    "wall_s": 0.2,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/04-print-axioms-0.log",
+    "log_sha256": "fb90b35e5e7211394f8966be185a317ad15ef9cb733bcde4eaedf8ea1672a1e6"
+   },
+   {
+    "n": 5,
+    "name": "print-axioms-1",
+    "command": "lake env lean /home/jctlaxv4300rc1cx5272dcbdec/tmp/PapexAxioms1.lean",
+    "wall_s": 0.2,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/05-print-axioms-1.log",
+    "log_sha256": "4ee701f194e14d96ff16a470ac8e6de5f3e16fe63b8eaccc57b3229714fb1d8b"
+   },
+   {
+    "n": 6,
+    "name": "cur-export-b0",
+    "command": "bash -c exec \"$@\" > \"$CUR_OUT\" export lake env /opt/chk1/bin/lean4export-fb517af7d7-v4.30.0-rc1/.lake/build/bin/lean4export NegCtl.AxiomsCtl -- NegCtl.ax_good",
+    "wall_s": 0.4,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/06-cur-export-b0.log",
+    "log_sha256": "f8c24061d35af915a87df81454c937654320db69472485e78f601e2c83822d24"
+   },
+   {
+    "n": 7,
+    "name": "cur-b0-C1",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b0.export",
+    "wall_s": 0.1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/07-cur-b0-C1.log",
+    "log_sha256": "480113acf4b8e23fc0c74f28df96c67cab1eb0e0e682f430e0d01bf857697641"
+   },
+   {
+    "n": 8,
+    "name": "cur-b0-nanoda",
+    "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b0/b0-nanoda.json",
+    "wall_s": 0.0,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/08-cur-b0-nanoda.log",
+    "log_sha256": "f258528ddab1a09047eeebcc727fe2eb9bda9b39240f469f337a42a887ae4be3"
+   },
+   {
+    "n": 9,
+    "name": "cur-b0-C2",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b0.export --paranoid",
+    "wall_s": 0.3,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/09-cur-b0-C2.log",
+    "log_sha256": "1f4053b1615e34c310c60f5e80329e7c2f9f4482f40547117c1fdf424662966f"
+   },
+   {
+    "n": 10,
+    "name": "cur-export-b1",
+    "command": "bash -c exec \"$@\" > \"$CUR_OUT\" export lake env /opt/chk1/bin/lean4export-fb517af7d7-v4.30.0-rc1/.lake/build/bin/lean4export NegCtl.AxiomsCtl -- NegCtl.ax_sorry",
+    "wall_s": 0.4,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/10-cur-export-b1.log",
+    "log_sha256": "b10ed6592c7f293d65a6b85dd1ad31a870721bd3dfad5f537d652a4ad9cc2bae"
+   },
+   {
+    "n": 11,
+    "name": "cur-b1-C1",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b1.export",
+    "wall_s": 0.2,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/11-cur-b1-C1.log",
+    "log_sha256": "9a77a595d1cbd9c776387aed8f6531f98400d5e4a2794510c9558a1afffe72f4"
+   },
+   {
+    "n": 12,
+    "name": "cur-b1-nanoda",
+    "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b1/b1-nanoda.json",
+    "wall_s": 0.0,
+    "exit_code": 101,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/12-cur-b1-nanoda.log",
+    "log_sha256": "00b9f9f11492c81f9b672310b9deee6ebca02fae0d84035274b5a30860c8410d"
+   },
+   {
+    "n": 13,
+    "name": "cur-b1-C2",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b1.export --paranoid",
+    "wall_s": 0.7,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/13-cur-b1-C2.log",
+    "log_sha256": "eb6d983eb59e8762e9bfc2dee142f2532ac3014b41118ad2425bab7d55ca561f"
+   },
+   {
+    "n": 14,
+    "name": "cur-export-b2",
+    "command": "bash -c exec \"$@\" > \"$CUR_OUT\" export lake env /opt/chk1/bin/lean4export-fb517af7d7-v4.30.0-rc1/.lake/build/bin/lean4export NegCtl.AxiomsCtl -- NegCtl.ax_extra",
+    "wall_s": 0.4,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/14-cur-export-b2.log",
+    "log_sha256": "5b0e1360217989d3dc24ba35630775b4775a1f2ba7c3bfbff3720349bcbe9782"
+   },
+   {
+    "n": 15,
+    "name": "cur-b2-C1",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b2.export",
+    "wall_s": 0.1,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/15-cur-b2-C1.log",
+    "log_sha256": "73e5f4c57f4f061139021fcc918d316d568a2ab0e5015c7889151fe517c6d8ec"
+   },
+   {
+    "n": 16,
+    "name": "cur-b2-nanoda",
+    "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b2/b2-nanoda.json",
+    "wall_s": 0.0,
+    "exit_code": 101,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/16-cur-b2-nanoda.log",
+    "log_sha256": "53741e0e40f24e756bd6d71ec6474f233647652fc4364f5f900e3e52ecaaa393"
+   },
+   {
+    "n": 17,
+    "name": "cur-b2-C2",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b2.export --paranoid",
+    "wall_s": 0.2,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/17-cur-b2-C2.log",
+    "log_sha256": "9a0c141dbd96d19dde418fe4ea4f41594d9d9e1d5477f4ba96c3f2a27a2df607"
+   },
+   {
+    "n": 18,
+    "name": "cur-export-b3",
+    "command": "bash -c exec \"$@\" > \"$CUR_OUT\" export lake env /opt/chk1/bin/lean4export-fb517af7d7-v4.30.0-rc1/.lake/build/bin/lean4export NegCtl.AxiomsCtl -- NegCtl.ax_classical",
+    "wall_s": 0.4,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/18-cur-export-b3.log",
+    "log_sha256": "8ec673122097676f5d60dbd3e7c10802ac11942f9ff42f6374102a05471d9b05"
+   },
+   {
+    "n": 19,
+    "name": "cur-b3-C1",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b3.export",
+    "wall_s": 0.1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/19-cur-b3-C1.log",
+    "log_sha256": "19185e1f92ecea6099f550e4da901e48b0cc91b9c7778978d1935f2ca33c39f4"
+   },
+   {
+    "n": 20,
+    "name": "cur-b3-nanoda",
+    "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b3/b3-nanoda.json",
+    "wall_s": 0.0,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/20-cur-b3-nanoda.log",
+    "log_sha256": "5d75e1020453a114021e406c5b9edfc8755b6466dec4236e1c0374b57680cbb3"
+   },
+   {
+    "n": 21,
+    "name": "cur-b3-C2",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b3.export --paranoid",
+    "wall_s": 0.3,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/21-cur-b3-C2.log",
+    "log_sha256": "85cfafa24d8ae356aa6f2cd7ba338a195b5d1fde66526ba4abe632d56afc6c93"
+   },
+   {
+    "n": 22,
+    "name": "cur-export-b4",
+    "command": "bash -c exec \"$@\" > \"$CUR_OUT\" export lake env /opt/chk1/bin/lean4export-fb517af7d7-v4.30.0-rc1/.lake/build/bin/lean4export NegCtl.AxiomsNative -- NegCtl.ax_native",
+    "wall_s": 0.4,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/22-cur-export-b4.log",
+    "log_sha256": "faa330a8c3f59defc0189421af6c3dbdbc6b6a286c0065cc95453c4c68b83549"
+   },
+   {
+    "n": 23,
+    "name": "cur-b4-C1",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b4.export",
+    "wall_s": 0.1,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/23-cur-b4-C1.log",
+    "log_sha256": "fedbbfe1e5377656fad97b3f1bc7265f2a8ea5a0ba2c9063ec35d70ee5d55d87"
+   },
+   {
+    "n": 24,
+    "name": "cur-b4-nanoda",
+    "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b4/b4-nanoda.json",
+    "wall_s": 0.0,
+    "exit_code": 101,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/24-cur-b4-nanoda.log",
+    "log_sha256": "212a7cfe72e1a0870206ecd2903e811ec155a91a95c308b00d3e5125a8a8c5a5"
+   },
+   {
+    "n": 25,
+    "name": "cur-b4-C2",
+    "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b4.export --paranoid",
+    "wall_s": 0.2,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/25-cur-b4-C2.log",
+    "log_sha256": "01944c458b1319203d0bb6ec972c715013165bc4fa85cfb295d221fbf0b95d7b"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build",
+   "exit_code": 0,
+   "wall_s": 0.9,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "856ms",
+    "CPU time consumed": "2.682s",
+    "Memory peak": "6.1M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [],
+   "log": "steps/02-build.log",
+   "log_sha256": "6047c1b71816b86b4bb67dc235f1e8e6b25e239a1eac437e6699da91697c2a1c",
+   "modules_build": {
+    "command": "lake build NegCtl.AxiomsCtl NegCtl.AxiomsNative",
+    "exit_code": 0,
+    "wall_s": 0.2,
+    "killed_by_runner": null,
+    "log": "steps/03-build-modules.log",
+    "log_sha256": "431a59af72daa759d23377da759af250c7a7043abee3500a8b7e176b99272378",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "NegCtl.AxiomsCtl",
+     "file": "import NegCtl.AxiomsCtl\n\n#print axioms NegCtl.ax_good\n#print axioms NegCtl.ax_sorry\n#print axioms NegCtl.ax_extra\n#print axioms NegCtl.ax_classical\n",
+     "command": "lake env lean /home/jctlaxv4300rc1cx5272dcbdec/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 0.2,
+     "killed_by_runner": null,
+     "log": "steps/04-print-axioms-0.log",
+     "log_sha256": "fb90b35e5e7211394f8966be185a317ad15ef9cb733bcde4eaedf8ea1672a1e6"
+    },
+    {
+     "module": "NegCtl.AxiomsNative",
+     "file": "import NegCtl.AxiomsNative\n\n#print axioms NegCtl.ax_native\n",
+     "command": "lake env lean /home/jctlaxv4300rc1cx5272dcbdec/tmp/PapexAxioms1.lean",
+     "exit_code": 0,
+     "wall_s": 0.2,
+     "killed_by_runner": null,
+     "log": "steps/05-print-axioms-1.log",
+     "log_sha256": "4ee701f194e14d96ff16a470ac8e6de5f3e16fe63b8eaccc57b3229714fb1d8b"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "NegCtl.ax_good",
+     "module": "NegCtl.AxiomsCtl",
+     "axioms": [],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'NegCtl.ax_good' does not depend on any axioms",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "NegCtl.ax_sorry",
+     "module": "NegCtl.AxiomsCtl",
+     "axioms": [
+      "sorryAx"
+     ],
+     "sorryAx": true,
+     "outside_standard_three": [
+      "sorryAx"
+     ],
+     "line": "'NegCtl.ax_sorry' depends on axioms: [sorryAx]",
+     "outcome": "axioms outside propext / Quot.sound / Classical.choice: sorryAx"
+    },
+    {
+     "theorem": "NegCtl.ax_extra",
+     "module": "NegCtl.AxiomsCtl",
+     "axioms": [
+      "NegCtl.axExtra"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [
+      "NegCtl.axExtra"
+     ],
+     "line": "'NegCtl.ax_extra' depends on axioms: [NegCtl.axExtra]",
+     "outcome": "axioms outside propext / Quot.sound / Classical.choice: NegCtl.axExtra"
+    },
+    {
+     "theorem": "NegCtl.ax_classical",
+     "module": "NegCtl.AxiomsCtl",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'NegCtl.ax_classical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    },
+    {
+     "theorem": "NegCtl.ax_native",
+     "module": "NegCtl.AxiomsNative",
+     "axioms": [
+      "NegCtl.ax_native._native.native_decide.ax_1_1"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [
+      "NegCtl.ax_native._native.native_decide.ax_1_1"
+     ],
+     "line": "'NegCtl.ax_native' depends on axioms: [NegCtl.ax_native._native.native_decide.ax_1_1]",
+     "outcome": "axioms outside propext / Quot.sound / Classical.choice: NegCtl.ax_native._native.native_decide.ax_1_1"
+    }
+   ],
+   "theorem_source": "control theorems in /opt/chk1/controls/NegCtl/"
+  },
+  "notes": [
+   "control project: `lake update` (writes lake-manifest.json, which `lake comparator` requires; builds nothing) exit 0"
+  ],
+  "limits_s": {
+   "clone": 900,
+   "cache": 1800,
+   "build": 1800,
+   "kernel1": 1800,
+   "kernel2": 1800,
+   "axioms": 1800,
+   "direct": 900,
+   "export": 600,
+   "kernel3": 900
+  },
+  "plan_sha256": "4ac862e10d8a88eacfa3470b831fc541e1815b214adcfc848b23d986e52c055e",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "b9d543ff49bb2c47c2247809a459934d1027ca0ff00505f34db10cdd8fa6bdf4",
+   "job_py_version": "tr4 2026-12-04 (tr3 + group plans: the repository's prepare steps, per-config step limits)",
+   "note": "SHA-256 of the job.py that ran this attempt"
+  },
+  "isolation": {
+   "user": "jctlaxv4300rc1cx5272dcbdec",
+   "uid": 20000,
+   "id_output": "uid=20000(jctlaxv4300rc1cx5272dcbdec) gid=20000(jctlaxv4300rc1cx5272dcbdec) groups=20000(jctlaxv4300rc1cx5272dcbdec)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "exports": "/srv/chk1/exports 711 root; this job's export folder root:<job group> 750; saved exports root:<job group> 640 (the job user can read them, not change them)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or 172.31.0.0/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "exec_log": {
+   "source": "fanotify FAN_OPEN_EXEC, FAN_MARK_FILESYSTEM on /, /opt, /opt/elan, /opt/chk1, /home, /home/jctlaxv4300rc1cx5272dcbdec, /srv/chk1, /tmp",
+   "working": true,
+   "error": null,
+   "queue_overflows": 0
+  },
+  "commit_checked_out": "negative-control project /opt/chk1/controls (no git); file hashes in control_files",
+  "control_files": {
+   "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+   "ctl-A2.stmt.json": "705728b6ec96cec6974401f4868368302d63223641b51bb8375a0cd804e5cd73",
+   "ctl-A3.axiom.json": "1db32a361188c226a6f40a0b119f7328dd309c7417c94bd2d69fe96188286740",
+   "controls.json": "947724350c0a1f71f310425243a83a605c88ada30b437fa6fcebaec75536169a",
+   "ctl-A0.toy.json": "dcfc350813de31f46ab77ff43d74e82026391585fc5704ec6db0a431403883e6",
+   "ctl-A6.native.json": "006bd66ea52ec6aab03661d89e91a962d12a1f4d1e28187f0da44d2d889304f6",
+   "ctl-A9.toy-nanoda.json": "89624191a2eef8ad3ad68c5083c9da63d52b45476fcaeb06b9ebfb01e0f9bb82",
+   "ctl-A8.kernel-nanoda.json": "a9f9808f93fbaa248885935408cb1ab1653c5f99f86532bc05b2a129de1b5b56",
+   "ctl-A7.nokey.json": "5636f0c2459f8cdecb8a1ebe6680c93a154fe091627c8163e5b128b126f7f007",
+   "ctl-A5.kernel.json": "276e1d2584bb793ef95d52f9f13f873e4e28e9b30a0cb3cf625d528664999855",
+   "lakefile.toml": "27f2a4b071cff7e00ab4c7b1827388c0bc200afbb3e698fa67754c013cdeb18d",
+   "ctl-A4.sorry.json": "b46b02d099c4f7017e547f3acfee723ccb926d023076b2c834a5d807d05799bb",
+   "NegCtl/AxiomsCtl.lean": "9a07358c6f6b1c762039e6d65e6c84a6547d12e68be9ddc37ca91cd752efc2be",
+   "NegCtl/ToyGoodSol.lean": "a6a3738b2265f2780ccad01f7cfe234b118bbcd79ab80afd9f2c483fc3d17dfb",
+   "NegCtl/ToyAxiomSol.lean": "9904f193028e3b84fd1dfdb9836cc4d172db92559a8963520511c430cb2b7a75",
+   "NegCtl/ToySorrySol.lean": "9d0b3c24e36580fb7495ecb9e4a1920b415e31f1f021dc1d3a937dee384f7c05",
+   "NegCtl/AxiomsNative.lean": "57fa6b94d1d822f20104b77cf68cec43cbf295b4bd60060ba422578fbe5d84bd",
+   "NegCtl/ToyStmtSol.lean": "12e246f9a30139f6dc846da08658f7a2b283a013fb22882b170959b19bf37d32",
+   "NegCtl/KernelChallenge.lean": "4bfd68220d8b1033d6db8eac84247f1305a504852c3bab3fa535a886fc4ba554",
+   "NegCtl/ToyChallenge.lean": "e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a",
+   "NegCtl/ToyNativeSol.lean": "d5203dc7e074023f7af30a0a78706c8a42bc3f84808c11b1c9b79b8a018bc59f",
+   "NegCtl/KernelBadSol.lean": "c72814536a6076b0ef44c8e3416afcdc1c148898dd9c93c7ad55eff5a365f582"
+  },
+  "control_expectations": {
+   "A0.toy": "positive control: 2+2=4 by decide (expected: accepts)",
+   "A2.stmt": "changed statement (expected: statement mismatch)",
+   "A3.axiom": "extra axiom (expected: illegal axiom NegCtl.extraAx)",
+   "A4.sorry": "sorry (expected: illegal axiom sorryAx)",
+   "A5.kernel": "ill-typed proof added with the kernel check skipped (expected: kernels reject with a type error)",
+   "A6.native": "native_decide (expected: illegal axiom from Lean.ofReduceBool)",
+   "A7.nokey": "positive control whose config has no enable_nanoda key (expected: accepts; a Comparator that requires the key cannot read it, so the runner adds \"enable_nanoda\": false and records a runner deviation)",
+   "A8.kernel-nanoda": "the A5 kernel-bad solution with enable_nanoda: true (expected: the pass-1 nanoda build rejects it; the Lean kernel rejects it where it runs)",
+   "A9.toy-nanoda": "positive control with enable_nanoda: true (expected: the pass-1 nanoda build accepts)",
+   "ax_native": "class B: a theorem proved by native_decide (expected: `#print axioms` lists an axiom outside propext / Quot.sound / Classical.choice)"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lean_version": "Lean (version 4.30.0-rc1, aarch64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+  "tools": {
+   "lean": "Lean (version 4.30.0-rc1, aarch64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": "not run (Mathlib is not a dependency in lake-manifest.json)",
+  "repo_commands": [],
+  "current_checkers": {
+   "rule": "new runs replay with current checkers (decided 4 December 2026); rows published before that are not re-run",
+   "pins": {
+    "lean": {
+     "toolchain": "leanprover/lean4:v4.36.0",
+     "version": "4.36.0",
+     "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+     "released_utc": "2026-11-16T15:45:27Z",
+     "why": "the latest stable Lean release on 2026-12-04. It carries the 28 July 2026 kernel fix (leanprover/lean4 PR #14577, merge a39eab69, first released in v4.32.2 and v4.33.0-rc2, on the master line from v4.34.0-rc1); GitHub compare a39eab69...v4.36.0 = ahead by 650, behind by 0",
+     "sources": [
+      "https://github.com/leanprover/lean4/releases/tag/v4.36.0",
+      "https://github.com/leanprover/lean4/pull/14577",
+      "https://lean-lang.org/doc/reference/latest/releases/v4.32.2/"
+     ]
+    },
+    "nanoda": {
+     "repo": "https://github.com/ammkrn/nanoda_lib.git",
+     "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+     "date_utc": "2026-11-30T10:45:53Z",
+     "why": "the default-branch head of ammkrn/nanoda_lib on 2026-12-04 (GitHub commits/HEAD); the same build batch 1b's pass 2 ran",
+     "reads_export_format": ">= 3.1.0 and < 3.2.0 (src/parser.rs lines 21-35 at this commit)",
+     "source": "https://github.com/ammkrn/nanoda_lib/commit/7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+    }
+   },
+   "project_toolchain": "leanprover/lean4:v4.30.0-rc1",
+   "project_lean_version": "Lean (version 4.30.0-rc1, aarch64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+   "entries": [
+    {
+     "module": "NegCtl.AxiomsCtl",
+     "theorems": [
+      "NegCtl.ax_good"
+     ],
+     "kernels": [
+      {
+       "outcome": "accepts",
+       "line": "Lean default kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean default kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 kernel",
+       "name_in_log": "Lean default",
+       "origin": "C1",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "reason": null,
+       "label": "direct run: nanoda on the export, with the config lake comparator writes for nanoda-like kernels",
+       "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b0/b0-nanoda.json",
+       "config": {
+        "use_stdin": false,
+        "export_file_path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b0.export",
+        "permitted_axioms": [
+         "propext",
+         "Quot.sound",
+         "Classical.choice"
+        ],
+        "unpermitted_axiom_hard_error": false,
+        "num_threads": 4,
+        "nat_extension": true,
+        "string_extension": true
+       },
+       "exit_code": 0,
+       "wall_s": 0.0,
+       "binaries": [],
+       "execs": [],
+       "log": "steps/08-cur-b0-nanoda.log",
+       "log_sha256": "f258528ddab1a09047eeebcc727fe2eb9bda9b39240f469f337a42a887ae4be3",
+       "name": "nanoda 7aa17cf",
+       "origin": "direct",
+       "lean_version": null
+      },
+      {
+       "outcome": "accepts",
+       "line": "Lean paranoid kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean paranoid kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+       "name_in_log": "Lean paranoid",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "lean4lean kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "lean4lean kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "checked 58 declarations"
+       ],
+       "declarations_printed": 58,
+       "name": "lean4lean (Lean 4.36.0 bundle)",
+       "name_in_log": "lean4lean",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "nanoda kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "nanoda kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+       "name_in_log": "nanoda",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "con-leche kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "con-leche kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "con-leche: accepted 58 declarations (--verified)"
+       ],
+       "declarations_printed": 58,
+       "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-leche",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "con-ron kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "con-ron kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "con-ron: accepted 58 declarations (--verified)"
+       ],
+       "declarations_printed": 58,
+       "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-ron",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      }
+     ],
+     "steps": {
+      "C1": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 0,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "success",
+        "Main processes terminated with": "code=exited/status=0",
+        "Service runtime": "122ms",
+        "CPU time consumed": "122ms",
+        "Memory peak": "10.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.1,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Uses no axioms"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker",
+         "pid": 6373,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "leanchecker pid=6373 ppid=6372 started=2026-12-06T20:29:08Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6363 ppid=6359 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6365 ppid=6359 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6367 ppid=6359 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6369 ppid=6359 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6371 ppid=6359 started=2026-12-06T20:29:08Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6372 ppid=1 started=2026-12-06T20:29:08Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6359 ppid=1 started=2026-12-06T20:29:08Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 8,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b0.export",
+       "log": "steps/07-cur-b0-C1.log",
+       "log_sha256": "480113acf4b8e23fc0c74f28df96c67cab1eb0e0e682f430e0d01bf857697641",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses no axioms",
+        "axioms": [],
+        "beyond_standard": [],
+        "refused_lines": null,
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "uses_axioms_line": "Uses no axioms"
+      },
+      "C3": {
+       "not_run": "the project's toolchain has no lake check --paranoid (it came with v4.35.0-rc2)"
+      },
+      "C2": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean paranoid": {
+         "outcome": "accepts",
+         "line": "Lean paranoid kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean paranoid kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "lean4lean": {
+         "outcome": "accepts",
+         "line": "lean4lean kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "lean4lean kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "checked 58 declarations"
+         ],
+         "declarations_printed": 58
+        },
+        "nanoda": {
+         "outcome": "accepts",
+         "line": "nanoda kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "nanoda kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "con-leche": {
+         "outcome": "accepts",
+         "line": "con-leche kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "con-leche kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "con-leche: accepted 58 declarations (--verified)"
+         ],
+         "declarations_printed": 58
+        },
+        "con-ron": {
+         "outcome": "accepts",
+         "line": "con-ron kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "con-ron kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "con-ron: accepted 58 declarations (--verified)"
+         ],
+         "declarations_printed": 58
+        },
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 0,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "success",
+        "Main processes terminated with": "code=exited/status=0",
+        "Service runtime": "242ms",
+        "CPU time consumed": "260ms",
+        "Memory peak": "8.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.3,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Running Lean paranoid kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Lean paranoid kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Running lean4lean kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "lean4lean kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Running nanoda kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "nanoda kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.1,
+         "line": "Running con-leche kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.2,
+         "line": "con-leche kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.2,
+         "line": "Running con-ron kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.2,
+         "line": "con-ron kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.2,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.2,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:08Z",
+         "t_s": 0.2,
+         "line": "Uses no axioms"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "lean4lean",
+         "pid": 6422,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+         "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+         "bytes": 41865848
+        },
+        {
+         "comm": "leanchecker",
+         "pid": 6470,
+         "t_s": 0.2,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "con-leche pid=6440 ppid=6439 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2767872",
+        "leanchecker pid=6470 ppid=6469 started=2026-12-06T20:29:08Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6404 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6406 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6408 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6410 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6412 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6418 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "iou-sqp-6422 pid=6422 ppid=6421 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2260992",
+        "bwrap pid=6420 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6421 ppid=1 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6427 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6429 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6436 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6438 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6439 ppid=6438 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6452 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6454 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6466 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6468 ppid=6400 started=2026-12-06T20:29:08Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6469 ppid=1 started=2026-12-06T20:29:08Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6400 ppid=1 started=2026-12-06T20:29:08Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 22,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b0.export --paranoid",
+       "log": "steps/09-cur-b0-C2.log",
+       "log_sha256": "1f4053b1615e34c310c60f5e80329e7c2f9f4482f40547117c1fdf424662966f",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses no axioms",
+        "axioms": [],
+        "beyond_standard": [],
+        "refused_lines": null,
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "lean_default_not_counted": "the same leanchecker as C1, on the same export: recorded here, not counted again"
+      }
+     },
+     "exports": {
+      "theorems": {
+       "module": "NegCtl.AxiomsCtl",
+       "n_targets": 1,
+       "exporter": "lean4export built for the project's toolchain",
+       "exit_code": 0,
+       "wall_s": 0.4,
+       "log": "steps/06-cur-export-b0.log",
+       "log_sha256": "f8c24061d35af915a87df81454c937654320db69472485e78f601e2c83822d24",
+       "path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b0.export",
+       "bytes": 115896,
+       "sha256": "749a0c0140b31159dc792c6b354a435a165db56a048c05556957055ddd9d2deb",
+       "first_line": "{\"meta\":{\"exporter\":{\"name\":\"lean4export\",\"version\":\"3.1.0\"},\"format\":{\"version\":\"3.1.0\"},\"lean\":{\"githash\":\"714601baf118066cbf3f282361339c6d06665b2a\",\"version\":\"4.30.0-rc1\"}}}",
+       "format": "3.1.0",
+       "removed": "the export's bytes were removed after the checks (large); its SHA-256 is kept"
+      }
+     }
+    },
+    {
+     "module": "NegCtl.AxiomsCtl",
+     "theorems": [
+      "NegCtl.ax_sorry"
+     ],
+     "kernels": [
+      {
+       "outcome": "accepts",
+       "line": "Lean default kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean default kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "error: Axiom 'sorryAx' is not permitted; it is used by 'NegCtl.ax_sorry'"
+       ],
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 kernel",
+       "name_in_log": "Lean default",
+       "origin": "C1",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "panic: thread 'thread_1' (6532) panicked at src/tc.rs:238:17:",
+       "label": "direct run: nanoda on the export, with the config lake comparator writes for nanoda-like kernels",
+       "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b1/b1-nanoda.json",
+       "config": {
+        "use_stdin": false,
+        "export_file_path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b1.export",
+        "permitted_axioms": [
+         "propext",
+         "Quot.sound",
+         "Classical.choice"
+        ],
+        "unpermitted_axiom_hard_error": false,
+        "num_threads": 4,
+        "nat_extension": true,
+        "string_extension": true
+       },
+       "exit_code": 101,
+       "wall_s": 0.0,
+       "binaries": [],
+       "execs": [],
+       "log": "steps/12-cur-b1-nanoda.log",
+       "log_sha256": "00b9f9f11492c81f9b672310b9deee6ebca02fae0d84035274b5a30860c8410d",
+       "needs_look": true,
+       "name": "nanoda 7aa17cf",
+       "origin": "direct",
+       "lean_version": null
+      },
+      {
+       "outcome": "accepts",
+       "line": "Lean paranoid kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean paranoid kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+       "name_in_log": "Lean paranoid",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "line": "lean4lean kernel rejected the solution",
+       "kernel_message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro' | Running nanoda kernel on solution",
+       "printed": {
+        "class": "refused: type error",
+        "message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'",
+        "verdict_line": "lean4lean kernel rejected the solution",
+        "exit_status": "exit 1"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "needs_look": true,
+       "rejection_message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro' | Running nanoda kernel on solution",
+       "reason": "did not accept the export made by the project's toolchain (Lean 4.30.0-rc1); an export from another toolchain can fail for version reasons, so this is not counted as a rejection (its message is in rejection_message)",
+       "name": "lean4lean (Lean 4.36.0 bundle)",
+       "name_in_log": "lean4lean",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "crashed: thread 'thread_3' (6) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. } (exit 101)",
+       "line": "nanoda kernel rejected the solution",
+       "printed": {
+        "class": "crashed",
+        "message": "thread 'thread_3' (6) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+        "verdict_line": "nanoda kernel rejected the solution",
+        "exit_status": "exit 101"
+       },
+       "notes": [
+        "declaration not found in infer_const, sorryAx"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+       "name_in_log": "nanoda",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "the kernel exited without a type-error message: con-leche kernel rejected the solution; exit status in process_exit_status",
+       "line": "con-leche kernel rejected the solution",
+       "printed": {
+        "class": "refused: no message",
+        "message": null,
+        "verdict_line": "con-leche kernel rejected the solution",
+        "exit_status": "exit 2"
+       },
+       "notes": [
+        "con-leche: declined (290 declarations checked, 1 skipped for tolerated axioms) (--verified): 1 via sorryAx; first skipped: NegCtl.ax_sorry"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-leche",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "the kernel exited without a type-error message: con-ron kernel rejected the solution; exit status in process_exit_status",
+       "line": "con-ron kernel rejected the solution",
+       "printed": {
+        "class": "refused: no message",
+        "message": null,
+        "verdict_line": "con-ron kernel rejected the solution",
+        "exit_status": "exit 2"
+       },
+       "notes": [
+        "con-ron: declined (290 declarations checked, 1 skipped for tolerated axioms) (--verified): 1 via sorryAx; first skipped: NegCtl.ax_sorry"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-ron",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      }
+     ],
+     "steps": {
+      "C1": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "error: Axiom 'sorryAx' is not permitted; it is used by 'NegCtl.ax_sorry'"
+         ],
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 1,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "exit-code",
+        "Main processes terminated with": "code=exited/status=1",
+        "Service runtime": "181ms",
+        "CPU time consumed": "182ms",
+        "Memory peak": "8.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.2,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:09Z",
+         "t_s": 0.1,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:09Z",
+         "t_s": 0.2,
+         "line": "error: Axiom 'sorryAx' is not permitted; it is used by 'NegCtl.ax_sorry'"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:09Z",
+         "t_s": 0.2,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:09Z",
+         "t_s": 0.2,
+         "line": "Uses axioms: sorryAx"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker",
+         "pid": 6516,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "leanchecker pid=6516 ppid=6515 started=2026-12-06T20:29:09Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6506 ppid=6502 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6508 ppid=6502 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6510 ppid=6502 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6512 ppid=6502 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6514 ppid=6502 started=2026-12-06T20:29:09Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6515 ppid=1 started=2026-12-06T20:29:09Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6502 ppid=1 started=2026-12-06T20:29:09Z elapsed_s=0.2 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 8,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b1.export",
+       "log": "steps/11-cur-b1-C1.log",
+       "log_sha256": "9a77a595d1cbd9c776387aed8f6531f98400d5e4a2794510c9558a1afffe72f4",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses axioms: sorryAx",
+        "axioms": [
+         "sorryAx"
+        ],
+        "beyond_standard": [
+         "sorryAx"
+        ],
+        "refused_lines": [
+         "error: Axiom 'sorryAx' is not permitted; it is used by 'NegCtl.ax_sorry'"
+        ],
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "uses_axioms_line": "Uses axioms: sorryAx"
+      },
+      "C3": {
+       "not_run": "the project's toolchain has no lake check --paranoid (it came with v4.35.0-rc2)"
+      },
+      "C2": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean paranoid": {
+         "outcome": "accepts",
+         "line": "Lean paranoid kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean paranoid kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "lean4lean": {
+         "outcome": "rejects",
+         "line": "lean4lean kernel rejected the solution",
+         "kernel_message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro' | Running nanoda kernel on solution",
+         "printed": {
+          "class": "refused: type error",
+          "message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'",
+          "verdict_line": "lean4lean kernel rejected the solution",
+          "exit_status": "exit 1"
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "nanoda": {
+         "outcome": "no_answer",
+         "reason": "crashed: thread 'thread_3' (6) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. } (exit 101)",
+         "line": "nanoda kernel rejected the solution",
+         "printed": {
+          "class": "crashed",
+          "message": "thread 'thread_3' (6) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+          "verdict_line": "nanoda kernel rejected the solution",
+          "exit_status": "exit 101"
+         },
+         "notes": [
+          "declaration not found in infer_const, sorryAx"
+         ],
+         "declarations_printed": null
+        },
+        "con-leche": {
+         "outcome": "no_answer",
+         "reason": "the kernel exited without a type-error message: con-leche kernel rejected the solution; exit status in process_exit_status",
+         "line": "con-leche kernel rejected the solution",
+         "printed": {
+          "class": "refused: no message",
+          "message": null,
+          "verdict_line": "con-leche kernel rejected the solution",
+          "exit_status": "exit 2"
+         },
+         "notes": [
+          "con-leche: declined (290 declarations checked, 1 skipped for tolerated axioms) (--verified): 1 via sorryAx; first skipped: NegCtl.ax_sorry"
+         ],
+         "declarations_printed": null
+        },
+        "con-ron": {
+         "outcome": "no_answer",
+         "reason": "the kernel exited without a type-error message: con-ron kernel rejected the solution; exit status in process_exit_status",
+         "line": "con-ron kernel rejected the solution",
+         "printed": {
+          "class": "refused: no message",
+          "message": null,
+          "verdict_line": "con-ron kernel rejected the solution",
+          "exit_status": "exit 2"
+         },
+         "notes": [
+          "con-ron: declined (290 declarations checked, 1 skipped for tolerated axioms) (--verified): 1 via sorryAx; first skipped: NegCtl.ax_sorry"
+         ],
+         "declarations_printed": null
+        },
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 1,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "exit-code",
+        "Main processes terminated with": "code=exited/status=1",
+        "Service runtime": "687ms",
+        "CPU time consumed": "771ms",
+        "Memory peak": "8.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.7,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:09Z",
+         "t_s": 0.1,
+         "line": "Running Lean paranoid kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:09Z",
+         "t_s": 0.1,
+         "line": "Lean paranoid kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:09Z",
+         "t_s": 0.1,
+         "line": "Running lean4lean kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.2,
+         "line": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.2,
+         "line": "lean4lean kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.2,
+         "line": "Running nanoda kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.2,
+         "line": "nanoda kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.2,
+         "line": "Running con-leche kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.4,
+         "line": "con-leche kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.4,
+         "line": "Running con-ron kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.6,
+         "line": "con-ron kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.6,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.7,
+         "line": "error: lean4lean exited with 1"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:10Z",
+         "t_s": 0.7,
+         "line": "Lean default kernel accepts the solution"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker-par",
+         "pid": 6557,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid",
+         "sha256": "6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268",
+         "bytes": 10003552
+        },
+        {
+         "comm": "lean4lean",
+         "pid": 6566,
+         "t_s": 0.2,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+         "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+         "bytes": 41865848
+        },
+        {
+         "comm": "con-leche",
+         "pid": 6584,
+         "t_s": 0.3,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche",
+         "sha256": "693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98",
+         "bytes": 21409848
+        },
+        {
+         "comm": "con-ron",
+         "pid": 6601,
+         "t_s": 0.4,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+         "sha256": "79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff",
+         "bytes": 3833096
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "leanchecker-par pid=6557 ppid=6556 started=2026-12-06T20:29:09Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2246144",
+        "lean4lean pid=6566 ppid=6565 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2260992",
+        "nanoda_bin pid=6575 ppid=6574 started=2026-12-06T20:29:10Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=299712",
+        "con-leche pid=6584 ppid=6583 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=2767872",
+        "con-ron pid=6601 ppid=6600 started=2026-12-06T20:29:10Z elapsed_s=0.2 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=1649152",
+        "leanchecker pid=6616 ppid=6615 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6547 ppid=6543 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6549 ppid=6543 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6551 ppid=6543 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6553 ppid=6543 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6555 ppid=6543 started=2026-12-06T20:29:09Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6556 ppid=1 started=2026-12-06T20:29:09Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6562 ppid=6543 started=2026-12-06T20:29:09Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6564 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=3372",
+        "bwrap pid=6565 ppid=1 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=3372",
+        "which pid=6571 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6573 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=3372",
+        "bwrap pid=6574 ppid=1 started=2026-12-06T20:29:10Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=3372",
+        "which pid=6580 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6582 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "bwrap pid=6583 ppid=1 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "which pid=6597 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6599 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.2 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "bwrap pid=6600 ppid=1 started=2026-12-06T20:29:10Z elapsed_s=0.2 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "which pid=6612 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6614 ppid=6543 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6615 ppid=1 started=2026-12-06T20:29:10Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6543 ppid=1 started=2026-12-06T20:29:10Z elapsed_s=0.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 28,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b1.export --paranoid",
+       "log": "steps/13-cur-b1-C2.log",
+       "log_sha256": "eb6d983eb59e8762e9bfc2dee142f2532ac3014b41118ad2425bab7d55ca561f",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "not_printed",
+        "reason": "a kernel did not accept, and lake check lists the axioms only after every kernel accepted (runKernels throws before checkUsedAxioms)"
+       },
+       "lean_default_not_counted": "the same leanchecker as C1, on the same export: recorded here, not counted again"
+      }
+     },
+     "exports": {
+      "theorems": {
+       "module": "NegCtl.AxiomsCtl",
+       "n_targets": 1,
+       "exporter": "lean4export built for the project's toolchain",
+       "exit_code": 0,
+       "wall_s": 0.4,
+       "log": "steps/10-cur-export-b1.log",
+       "log_sha256": "b10ed6592c7f293d65a6b85dd1ad31a870721bd3dfad5f537d652a4ad9cc2bae",
+       "path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b1.export",
+       "bytes": 578521,
+       "sha256": "b5f7539b4437325edc98fcbd3242f545bc53deb3ab71f78e5045aa9419966cd6",
+       "first_line": "{\"meta\":{\"exporter\":{\"name\":\"lean4export\",\"version\":\"3.1.0\"},\"format\":{\"version\":\"3.1.0\"},\"lean\":{\"githash\":\"714601baf118066cbf3f282361339c6d06665b2a\",\"version\":\"4.30.0-rc1\"}}}",
+       "format": "3.1.0",
+       "removed": "the export's bytes were removed after the checks (large); its SHA-256 is kept"
+      }
+     }
+    },
+    {
+     "module": "NegCtl.AxiomsCtl",
+     "theorems": [
+      "NegCtl.ax_extra"
+     ],
+     "kernels": [
+      {
+       "outcome": "accepts",
+       "line": "Lean default kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean default kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "error: Axiom 'NegCtl.axExtra' is not permitted; it is used by 'NegCtl.ax_extra'"
+       ],
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 kernel",
+       "name_in_log": "Lean default",
+       "origin": "C1",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "panic: thread 'thread_1' (6677) panicked at src/tc.rs:238:17:",
+       "label": "direct run: nanoda on the export, with the config lake comparator writes for nanoda-like kernels",
+       "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b2/b2-nanoda.json",
+       "config": {
+        "use_stdin": false,
+        "export_file_path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b2.export",
+        "permitted_axioms": [
+         "propext",
+         "Quot.sound",
+         "Classical.choice"
+        ],
+        "unpermitted_axiom_hard_error": false,
+        "num_threads": 4,
+        "nat_extension": true,
+        "string_extension": true
+       },
+       "exit_code": 101,
+       "wall_s": 0.0,
+       "binaries": [],
+       "execs": [],
+       "log": "steps/16-cur-b2-nanoda.log",
+       "log_sha256": "53741e0e40f24e756bd6d71ec6474f233647652fc4364f5f900e3e52ecaaa393",
+       "needs_look": true,
+       "name": "nanoda 7aa17cf",
+       "origin": "direct",
+       "lean_version": null
+      },
+      {
+       "outcome": "accepts",
+       "line": "Lean paranoid kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean paranoid kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+       "name_in_log": "Lean paranoid",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "lean4lean kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "lean4lean kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "checked 25 declarations"
+       ],
+       "declarations_printed": 25,
+       "name": "lean4lean (Lean 4.36.0 bundle)",
+       "name_in_log": "lean4lean",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "crashed: thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+       "line": "nanoda kernel rejected the solution",
+       "printed": {
+        "class": "crashed",
+        "message": "thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+        "verdict_line": "nanoda kernel rejected the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "declaration not found in infer_const, NegCtl.axExtra"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+       "name_in_log": "nanoda",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "the kernel exited without a type-error message: con-leche kernel rejected the solution; exit status in process_exit_status",
+       "line": "con-leche kernel rejected the solution",
+       "printed": {
+        "class": "refused: no message",
+        "message": null,
+        "verdict_line": "con-leche kernel rejected the solution",
+        "exit_status": "exit 2"
+       },
+       "notes": [
+        "con-leche: not implemented yet: non-standard axiom (NegCtl.axExtra) [at axiom NegCtl.axExtra, fold position 27] (--verified) t=0.0s"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-leche",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "the kernel exited without a type-error message: con-ron kernel rejected the solution; exit status in process_exit_status",
+       "line": "con-ron kernel rejected the solution",
+       "printed": {
+        "class": "refused: no message",
+        "message": null,
+        "verdict_line": "con-ron kernel rejected the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "con-ron: declined: non-standard axiom [at axiom NegCtl.axExtra, fold position 27] (--verified) t=0.007s"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-ron",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      }
+     ],
+     "steps": {
+      "C1": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "error: Axiom 'NegCtl.axExtra' is not permitted; it is used by 'NegCtl.ax_extra'"
+         ],
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 1,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "exit-code",
+        "Main processes terminated with": "code=exited/status=1",
+        "Service runtime": "112ms",
+        "CPU time consumed": "113ms",
+        "Memory peak": "10.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.1,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "error: Axiom 'NegCtl.axExtra' is not permitted; it is used by 'NegCtl.ax_extra'"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Uses axioms: NegCtl.axExtra"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker",
+         "pid": 6661,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "leanchecker pid=6661 ppid=6660 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6651 ppid=6647 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6653 ppid=6647 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6655 ppid=6647 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6657 ppid=6647 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6659 ppid=6647 started=2026-12-06T20:29:11Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6660 ppid=1 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6647 ppid=1 started=2026-12-06T20:29:11Z elapsed_s=0.1 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 8,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b2.export",
+       "log": "steps/15-cur-b2-C1.log",
+       "log_sha256": "73e5f4c57f4f061139021fcc918d316d568a2ab0e5015c7889151fe517c6d8ec",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses axioms: NegCtl.axExtra",
+        "axioms": [
+         "NegCtl.axExtra"
+        ],
+        "beyond_standard": [
+         "NegCtl.axExtra"
+        ],
+        "refused_lines": [
+         "error: Axiom 'NegCtl.axExtra' is not permitted; it is used by 'NegCtl.ax_extra'"
+        ],
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "uses_axioms_line": "Uses axioms: NegCtl.axExtra"
+      },
+      "C3": {
+       "not_run": "the project's toolchain has no lake check --paranoid (it came with v4.35.0-rc2)"
+      },
+      "C2": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean paranoid": {
+         "outcome": "accepts",
+         "line": "Lean paranoid kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean paranoid kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "lean4lean": {
+         "outcome": "accepts",
+         "line": "lean4lean kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "lean4lean kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "checked 25 declarations"
+         ],
+         "declarations_printed": 25
+        },
+        "nanoda": {
+         "outcome": "no_answer",
+         "reason": "crashed: thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+         "line": "nanoda kernel rejected the solution",
+         "printed": {
+          "class": "crashed",
+          "message": "thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+          "verdict_line": "nanoda kernel rejected the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "declaration not found in infer_const, NegCtl.axExtra"
+         ],
+         "declarations_printed": null
+        },
+        "con-leche": {
+         "outcome": "no_answer",
+         "reason": "the kernel exited without a type-error message: con-leche kernel rejected the solution; exit status in process_exit_status",
+         "line": "con-leche kernel rejected the solution",
+         "printed": {
+          "class": "refused: no message",
+          "message": null,
+          "verdict_line": "con-leche kernel rejected the solution",
+          "exit_status": "exit 2"
+         },
+         "notes": [
+          "con-leche: not implemented yet: non-standard axiom (NegCtl.axExtra) [at axiom NegCtl.axExtra, fold position 27] (--verified) t=0.0s"
+         ],
+         "declarations_printed": null
+        },
+        "con-ron": {
+         "outcome": "no_answer",
+         "reason": "the kernel exited without a type-error message: con-ron kernel rejected the solution; exit status in process_exit_status",
+         "line": "con-ron kernel rejected the solution",
+         "printed": {
+          "class": "refused: no message",
+          "message": null,
+          "verdict_line": "con-ron kernel rejected the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "con-ron: declined: non-standard axiom [at axiom NegCtl.axExtra, fold position 27] (--verified) t=0.007s"
+         ],
+         "declarations_printed": null
+        },
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 1,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "exit-code",
+        "Main processes terminated with": "code=exited/status=1",
+        "Service runtime": "197ms",
+        "CPU time consumed": "203ms",
+        "Memory peak": "10.9M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.2,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Running Lean paranoid kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Lean paranoid kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Running lean4lean kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "lean4lean kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Running nanoda kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "nanoda kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Running con-leche kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "con-leche kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.1,
+         "line": "Running con-ron kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.2,
+         "line": "con-ron kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.2,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.2,
+         "line": "error: nanoda exited with 101"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:11Z",
+         "t_s": 0.2,
+         "line": "Lean default kernel accepts the solution"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "lean4lean",
+         "pid": 6710,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+         "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+         "bytes": 41865848
+        },
+        {
+         "comm": "leanchecker",
+         "pid": 6742,
+         "t_s": 0.2,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "lean4lean pid=6710 ppid=6709 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2260992",
+        "con-leche pid=6728 ppid=6727 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=2243584",
+        "leanchecker pid=6742 ppid=6741 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6692 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6694 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6696 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6698 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6700 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6706 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6708 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6709 ppid=1 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6715 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6717 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=3372",
+        "which pid=6724 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6726 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "bwrap pid=6727 ppid=6726 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "which pid=6732 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6734 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "which pid=6738 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6740 ppid=6688 started=2026-12-06T20:29:11Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6741 ppid=1 started=2026-12-06T20:29:11Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6688 ppid=1 started=2026-12-06T20:29:11Z elapsed_s=0.2 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 22,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b2.export --paranoid",
+       "log": "steps/17-cur-b2-C2.log",
+       "log_sha256": "9a0c141dbd96d19dde418fe4ea4f41594d9d9e1d5477f4ba96c3f2a27a2df607",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "not_printed",
+        "reason": "a kernel did not accept, and lake check lists the axioms only after every kernel accepted (runKernels throws before checkUsedAxioms)"
+       },
+       "lean_default_not_counted": "the same leanchecker as C1, on the same export: recorded here, not counted again"
+      }
+     },
+     "exports": {
+      "theorems": {
+       "module": "NegCtl.AxiomsCtl",
+       "n_targets": 1,
+       "exporter": "lean4export built for the project's toolchain",
+       "exit_code": 0,
+       "wall_s": 0.4,
+       "log": "steps/14-cur-export-b2.log",
+       "log_sha256": "5b0e1360217989d3dc24ba35630775b4775a1f2ba7c3bfbff3720349bcbe9782",
+       "path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b2.export",
+       "bytes": 37575,
+       "sha256": "fb421f99765b3f33430a45081fadf7a47bfaea644d5c1fb2e3c2fa5de00b4946",
+       "first_line": "{\"meta\":{\"exporter\":{\"name\":\"lean4export\",\"version\":\"3.1.0\"},\"format\":{\"version\":\"3.1.0\"},\"lean\":{\"githash\":\"714601baf118066cbf3f282361339c6d06665b2a\",\"version\":\"4.30.0-rc1\"}}}",
+       "format": "3.1.0",
+       "removed": "the export's bytes were removed after the checks (large); its SHA-256 is kept"
+      }
+     }
+    },
+    {
+     "module": "NegCtl.AxiomsCtl",
+     "theorems": [
+      "NegCtl.ax_classical"
+     ],
+     "kernels": [
+      {
+       "outcome": "accepts",
+       "line": "Lean default kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean default kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 kernel",
+       "name_in_log": "Lean default",
+       "origin": "C1",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "reason": null,
+       "label": "direct run: nanoda on the export, with the config lake comparator writes for nanoda-like kernels",
+       "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b3/b3-nanoda.json",
+       "config": {
+        "use_stdin": false,
+        "export_file_path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b3.export",
+        "permitted_axioms": [
+         "propext",
+         "Quot.sound",
+         "Classical.choice"
+        ],
+        "unpermitted_axiom_hard_error": false,
+        "num_threads": 4,
+        "nat_extension": true,
+        "string_extension": true
+       },
+       "exit_code": 0,
+       "wall_s": 0.0,
+       "binaries": [],
+       "execs": [],
+       "log": "steps/20-cur-b3-nanoda.log",
+       "log_sha256": "5d75e1020453a114021e406c5b9edfc8755b6466dec4236e1c0374b57680cbb3",
+       "name": "nanoda 7aa17cf",
+       "origin": "direct",
+       "lean_version": null
+      },
+      {
+       "outcome": "accepts",
+       "line": "Lean paranoid kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean paranoid kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+       "name_in_log": "Lean paranoid",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "lean4lean kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "lean4lean kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "checked 82 declarations"
+       ],
+       "declarations_printed": 82,
+       "name": "lean4lean (Lean 4.36.0 bundle)",
+       "name_in_log": "lean4lean",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "nanoda kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "nanoda kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+       "name_in_log": "nanoda",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "con-leche kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "con-leche kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "con-leche: accepted 81 declarations (--verified)"
+       ],
+       "declarations_printed": 81,
+       "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-leche",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "con-ron kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "con-ron kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "con-ron: accepted 81 declarations (--verified)"
+       ],
+       "declarations_printed": 81,
+       "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-ron",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      }
+     ],
+     "steps": {
+      "C1": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 0,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "success",
+        "Main processes terminated with": "code=exited/status=0",
+        "Service runtime": "124ms",
+        "CPU time consumed": "124ms",
+        "Memory peak": "10.9M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.1,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Uses axioms: Classical.choice, propext, Quot.sound"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker",
+         "pid": 6789,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "leanchecker pid=6789 ppid=6788 started=2026-12-06T20:29:12Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6779 ppid=6775 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6781 ppid=6775 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6783 ppid=6775 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6785 ppid=6775 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6787 ppid=6775 started=2026-12-06T20:29:12Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6788 ppid=1 started=2026-12-06T20:29:12Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6775 ppid=1 started=2026-12-06T20:29:12Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 8,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b3.export",
+       "log": "steps/19-cur-b3-C1.log",
+       "log_sha256": "19185e1f92ecea6099f550e4da901e48b0cc91b9c7778978d1935f2ca33c39f4",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses axioms: Classical.choice, propext, Quot.sound",
+        "axioms": [
+         "Classical.choice",
+         "propext",
+         "Quot.sound"
+        ],
+        "beyond_standard": [],
+        "refused_lines": null,
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "uses_axioms_line": "Uses axioms: Classical.choice, propext, Quot.sound"
+      },
+      "C3": {
+       "not_run": "the project's toolchain has no lake check --paranoid (it came with v4.35.0-rc2)"
+      },
+      "C2": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean paranoid": {
+         "outcome": "accepts",
+         "line": "Lean paranoid kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean paranoid kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "lean4lean": {
+         "outcome": "accepts",
+         "line": "lean4lean kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "lean4lean kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "checked 82 declarations"
+         ],
+         "declarations_printed": 82
+        },
+        "nanoda": {
+         "outcome": "accepts",
+         "line": "nanoda kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "nanoda kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "con-leche": {
+         "outcome": "accepts",
+         "line": "con-leche kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "con-leche kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "con-leche: accepted 81 declarations (--verified)"
+         ],
+         "declarations_printed": 81
+        },
+        "con-ron": {
+         "outcome": "accepts",
+         "line": "con-ron kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "con-ron kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "con-ron: accepted 81 declarations (--verified)"
+         ],
+         "declarations_printed": 81
+        },
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 0,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "success",
+        "Main processes terminated with": "code=exited/status=0",
+        "Service runtime": "242ms",
+        "CPU time consumed": "262ms",
+        "Memory peak": "10.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.3,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Running Lean paranoid kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Lean paranoid kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Running lean4lean kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "lean4lean kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Running nanoda kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "nanoda kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.1,
+         "line": "Running con-leche kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.2,
+         "line": "con-leche kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.2,
+         "line": "Running con-ron kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.2,
+         "line": "con-ron kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.2,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.3,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:12Z",
+         "t_s": 0.3,
+         "line": "Uses axioms: Classical.choice, propext, Quot.sound"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "lean4lean",
+         "pid": 6838,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+         "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+         "bytes": 41865848
+        },
+        {
+         "comm": "leanchecker",
+         "pid": 6886,
+         "t_s": 0.2,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "lean4lean pid=6838 ppid=6837 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2260992",
+        "leanchecker pid=6886 ppid=6885 started=2026-12-06T20:29:12Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6820 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6822 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6824 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6826 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6828 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6834 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6836 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6837 ppid=1 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6843 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6845 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6852 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6854 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6868 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6870 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6882 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6884 ppid=6816 started=2026-12-06T20:29:12Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6885 ppid=1 started=2026-12-06T20:29:12Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6816 ppid=1 started=2026-12-06T20:29:12Z elapsed_s=0.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 20,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b3.export --paranoid",
+       "log": "steps/21-cur-b3-C2.log",
+       "log_sha256": "85cfafa24d8ae356aa6f2cd7ba338a195b5d1fde66526ba4abe632d56afc6c93",
+       "config_used": "NegCtl.AxiomsCtl",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses axioms: Classical.choice, propext, Quot.sound",
+        "axioms": [
+         "Classical.choice",
+         "propext",
+         "Quot.sound"
+        ],
+        "beyond_standard": [],
+        "refused_lines": null,
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "lean_default_not_counted": "the same leanchecker as C1, on the same export: recorded here, not counted again"
+      }
+     },
+     "exports": {
+      "theorems": {
+       "module": "NegCtl.AxiomsCtl",
+       "n_targets": 1,
+       "exporter": "lean4export built for the project's toolchain",
+       "exit_code": 0,
+       "wall_s": 0.4,
+       "log": "steps/18-cur-export-b3.log",
+       "log_sha256": "8ec673122097676f5d60dbd3e7c10802ac11942f9ff42f6374102a05471d9b05",
+       "path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b3.export",
+       "bytes": 146744,
+       "sha256": "73d4612ed8892b9e9dce7f8823b927e5c0478efef9a5af593cb518f3ec3e13d3",
+       "first_line": "{\"meta\":{\"exporter\":{\"name\":\"lean4export\",\"version\":\"3.1.0\"},\"format\":{\"version\":\"3.1.0\"},\"lean\":{\"githash\":\"714601baf118066cbf3f282361339c6d06665b2a\",\"version\":\"4.30.0-rc1\"}}}",
+       "format": "3.1.0",
+       "removed": "the export's bytes were removed after the checks (large); its SHA-256 is kept"
+      }
+     }
+    },
+    {
+     "module": "NegCtl.AxiomsNative",
+     "theorems": [
+      "NegCtl.ax_native"
+     ],
+     "kernels": [
+      {
+       "outcome": "accepts",
+       "line": "Lean default kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean default kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "error: Axiom 'NegCtl.ax_native._native.native_decide.ax_1_1' is not permitted; it is used by 'NegCtl.ax_native'"
+       ],
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 kernel",
+       "name_in_log": "Lean default",
+       "origin": "C1",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "panic: thread 'thread_2' (6950) panicked at src/tc.rs:238:17:",
+       "label": "direct run: nanoda on the export, with the config lake comparator writes for nanoda-like kernels",
+       "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/jctlaxv4300rc1cx5272dcbdec/cur/b4/b4-nanoda.json",
+       "config": {
+        "use_stdin": false,
+        "export_file_path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b4.export",
+        "permitted_axioms": [
+         "propext",
+         "Quot.sound",
+         "Classical.choice"
+        ],
+        "unpermitted_axiom_hard_error": false,
+        "num_threads": 4,
+        "nat_extension": true,
+        "string_extension": true
+       },
+       "exit_code": 101,
+       "wall_s": 0.0,
+       "binaries": [],
+       "execs": [],
+       "log": "steps/24-cur-b4-nanoda.log",
+       "log_sha256": "212a7cfe72e1a0870206ecd2903e811ec155a91a95c308b00d3e5125a8a8c5a5",
+       "needs_look": true,
+       "name": "nanoda 7aa17cf",
+       "origin": "direct",
+       "lean_version": null
+      },
+      {
+       "outcome": "accepts",
+       "line": "Lean paranoid kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean paranoid kernel accepts the solution",
+        "exit_status": null
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+       "name_in_log": "Lean paranoid",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "lean4lean kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "lean4lean kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "checked 58 declarations"
+       ],
+       "declarations_printed": 58,
+       "name": "lean4lean (Lean 4.36.0 bundle)",
+       "name_in_log": "lean4lean",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "crashed: thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+       "line": "nanoda kernel rejected the solution",
+       "printed": {
+        "class": "crashed",
+        "message": "thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+        "verdict_line": "nanoda kernel rejected the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "declaration not found in infer_const, NegCtl.ax_native._native.native_decide.ax_1_1"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+       "name_in_log": "nanoda",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "the kernel exited without a type-error message: con-leche kernel rejected the solution; exit status in process_exit_status",
+       "line": "con-leche kernel rejected the solution",
+       "printed": {
+        "class": "refused: no message",
+        "message": null,
+        "verdict_line": "con-leche kernel rejected the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "con-leche: not implemented yet: non-standard axiom (NegCtl.ax_native._native.native_decide.ax_1_1) [at axiom NegCtl.ax_native._native.native_decide.ax_1_1, fold position 59] (--verified) t=0.0s"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-leche",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "reason": "the kernel exited without a type-error message: con-ron kernel rejected the solution; exit status in process_exit_status",
+       "line": "con-ron kernel rejected the solution",
+       "printed": {
+        "class": "refused: no message",
+        "message": null,
+        "verdict_line": "con-ron kernel rejected the solution",
+        "exit_status": null
+       },
+       "notes": [
+        "con-ron: declined: non-standard axiom [at axiom NegCtl.ax_native._native.native_decide.ax_1_1, fold position 59] (--verified) t=0.010s"
+       ],
+       "declarations_printed": null,
+       "needs_look": true,
+       "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-ron",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      }
+     ],
+     "steps": {
+      "C1": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "error: Axiom 'NegCtl.ax_native._native.native_decide.ax_1_1' is not permitted; it is used by 'NegCtl.ax_native'"
+         ],
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 1,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "exit-code",
+        "Main processes terminated with": "code=exited/status=1",
+        "Service runtime": "121ms",
+        "CPU time consumed": "122ms",
+        "Memory peak": "8.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.1,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "error: Axiom 'NegCtl.ax_native._native.native_decide.ax_1_1' is not permitted; it is used by 'NegCtl.ax_native'"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Uses axioms: NegCtl.ax_native._native.native_decide.ax_1_1"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker",
+         "pid": 6933,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "leanchecker pid=6933 ppid=6932 started=2026-12-06T20:29:13Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6923 ppid=6919 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6925 ppid=6919 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6927 ppid=6919 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6929 ppid=6919 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6931 ppid=6919 started=2026-12-06T20:29:13Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6932 ppid=1 started=2026-12-06T20:29:13Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6919 ppid=1 started=2026-12-06T20:29:13Z elapsed_s=0.1 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 8,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b4.export",
+       "log": "steps/23-cur-b4-C1.log",
+       "log_sha256": "fedbbfe1e5377656fad97b3f1bc7265f2a8ea5a0ba2c9063ec35d70ee5d55d87",
+       "config_used": "NegCtl.AxiomsNative",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses axioms: NegCtl.ax_native._native.native_decide.ax_1_1",
+        "axioms": [
+         "NegCtl.ax_native._native.native_decide.ax_1_1"
+        ],
+        "beyond_standard": [
+         "NegCtl.ax_native._native.native_decide.ax_1_1"
+        ],
+        "refused_lines": [
+         "error: Axiom 'NegCtl.ax_native._native.native_decide.ax_1_1' is not permitted; it is used by 'NegCtl.ax_native'"
+        ],
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "uses_axioms_line": "Uses axioms: NegCtl.ax_native._native.native_decide.ax_1_1"
+      },
+      "C3": {
+       "not_run": "the project's toolchain has no lake check --paranoid (it came with v4.35.0-rc2)"
+      },
+      "C2": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean paranoid": {
+         "outcome": "accepts",
+         "line": "Lean paranoid kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean paranoid kernel accepts the solution",
+          "exit_status": null
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "lean4lean": {
+         "outcome": "accepts",
+         "line": "lean4lean kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "lean4lean kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "checked 58 declarations"
+         ],
+         "declarations_printed": 58
+        },
+        "nanoda": {
+         "outcome": "no_answer",
+         "reason": "crashed: thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+         "line": "nanoda kernel rejected the solution",
+         "printed": {
+          "class": "crashed",
+          "message": "thread 'thread_1' (4) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. }",
+          "verdict_line": "nanoda kernel rejected the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "declaration not found in infer_const, NegCtl.ax_native._native.native_decide.ax_1_1"
+         ],
+         "declarations_printed": null
+        },
+        "con-leche": {
+         "outcome": "no_answer",
+         "reason": "the kernel exited without a type-error message: con-leche kernel rejected the solution; exit status in process_exit_status",
+         "line": "con-leche kernel rejected the solution",
+         "printed": {
+          "class": "refused: no message",
+          "message": null,
+          "verdict_line": "con-leche kernel rejected the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "con-leche: not implemented yet: non-standard axiom (NegCtl.ax_native._native.native_decide.ax_1_1) [at axiom NegCtl.ax_native._native.native_decide.ax_1_1, fold position 59] (--verified) t=0.0s"
+         ],
+         "declarations_printed": null
+        },
+        "con-ron": {
+         "outcome": "no_answer",
+         "reason": "the kernel exited without a type-error message: con-ron kernel rejected the solution; exit status in process_exit_status",
+         "line": "con-ron kernel rejected the solution",
+         "printed": {
+          "class": "refused: no message",
+          "message": null,
+          "verdict_line": "con-ron kernel rejected the solution",
+          "exit_status": null
+         },
+         "notes": [
+          "con-ron: declined: non-standard axiom [at axiom NegCtl.ax_native._native.native_decide.ax_1_1, fold position 59] (--verified) t=0.010s"
+         ],
+         "declarations_printed": null
+        },
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 1,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "exit-code",
+        "Main processes terminated with": "code=exited/status=1",
+        "Service runtime": "225ms",
+        "CPU time consumed": "232ms",
+        "Memory peak": "10.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 0.2,
+       "phases": [
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Running Lean paranoid kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Lean paranoid kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Running lean4lean kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "lean4lean kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Running nanoda kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "nanoda kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.1,
+         "line": "Running con-leche kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.2,
+         "line": "con-leche kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.2,
+         "line": "Running con-ron kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.2,
+         "line": "con-ron kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.2,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.2,
+         "line": "error: nanoda exited with 101"
+        },
+        {
+         "t_utc": "2026-12-06T20:29:13Z",
+         "t_s": 0.2,
+         "line": "Lean default kernel accepts the solution"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "lean4lean",
+         "pid": 6982,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+         "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+         "bytes": 41865848
+        },
+        {
+         "comm": "leanchecker",
+         "pid": 7014,
+         "t_s": 0.2,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [],
+       "process_exit_status": [
+        "lean4lean pid=6982 ppid=6981 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2260992",
+        "leanchecker pid=7014 ppid=7013 started=2026-12-06T20:29:13Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=6964 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6966 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6968 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=6970 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6972 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6978 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6980 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=6981 ppid=1 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=6987 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6989 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 101] raw_exitcode=25856 vsize_at_exit_kb=3372",
+        "which pid=6996 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=6998 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "which pid=7004 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=7006 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 2] raw_exitcode=512 vsize_at_exit_kb=3372",
+        "which pid=7010 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=7012 ppid=6960 started=2026-12-06T20:29:13Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=7013 ppid=1 started=2026-12-06T20:29:13Z elapsed_s=0.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=6960 ppid=1 started=2026-12-06T20:29:13Z elapsed_s=0.2 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 20,
+       "command": "lake check --from-export /home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b4.export --paranoid",
+       "log": "steps/25-cur-b4-C2.log",
+       "log_sha256": "01944c458b1319203d0bb6ec972c715013165bc4fa85cfb295d221fbf0b95d7b",
+       "config_used": "NegCtl.AxiomsNative",
+       "axiom_list": {
+        "outcome": "not_printed",
+        "reason": "a kernel did not accept, and lake check lists the axioms only after every kernel accepted (runKernels throws before checkUsedAxioms)"
+       },
+       "lean_default_not_counted": "the same leanchecker as C1, on the same export: recorded here, not counted again"
+      }
+     },
+     "exports": {
+      "theorems": {
+       "module": "NegCtl.AxiomsNative",
+       "n_targets": 1,
+       "exporter": "lean4export built for the project's toolchain",
+       "exit_code": 0,
+       "wall_s": 0.4,
+       "log": "steps/22-cur-export-b4.log",
+       "log_sha256": "faa330a8c3f59defc0189421af6c3dbdbc6b6a286c0065cc95453c4c68b83549",
+       "path": "/home/jctlaxv4300rc1cx5272dcbdec/cur/exports/b4.export",
+       "bytes": 115534,
+       "sha256": "ee523324a3b312f5e9dc76848d15e74fd8e976e04851f64e256eba82512da3b9",
+       "first_line": "{\"meta\":{\"exporter\":{\"name\":\"lean4export\",\"version\":\"3.1.0\"},\"format\":{\"version\":\"3.1.0\"},\"lean\":{\"githash\":\"714601baf118066cbf3f282361339c6d06665b2a\",\"version\":\"4.30.0-rc1\"}}}",
+       "format": "3.1.0",
+       "removed": "the export's bytes were removed after the checks (large); its SHA-256 is kept"
+      }
+     }
+    }
+   ],
+   "kernels": [
+    {
+     "name": "Lean 4.36.0 kernel",
+     "outcome": "accepts",
+     "origin": "C1",
+     "lean_version": "4.36.0",
+     "reason": null,
+     "needs_look": false
+    },
+    {
+     "name": "nanoda 7aa17cf",
+     "outcome": "no_answer",
+     "origin": "direct",
+     "lean_version": null,
+     "reason": "panic: thread 'thread_1' (6532) panicked at src/tc.rs:238:17:",
+     "needs_look": true
+    },
+    {
+     "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+     "outcome": "accepts",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": null,
+     "needs_look": false
+    },
+    {
+     "name": "lean4lean (Lean 4.36.0 bundle)",
+     "outcome": "no_answer",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": "did not accept the export made by the project's toolchain (Lean 4.30.0-rc1); an export from another toolchain can fail for version reasons, so this is not counted as a rejection (its message is in rejection_message)",
+     "needs_look": true
+    },
+    {
+     "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+     "outcome": "no_answer",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": "crashed: thread 'thread_3' (6) panicked at src/tc.rs:230:13: | thread 'main' (2) panicked at src/tc.rs:173:26: | A thread in `check_all_declars` panicked while being joined: Any { .. } (exit 101)",
+     "needs_look": true
+    },
+    {
+     "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+     "outcome": "no_answer",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": "the kernel exited without a type-error message: con-leche kernel rejected the solution; exit status in process_exit_status",
+     "needs_look": true
+    },
+    {
+     "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+     "outcome": "no_answer",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": "the kernel exited without a type-error message: con-ron kernel rejected the solution; exit status in process_exit_status",
+     "needs_look": true
+    }
+   ],
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "version": "4.36.0",
+   "project_version": "4.30.0-rc1",
+   "checkers": {
+    "leanchecker": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+     "present": true,
+     "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+     "pin": null
+    },
+    "leanexport": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanexport",
+     "present": true,
+     "sha256": "0d918179573ee9cfe9c353d96c1c487790f739c3d5a83f790f278c7d23a25053",
+     "pin": null
+    },
+    "leanchecker-paranoid": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid",
+     "present": true,
+     "sha256": "6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268",
+     "pin": null
+    },
+    "lean4lean": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+     "present": true,
+     "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+     "pin": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "nanoda_bin": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin",
+     "present": true,
+     "sha256": "836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c",
+     "pin": "4c544ed4"
+    },
+    "con-leche": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche",
+     "present": true,
+     "sha256": "693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98",
+     "pin": "b46cb0e6"
+    },
+    "con-ron": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+     "present": true,
+     "sha256": "79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff",
+     "pin": "cb54c9a4"
+    }
+   },
+   "project_checkers": {
+    "leanchecker": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/leanchecker",
+     "present": true,
+     "sha256": "fdd501049e9fb1036d21a06884336bb8fc4528cfc7c429b363cf0f0fbea5da25",
+     "pin": null
+    },
+    "leanexport": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/leanexport",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "leanchecker-paranoid": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/leanchecker-paranoid",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "lean4lean": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean4lean",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "nanoda_bin": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/nanoda_bin",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "con-leche": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/con-leche",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "con-ron": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/con-ron",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    }
+   },
+   "nanoda": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+    "sha256": "65a3d1e117dcbb26427469a465bfd7adf4166c8a3b76d30f07cb8a63156529a6",
+    "reads_export_format": ">= 3.1.0 and < 3.2.0 (src/parser.rs lines 21-35 at this commit)"
+   },
+   "paranoid_current": {
+    "comparator": true,
+    "check": true
+   },
+   "paranoid_project": {
+    "comparator": false,
+    "check": false
+   },
+   "exporter": {
+    "kind": "lean4export built for the project's toolchain",
+    "repo": "https://github.com/leanprover/lean4export.git",
+    "commit": "fb517af7d71065b28c256348afdf764308acc369",
+    "tag": "v4.30.0-rc1",
+    "binary": "/opt/chk1/bin/lean4export-fb517af7d7-v4.30.0-rc1/.lake/build/bin/lean4export",
+    "sha256": "b8f546478d0a7c02c2be4a9a95f495a607496a524ca59f86c59265ab0b9c76fb",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1"
+   },
+   "needs_look": true,
+   "ran": true
+  },
+  "inference_source": {
+   "C1 (lake check of Lean 4.36.0)": {
+    "kind": "lake",
+    "file": "Lake's src/lake/Lake/CLI/Check.lean",
+    "read_at": "v4.36.0",
+    "copy": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/src/lean/lake/Lake/CLI/Check.lean",
+    "sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+    "lines": {
+     "compareAt": 526,
+     "checkAxioms": 527,
+     "running_line": 409,
+     "verifyCompare_call": 517,
+     "runKernels_call": 518,
+     "checkProject_runKernels": 682,
+     "checkUsedAxioms_call": 684
+    },
+    "located": true,
+    "short_check": "Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt",
+    "short": "source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running \u2026 kernel on solution' is printed at :409"
+   },
+   "C2 (lake check of Lean 4.36.0)": {
+    "kind": "lake",
+    "file": "Lake's src/lake/Lake/CLI/Check.lean",
+    "read_at": "v4.36.0",
+    "copy": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/src/lean/lake/Lake/CLI/Check.lean",
+    "sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+    "lines": {
+     "compareAt": 526,
+     "checkAxioms": 527,
+     "running_line": 409,
+     "verifyCompare_call": 517,
+     "runKernels_call": 518,
+     "checkProject_runKernels": 682,
+     "checkUsedAxioms_call": 684
+    },
+    "located": true,
+    "short_check": "Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt",
+    "short": "source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running \u2026 kernel on solution' is printed at :409"
+   }
+  },
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "825e6f6c146539e32a63764a5ee5e615392e20d94446ddb3b99063d2ea976969",
+   "steps/21-cur-b3-C2.log": "85cfafa24d8ae356aa6f2cd7ba338a195b5d1fde66526ba4abe632d56afc6c93",
+   "steps/11-cur-b1-C1.log": "9a77a595d1cbd9c776387aed8f6531f98400d5e4a2794510c9558a1afffe72f4",
+   "steps/08-cur-b0-nanoda.log": "f258528ddab1a09047eeebcc727fe2eb9bda9b39240f469f337a42a887ae4be3",
+   "steps/24-cur-b4-nanoda.json": "b4e30e81703f93c3379ee8f8372b7b82b9c420354c759dcb93094a0af5e7f796",
+   "steps/01-lake-update.log": "cf1ce8dd95310f4fa0d1ddb2542baf8e69f24c92f6e19f801a22d281899989d2",
+   "steps/05-print-axioms-1.json": "f328136fe8309837c5fd987b9a14a7a71066c1ab71780ac2a93bd1790fa7d5ca",
+   "steps/01-lake-update.json": "20a2dc42ff980fa13fc1a3ece6ae856c479b5a95dfb93dec1b83441ea4812349",
+   "steps/05-print-axioms-1.log": "4ee701f194e14d96ff16a470ac8e6de5f3e16fe63b8eaccc57b3229714fb1d8b",
+   "steps/18-cur-export-b3.json": "ed9cfc160febbebe9993794fa6ce29d7d7f9566f01b59db698c2a464933deb0c",
+   "steps/22-cur-export-b4.json": "11b81af8cf4fe6e759fa751561e9a7ea6b5f2e831cdb382ffb07b9efc95901d8",
+   "steps/04-print-axioms-0.json": "80e96e0f3a41181aaa4f1b925ad679dc9cb97e588d4441e25ab3f1756181a8fb",
+   "steps/06-cur-export-b0.json": "0db9bdd88879c5efcafc172b7aa51a200d12a13de9086d6b5ba5b938d7680b10",
+   "steps/21-cur-b3-C2.json": "41ac038a8180578fb37000caccaa10872f125c2f09e385fda83634db110289eb",
+   "steps/22-cur-export-b4.log": "faa330a8c3f59defc0189421af6c3dbdbc6b6a286c0065cc95453c4c68b83549",
+   "steps/16-cur-b2-nanoda.log": "53741e0e40f24e756bd6d71ec6474f233647652fc4364f5f900e3e52ecaaa393",
+   "steps/14-cur-export-b2.json": "13720942b8b20c05e2edf82d4251ad5be5e1b312236a436fe0b57ee5f384e8b2",
+   "steps/25-cur-b4-C2.json": "2ca2075740e3dcd3c711726b524fe8c253725bcdcd16ed934a0514ae65c95361",
+   "steps/12-cur-b1-nanoda.log": "00b9f9f11492c81f9b672310b9deee6ebca02fae0d84035274b5a30860c8410d",
+   "steps/20-cur-b3-nanoda.json": "b6055e60e579275e160c87a39f7bd052c22bba4a951022342ef6e3545238f405",
+   "steps/20-cur-b3-nanoda.log": "5d75e1020453a114021e406c5b9edfc8755b6466dec4236e1c0374b57680cbb3",
+   "steps/13-cur-b1-C2.json": "84b05437311a751419a64755cfaf7fc42d0e71a2d59dc9a5f335ba607ae5cdfb",
+   "steps/02-build.json": "362d834132c1147dd09b7f5b4f247c0c23e050543eee98d34f4795465cec92c6",
+   "steps/10-cur-export-b1.json": "fb6a3fbff3dd6e8ee6bae938702e8025ecf005569fb3430b156cd7713c04145a",
+   "steps/02-build.log": "6047c1b71816b86b4bb67dc235f1e8e6b25e239a1eac437e6699da91697c2a1c",
+   "steps/09-cur-b0-C2.log": "1f4053b1615e34c310c60f5e80329e7c2f9f4482f40547117c1fdf424662966f",
+   "steps/17-cur-b2-C2.json": "ae288ba83d0a0a606c2ab82051a64b20d2f84ed6f4438f4e21952042a95d5437",
+   "steps/17-cur-b2-C2.log": "9a0c141dbd96d19dde418fe4ea4f41594d9d9e1d5477f4ba96c3f2a27a2df607",
+   "steps/07-cur-b0-C1.log": "480113acf4b8e23fc0c74f28df96c67cab1eb0e0e682f430e0d01bf857697641",
+   "steps/19-cur-b3-C1.json": "09764b5e481f8cad87d7832332bf4fe93d34d583cf2f016ca3bb6aefa99fabbe",
+   "steps/19-cur-b3-C1.log": "19185e1f92ecea6099f550e4da901e48b0cc91b9c7778978d1935f2ca33c39f4",
+   "steps/13-cur-b1-C2.log": "eb6d983eb59e8762e9bfc2dee142f2532ac3014b41118ad2425bab7d55ca561f",
+   "steps/14-cur-export-b2.log": "5b0e1360217989d3dc24ba35630775b4775a1f2ba7c3bfbff3720349bcbe9782",
+   "steps/03-build-modules.log": "431a59af72daa759d23377da759af250c7a7043abee3500a8b7e176b99272378",
+   "steps/15-cur-b2-C1.log": "73e5f4c57f4f061139021fcc918d316d568a2ab0e5015c7889151fe517c6d8ec",
+   "steps/12-cur-b1-nanoda.json": "0ebf1f5d6e590a5440d626034085211b3ba417f2a45061b1a807981a0a46cc38",
+   "steps/15-cur-b2-C1.json": "e945d7bb93c797a67b4aab4edf0c25d19d9841e999526904facec840b48f4685",
+   "steps/06-cur-export-b0.log": "f8c24061d35af915a87df81454c937654320db69472485e78f601e2c83822d24",
+   "steps/09-cur-b0-C2.json": "32b958f03e1f8f6cf9d95cf932576eb25fade5f757037a972839dc0eaab72b92",
+   "steps/04-print-axioms-0.log": "fb90b35e5e7211394f8966be185a317ad15ef9cb733bcde4eaedf8ea1672a1e6",
+   "steps/08-cur-b0-nanoda.json": "138a0f7578684cf46710694a1f8c34b6c5a20dc92da75c4972d118133859b992",
+   "steps/10-cur-export-b1.log": "b10ed6592c7f293d65a6b85dd1ad31a870721bd3dfad5f537d652a4ad9cc2bae",
+   "steps/11-cur-b1-C1.json": "898c28ce831942eb12c9b6b59f945ff473809599eacaf52c804efc192e82405c",
+   "steps/23-cur-b4-C1.json": "5180ce6d98ee0a19e160bdae2801c6df80567b0f9d0738162871791ba87729dd",
+   "steps/03-build-modules.json": "2b6a497dcdda1c31920696df599fc895003ce8b2675f2e8bb95f2911c1588862",
+   "steps/16-cur-b2-nanoda.json": "aeafdc85aa55c607ff0ab3ab912bd162080b8df2721cac3813c080cf6f89dc92",
+   "steps/24-cur-b4-nanoda.log": "212a7cfe72e1a0870206ecd2903e811ec155a91a95c308b00d3e5125a8a8c5a5",
+   "steps/25-cur-b4-C2.log": "01944c458b1319203d0bb6ec972c715013165bc4fa85cfb295d221fbf0b95d7b",
+   "steps/07-cur-b0-C1.json": "1e09f2f479790c99bf608babb5508a4fa042f34ee19cc3be96b8c8faa928ea68",
+   "steps/23-cur-b4-C1.log": "fedbbfe1e5377656fad97b3f1bc7265f2a8ea5a0ba2c9063ec35d70ee5d55d87",
+   "steps/18-cur-export-b3.log": "8ec673122097676f5d60dbd3e7c10802ac11942f9ff42f6374102a05471d9b05"
+  },
+  "_path": "ctl_copy/out/ctl-ax-v4.30.0-rc1-cur.a1"
+ }
+}
