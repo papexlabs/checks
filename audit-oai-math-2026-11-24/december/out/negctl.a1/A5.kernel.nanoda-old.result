@@ -1,0 +1,64 @@
+label: A5.kernel.nanoda-old
+mode: nanoda
+box: oai2-negctl.a1 type=r6g.2xlarge
+project: /home/ubuntu/lean-controls
+nanoda_binary: /home/ubuntu/tools/nanoda-old/target/release/nanoda_bin (old-68d5ca9)
+nanoda_limit_s: 43200
+outer_limit_s: 7200
+config_source: /home/ubuntu/out/controls/configs/A5.kernel.json sha256=804fc60e5fd53e3a12df0e7b3d1ee404e05cb80563b027c96bc8f3085ae92331
+config_used: /home/ubuntu/out/A5.kernel.nanoda-old.json sha256=ba9a32244a5e66e53b82549077d3c855ea875b09f7489986607aff4641ce2ec4
+challenge_file: ComparatorChallenges/NegCtl/KernelChallenge.lean sha256=23cfbd38f79c3b3fa25d31599968a1c0d6a6b32f480fdf57604ab2894da8c42c
+solution_file: ComparatorChallenges/NegCtl/KernelBadSol.lean sha256=66d15c4cfe79c374a5f7ab85d103dc343b0c7fe855b301fca1889664a9a69c80
+command: cd /home/ubuntu/lean-controls && ( echo 1000 > /proc/self/oom_score_adj; ulimit -s unlimited; exec /usr/bin/time -v timeout 7200 lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A5.kernel.nanoda-old.json ) > /home/ubuntu/out/A5.kernel.nanoda-old.log 2>&1
+env: COMPARATOR_LANDRUN=/home/ubuntu/tools/bin/landrun COMPARATOR_LEAN4EXPORT=/home/ubuntu/tools/lean4export/.lake/build/bin/lean4export COMPARATOR_NANODA=/home/ubuntu/tools/nanoda-old/target/release/nanoda_bin LEAN_ABORT_ON_PANIC=1 PATH starts with /home/ubuntu/.elan/toolchains/leanprover--lean4---v4.34.1/bin
+nanoda_pid: none nanoda_seconds: 0
+comparator_pid: 43294
+rc_of_time_wrapper: 1 (143 = we stopped the comparator after nanoda's verdict; 124 = outer timeout)
+verdict_okay_line: 0
+verdict_nanoda: panic (read the message: nanoda reports type errors through assert/panic): thread 'main' (43968) panicked at src/tc.rs:926:71: assertion failed: self.def_eq(u, v) 
+verdict_lean_kernel: rejects
+error_before_or_after_kernels: uncaught exception: nanoda exited with 101
+verdict_lines:
+  92:thread 'main' (43968) panicked at src/tc.rs:926:71:
+  95:nanoda kernel rejected the solution
+  97:Lean default kernel rejects the solution
+  98:uncaught exception: nanoda exited with 101
+nanoda_output (log lines after 'Running nanoda kernel on solution', first 15):
+  Running nanoda kernel on solution
+  
+  thread 'main' (43968) panicked at src/tc.rs:926:71:
+  assertion failed: self.def_eq(u, v)
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  nanoda kernel rejected the solution
+  Running Lean default kernel on solution.
+  Lean default kernel rejects the solution
+  uncaught exception: nanoda exited with 101
+  Command exited with non-zero status 1
+  	Command being timed: "timeout 7200 lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A5.kernel.nanoda-old.json"
+  	User time (seconds): 7.04
+  	System time (seconds): 16.57
+  	Percent of CPU this job got: 101%
+  	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.26
+  	Average shared text size (kbytes): 0
+process_exit_status (pacct): lean4export pid=43923 ppid=43294 started=2026-12-02T14:32:12Z elapsed_s=2.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=4472832;comparator pid=43294 ppid=43021 started=2026-12-02T14:31:58Z elapsed_s=16.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2384384;
+seconds_total: 25
+max_rss_kb_whole_tree (GNU time, largest single process incl. builds): 1765392
+peak_rss_per_process (VmHWM sampled every 2 s):
+  comparator pid=43294 peak_rss_kb=77652
+  lean4export pid=43923 peak_rss_kb=1562440
+export: not captured
+phases:
+  2026-12-02T14:31:51Z start
+  2026-12-02T14:31:59Z comparator pid 43294
+  2026-12-02T14:32:01Z Building ComparatorChallenges.NegCtl.KernelChallenge
+  2026-12-02T14:32:07Z Building ComparatorChallenges.NegCtl.KernelBadSol
+  2026-12-02T14:32:07Z Build completed successfully (#1)
+  2026-12-02T14:32:07Z Exporting
+  2026-12-02T14:32:14Z lean4export pid 43923 started
+  2026-12-02T14:32:14Z Build completed successfully (#2)
+  2026-12-02T14:32:16Z end rc=1
+  2026-12-02T14:32:16Z Running nanoda kernel on solution [seen at exit]
+  2026-12-02T14:32:16Z nanoda kernel rejected the solution [seen at exit]
+  2026-12-02T14:32:16Z Running Lean default kernel on solution. [seen at exit]
+  2026-12-02T14:32:16Z Lean default kernel rejects the solution [seen at exit]
+  2026-12-02T14:32:16Z uncaught exception [seen at exit]

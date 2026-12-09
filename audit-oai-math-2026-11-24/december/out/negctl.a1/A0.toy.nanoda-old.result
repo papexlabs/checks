@@ -1,0 +1,63 @@
+label: A0.toy.nanoda-old
+mode: nanoda
+box: oai2-negctl.a1 type=r6g.2xlarge
+project: /home/ubuntu/lean-controls
+nanoda_binary: /home/ubuntu/tools/nanoda-old/target/release/nanoda_bin (old-68d5ca9)
+nanoda_limit_s: 43200
+outer_limit_s: 7200
+config_source: /home/ubuntu/out/controls/configs/A0.toy.json sha256=fc4af0eccd17d5737c23aa37a8824f14c0c606da946d4f758b42320013c0e81b
+config_used: /home/ubuntu/out/A0.toy.nanoda-old.json sha256=1230724c3e0b75f8067737d1cd42a81d791196073951b548776a9e73c0578299
+challenge_file: ComparatorChallenges/NegCtl/ToyChallenge.lean sha256=e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a
+solution_file: ComparatorChallenges/NegCtl/ToyGoodSol.lean sha256=60a02f59350fdca682fdfe0d955b476e377ea6d2ddec9cad6170f0d3b8c143ed
+command: cd /home/ubuntu/lean-controls && ( echo 1000 > /proc/self/oom_score_adj; ulimit -s unlimited; exec /usr/bin/time -v timeout 7200 lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A0.toy.nanoda-old.json ) > /home/ubuntu/out/A0.toy.nanoda-old.log 2>&1
+env: COMPARATOR_LANDRUN=/home/ubuntu/tools/bin/landrun COMPARATOR_LEAN4EXPORT=/home/ubuntu/tools/lean4export/.lake/build/bin/lean4export COMPARATOR_NANODA=/home/ubuntu/tools/nanoda-old/target/release/nanoda_bin LEAN_ABORT_ON_PANIC=1 PATH starts with /home/ubuntu/.elan/toolchains/leanprover--lean4---v4.34.1/bin
+nanoda_pid: none nanoda_seconds: 0
+comparator_pid: 40210
+rc_of_time_wrapper: 0 (143 = we stopped the comparator after nanoda's verdict; 124 = outer timeout)
+verdict_okay_line: 1
+verdict_nanoda: accepts
+verdict_lean_kernel: accepts
+error_before_or_after_kernels: none
+verdict_lines:
+  91:nanoda kernel accepts the solution
+  93:Lean default kernel accepts the solution
+  94:Your solution is okay!
+nanoda_output (log lines after 'Running nanoda kernel on solution', first 15):
+  Running nanoda kernel on solution
+  nanoda kernel accepts the solution
+  Running Lean default kernel on solution.
+  Lean default kernel accepts the solution
+  Your solution is okay!
+  	Command being timed: "timeout 7200 lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A0.toy.nanoda-old.json"
+  	User time (seconds): 6.56
+  	System time (seconds): 15.17
+  	Percent of CPU this job got: 101%
+  	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:21.40
+  	Average shared text size (kbytes): 0
+  	Average unshared data size (kbytes): 0
+  	Average stack size (kbytes): 0
+  	Average total size (kbytes): 0
+  	Maximum resident set size (kbytes): 1765396
+  	Average resident set size (kbytes): 0
+process_exit_status (pacct): lean4export pid=40834 ppid=40210 started=2026-12-02T14:31:00Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2861056;comparator pid=40210 ppid=39937 started=2026-12-02T14:30:46Z elapsed_s=14.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2384384;
+seconds_total: 23
+max_rss_kb_whole_tree (GNU time, largest single process incl. builds): 1765396
+peak_rss_per_process (VmHWM sampled every 2 s):
+  lean4export pid=40834 peak_rss_kb=116176
+  comparator pid=40210 peak_rss_kb=77652
+export: not captured
+phases:
+  2026-12-02T14:30:39Z start
+  2026-12-02T14:30:47Z comparator pid 40210
+  2026-12-02T14:30:49Z Building ComparatorChallenges.NegCtl.ToyChallenge
+  2026-12-02T14:30:55Z Building ComparatorChallenges.NegCtl.ToyGoodSol
+  2026-12-02T14:30:55Z Build completed successfully (#1)
+  2026-12-02T14:30:55Z Exporting
+  2026-12-02T14:31:00Z lean4export pid 40834 started
+  2026-12-02T14:31:02Z end rc=0
+  2026-12-02T14:31:02Z Build completed successfully (#2) [seen at exit]
+  2026-12-02T14:31:02Z Running nanoda kernel on solution [seen at exit]
+  2026-12-02T14:31:02Z nanoda kernel accepts the solution [seen at exit]
+  2026-12-02T14:31:02Z Running Lean default kernel on solution. [seen at exit]
+  2026-12-02T14:31:02Z Lean default kernel accepts the solution [seen at exit]
+  2026-12-02T14:31:02Z Your solution is okay! [seen at exit]

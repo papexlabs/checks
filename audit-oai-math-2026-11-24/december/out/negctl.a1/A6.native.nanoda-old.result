@@ -1,0 +1,41 @@
+label: A6.native.nanoda-old
+mode: nanoda
+box: oai2-negctl.a1 type=r6g.2xlarge
+project: /home/ubuntu/lean-controls
+nanoda_binary: /home/ubuntu/tools/nanoda-old/target/release/nanoda_bin (old-68d5ca9)
+nanoda_limit_s: 43200
+outer_limit_s: 7200
+config_source: /home/ubuntu/out/controls/configs/A6.native.json sha256=c75e490661e8223f312f29084fb9ee7f775d5a682d9c2d6ede8ef68624c28cda
+config_used: /home/ubuntu/out/A6.native.nanoda-old.json sha256=609fa9b79732569ae015a364cd1ddaa173ba51f91ae8bd9e8d5765f86ecdcaae
+challenge_file: ComparatorChallenges/NegCtl/ToyChallenge.lean sha256=e964070efc72fa766cbf81518f6f6dac144ba86dde8368c62091b88c0b1b318a
+solution_file: ComparatorChallenges/NegCtl/ToyNativeSol.lean sha256=4b9bd172efae37cd72643882933cc2ff21060abfaea8f5e0603b656ed1ced562
+command: cd /home/ubuntu/lean-controls && ( echo 1000 > /proc/self/oom_score_adj; ulimit -s unlimited; exec /usr/bin/time -v timeout 7200 lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A6.native.nanoda-old.json ) > /home/ubuntu/out/A6.native.nanoda-old.log 2>&1
+env: COMPARATOR_LANDRUN=/home/ubuntu/tools/bin/landrun COMPARATOR_LEAN4EXPORT=/home/ubuntu/tools/lean4export/.lake/build/bin/lean4export COMPARATOR_NANODA=/home/ubuntu/tools/nanoda-old/target/release/nanoda_bin LEAN_ABORT_ON_PANIC=1 PATH starts with /home/ubuntu/.elan/toolchains/leanprover--lean4---v4.34.1/bin
+nanoda_pid: none nanoda_seconds: 0
+comparator_pid: 38197
+rc_of_time_wrapper: 1 (143 = we stopped the comparator after nanoda's verdict; 124 = outer timeout)
+verdict_okay_line: 0
+verdict_nanoda: not-run
+verdict_lean_kernel: not-reached
+error_before_or_after_kernels: uncaught exception: Illegal axiom detected: 'NegCtl.toy._native.native_decide.ax_1_1'
+verdict_lines:
+  90:uncaught exception: Illegal axiom detected: 'NegCtl.toy._native.native_decide.ax_1_1'
+nanoda_output (log lines after 'Running nanoda kernel on solution', first 15):
+process_exit_status (pacct): lean4export pid=38823 ppid=38197 started=2026-12-02T14:30:15Z elapsed_s=0.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2861056;comparator pid=38197 ppid=37857 started=2026-12-02T14:30:01Z elapsed_s=14.5 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2384384;
+seconds_total: 22
+max_rss_kb_whole_tree (GNU time, largest single process incl. builds): 1765396
+peak_rss_per_process (VmHWM sampled every 2 s):
+  lean4export pid=38823 peak_rss_kb=449640
+  comparator pid=38197 peak_rss_kb=77640
+export: not captured
+phases:
+  2026-12-02T14:29:54Z start
+  2026-12-02T14:30:02Z comparator pid 38197
+  2026-12-02T14:30:04Z Building ComparatorChallenges.NegCtl.ToyChallenge
+  2026-12-02T14:30:10Z Building ComparatorChallenges.NegCtl.ToyNativeSol
+  2026-12-02T14:30:10Z Build completed successfully (#1)
+  2026-12-02T14:30:10Z Exporting
+  2026-12-02T14:30:14Z lean4export pid 38823 started
+  2026-12-02T14:30:16Z end rc=1
+  2026-12-02T14:30:16Z Build completed successfully (#2) [seen at exit]
+  2026-12-02T14:30:16Z uncaught exception [seen at exit]

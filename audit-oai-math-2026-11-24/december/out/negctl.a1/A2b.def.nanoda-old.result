@@ -1,0 +1,43 @@
+label: A2b.def.nanoda-old
+mode: nanoda
+box: oai2-negctl.a1 type=r6g.2xlarge
+project: /home/ubuntu/lean-controls
+nanoda_binary: /home/ubuntu/tools/nanoda-old/target/release/nanoda_bin (old-68d5ca9)
+nanoda_limit_s: 43200
+outer_limit_s: 7200
+config_source: /home/ubuntu/out/controls/configs/A2b.def.json sha256=9a11056f29db942cd84ca03309413b59bea090ffefd9aa165e957a2c1a2339a2
+config_used: /home/ubuntu/out/A2b.def.nanoda-old.json sha256=6ba1cf0ad53b93c2b3f91260322c8cb9d2c0a4cf0495f9c2e7a61e0e73332497
+challenge_file: ComparatorChallenges/NegCtl/HirschDefChallenge.lean sha256=da461db08cb601093c743a318e176db673cb2e64ddd33f9d6a1bb37481b45319
+solution_file: OAI/Geometry/Hirsch/Main.lean sha256=359cfab9d15a03b4965eadbbc3be8fbfe307fa7d95c5b99cd7251c61559b5966
+command: cd /home/ubuntu/lean-controls && ( echo 1000 > /proc/self/oom_score_adj; ulimit -s unlimited; exec /usr/bin/time -v timeout 7200 lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A2b.def.nanoda-old.json ) > /home/ubuntu/out/A2b.def.nanoda-old.log 2>&1
+env: COMPARATOR_LANDRUN=/home/ubuntu/tools/bin/landrun COMPARATOR_LEAN4EXPORT=/home/ubuntu/tools/lean4export/.lake/build/bin/lean4export COMPARATOR_NANODA=/home/ubuntu/tools/nanoda-old/target/release/nanoda_bin LEAN_ABORT_ON_PANIC=1 PATH starts with /home/ubuntu/.elan/toolchains/leanprover--lean4---v4.34.1/bin
+nanoda_pid: none nanoda_seconds: 0
+comparator_pid: 30158
+rc_of_time_wrapper: 1 (143 = we stopped the comparator after nanoda's verdict; 124 = outer timeout)
+verdict_okay_line: 0
+verdict_nanoda: not-run
+verdict_lean_kernel: not-reached
+error_before_or_after_kernels: uncaught exception: Const does not match between challenge and target 'OAI.Geometry.Hirsch.Subpolynomial'
+verdict_lines:
+  95:uncaught exception: Const does not match between challenge and target 'OAI.Geometry.Hirsch.Subpolynomial'
+nanoda_output (log lines after 'Running nanoda kernel on solution', first 15):
+process_exit_status (pacct): lean4export pid=30479 ppid=30158 started=2026-12-02T14:23:35Z elapsed_s=8.8 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5591040;lean4export pid=30872 ppid=30158 started=2026-12-02T14:23:52Z elapsed_s=21.5 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5689344;comparator pid=30158 ppid=29885 started=2026-12-02T14:23:27Z elapsed_s=65.1 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=3432960;
+seconds_total: 73
+max_rss_kb_whole_tree (GNU time, largest single process incl. builds): 3067884
+peak_rss_per_process (VmHWM sampled every 2 s):
+  comparator pid=30158 peak_rss_kb=1054876
+  lean4export pid=30479 peak_rss_kb=2838792
+  lean4export pid=30872 peak_rss_kb=3068180
+export: not captured
+phases:
+  2026-12-02T14:23:20Z start
+  2026-12-02T14:23:28Z comparator pid 30158
+  2026-12-02T14:23:30Z Building ComparatorChallenges.NegCtl.HirschDefChallenge
+  2026-12-02T14:23:36Z lean4export pid 30479 started
+  2026-12-02T14:23:36Z Build completed successfully (#1)
+  2026-12-02T14:23:36Z Exporting
+  2026-12-02T14:23:49Z Building OAI.Geometry.Hirsch.Main
+  2026-12-02T14:23:53Z lean4export pid 30872 started
+  2026-12-02T14:23:55Z Build completed successfully (#2)
+  2026-12-02T14:24:33Z end rc=1
+  2026-12-02T14:24:33Z uncaught exception [seen at exit]

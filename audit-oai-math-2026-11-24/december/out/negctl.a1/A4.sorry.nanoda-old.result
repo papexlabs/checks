@@ -1,0 +1,43 @@
+label: A4.sorry.nanoda-old
+mode: nanoda
+box: oai2-negctl.a1 type=r6g.2xlarge
+project: /home/ubuntu/lean-controls
+nanoda_binary: /home/ubuntu/tools/nanoda-old/target/release/nanoda_bin (old-68d5ca9)
+nanoda_limit_s: 43200
+outer_limit_s: 7200
+config_source: /home/ubuntu/out/controls/configs/A4.sorry.json sha256=1ec16ab326943f8866d197950e1d5a9af45201d0ea25e93bf2c296eeb1a7db64
+config_used: /home/ubuntu/out/A4.sorry.nanoda-old.json sha256=ac13638973702423f434c5fc6bd65c4eb685c9635aee98eae3200fd6b3748289
+challenge_file: ComparatorChallenges/Hirsch.lean sha256=5478613fecf32a85f1c7f001c2781132dc2349ebff44ae05cbc90485a9eb903b
+solution_file: ComparatorChallenges/NegCtl/HirschSorrySol.lean sha256=a5375d3b232c2d3e9100597b589f9b3e742d0eef656281cab1f7430be45b39dc
+command: cd /home/ubuntu/lean-controls && ( echo 1000 > /proc/self/oom_score_adj; ulimit -s unlimited; exec /usr/bin/time -v timeout 7200 lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A4.sorry.nanoda-old.json ) > /home/ubuntu/out/A4.sorry.nanoda-old.log 2>&1
+env: COMPARATOR_LANDRUN=/home/ubuntu/tools/bin/landrun COMPARATOR_LEAN4EXPORT=/home/ubuntu/tools/lean4export/.lake/build/bin/lean4export COMPARATOR_NANODA=/home/ubuntu/tools/nanoda-old/target/release/nanoda_bin LEAN_ABORT_ON_PANIC=1 PATH starts with /home/ubuntu/.elan/toolchains/leanprover--lean4---v4.34.1/bin
+nanoda_pid: none nanoda_seconds: 0
+comparator_pid: 35770
+rc_of_time_wrapper: 1 (143 = we stopped the comparator after nanoda's verdict; 124 = outer timeout)
+verdict_okay_line: 0
+verdict_nanoda: not-run
+verdict_lean_kernel: not-reached
+error_before_or_after_kernels: uncaught exception: Illegal axiom detected: 'sorryAx'
+verdict_lines:
+  97:uncaught exception: Illegal axiom detected: 'sorryAx'
+nanoda_output (log lines after 'Running nanoda kernel on solution', first 15):
+process_exit_status (pacct): lean4export pid=36084 ppid=35770 started=2026-12-02T14:28:32Z elapsed_s=9.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5591040;lean4export pid=36484 ppid=35770 started=2026-12-02T14:28:50Z elapsed_s=21.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5689344;comparator pid=35770 ppid=35497 started=2026-12-02T14:28:25Z elapsed_s=65.9 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=3432960;
+seconds_total: 73
+max_rss_kb_whole_tree (GNU time, largest single process incl. builds): 3061560
+peak_rss_per_process (VmHWM sampled every 2 s):
+  lean4export pid=36084 peak_rss_kb=2839092
+  lean4export pid=36484 peak_rss_kb=3061728
+  comparator pid=35770 peak_rss_kb=1054848
+export: not captured
+phases:
+  2026-12-02T14:28:18Z start
+  2026-12-02T14:28:26Z comparator pid 35770
+  2026-12-02T14:28:28Z Building ComparatorChallenges.Hirsch
+  2026-12-02T14:28:32Z lean4export pid 36084 started
+  2026-12-02T14:28:34Z Build completed successfully (#1)
+  2026-12-02T14:28:34Z Exporting
+  2026-12-02T14:28:46Z Building ComparatorChallenges.NegCtl.HirschSorrySol
+  2026-12-02T14:28:50Z lean4export pid 36484 started
+  2026-12-02T14:28:52Z Build completed successfully (#2)
+  2026-12-02T14:29:31Z end rc=1
+  2026-12-02T14:29:31Z uncaught exception [seen at exit]

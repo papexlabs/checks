@@ -1,0 +1,44 @@
+label: A5.kernel.published
+mode: published
+box: oai2-negctl.a1 type=r6g.2xlarge
+project: /home/ubuntu/lean-controls
+nanoda_binary: /home/ubuntu/tools/nanoda-old/target/release/nanoda_bin (old-68d5ca9)
+nanoda_limit_s: 43200
+outer_limit_s: 7200
+config_source: /home/ubuntu/out/controls/configs/A5.kernel.json sha256=804fc60e5fd53e3a12df0e7b3d1ee404e05cb80563b027c96bc8f3085ae92331
+config_used: /home/ubuntu/out/A5.kernel.published.json sha256=804fc60e5fd53e3a12df0e7b3d1ee404e05cb80563b027c96bc8f3085ae92331
+challenge_file: ComparatorChallenges/NegCtl/KernelChallenge.lean sha256=23cfbd38f79c3b3fa25d31599968a1c0d6a6b32f480fdf57604ab2894da8c42c
+solution_file: ComparatorChallenges/NegCtl/KernelBadSol.lean sha256=66d15c4cfe79c374a5f7ab85d103dc343b0c7fe855b301fca1889664a9a69c80
+command: cd /home/ubuntu/lean-controls && /usr/bin/time -v timeout 7200 lake env /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/A5.kernel.published.json > /home/ubuntu/out/A5.kernel.published.log 2>&1
+env: COMPARATOR_LANDRUN=/home/ubuntu/tools/bin/landrun COMPARATOR_LEAN4EXPORT=/home/ubuntu/tools/lean4export/.lake/build/bin/lean4export COMPARATOR_NANODA=/home/ubuntu/tools/nanoda-old/target/release/nanoda_bin LEAN_ABORT_ON_PANIC=1 PATH starts with /home/ubuntu/.elan/toolchains/leanprover--lean4---v4.34.1/bin
+nanoda_pid: none nanoda_seconds: 0
+comparator_pid: 42249
+rc_of_time_wrapper: 1 (143 = we stopped the comparator after nanoda's verdict; 124 = outer timeout)
+verdict_okay_line: 0
+verdict_nanoda: not-run
+verdict_lean_kernel: rejects
+error_before_or_after_kernels: uncaught exception: while replaying declaration 'NegCtl.kernelBad':
+verdict_lines:
+  92:Lean default kernel rejects the solution
+  93:uncaught exception: while replaying declaration 'NegCtl.kernelBad':
+nanoda_output (log lines after 'Running nanoda kernel on solution', first 15):
+process_exit_status (pacct): lean4export pid=42909 ppid=42249 started=2026-12-02T14:31:47Z elapsed_s=2.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=4472832;comparator pid=42249 ppid=41979 started=2026-12-02T14:31:31Z elapsed_s=18.6 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2384384;
+seconds_total: 27
+max_rss_kb_whole_tree (GNU time, largest single process incl. builds): 1767156
+peak_rss_per_process (VmHWM sampled every 2 s):
+  comparator pid=42249 peak_rss_kb=77636
+  lean4export pid=42909 peak_rss_kb=1650424
+export: not captured
+phases:
+  2026-12-02T14:31:24Z start
+  2026-12-02T14:31:33Z comparator pid 42249
+  2026-12-02T14:31:35Z Building ComparatorChallenges.NegCtl.KernelChallenge
+  2026-12-02T14:31:41Z Building ComparatorChallenges.NegCtl.KernelBadSol
+  2026-12-02T14:31:41Z Build completed successfully (#1)
+  2026-12-02T14:31:41Z Exporting
+  2026-12-02T14:31:49Z lean4export pid 42909 started
+  2026-12-02T14:31:51Z end rc=1
+  2026-12-02T14:31:51Z Build completed successfully (#2) [seen at exit]
+  2026-12-02T14:31:51Z Running Lean default kernel on solution. [seen at exit]
+  2026-12-02T14:31:51Z Lean default kernel rejects the solution [seen at exit]
+  2026-12-02T14:31:51Z uncaught exception [seen at exit]

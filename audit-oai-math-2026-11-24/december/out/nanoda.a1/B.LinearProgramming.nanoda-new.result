@@ -1,0 +1,68 @@
+label: B.LinearProgramming.nanoda-new
+mode: nanoda
+box: oai2-nanoda.a1 type=r6gd.8xlarge
+project: /home/ubuntu/openai-math/lean
+nanoda_binary: /home/ubuntu/tools/nanoda-new/target/release/nanoda_bin (new-7aa17cf6)
+nanoda_limit_s: 43200
+outer_limit_s: 0
+config_source: ComparatorChallenges/LinearProgramming.json sha256=dc59ba784fe7e5eb6c1652b991abea01e72959d68f18d8c610f86510b0584acf
+config_used: /home/ubuntu/out/B.LinearProgramming.nanoda-new.json sha256=b87ad0d174e3412d267ceb48a9d630163dce9d255094d8f9ec908cb0971a0d58
+challenge_file: ComparatorChallenges/LinearProgramming.lean sha256=be4940ac24cd0ea00cb16e7f2d060c7a02310cbaf2cfda8d86305d3526643752
+solution_file: OAI/Optimization/LinearProgramming/Optimization.lean sha256=35a1b62a6ae89d6ee3d3aba931f19da8c292d2ae0747129e0d5dc1c466665d19
+command: cd /home/ubuntu/openai-math/lean && ( echo 1000 > /proc/self/oom_score_adj; ulimit -s unlimited; exec /usr/bin/time -v lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/B.LinearProgramming.nanoda-new.json ) > /home/ubuntu/out/B.LinearProgramming.nanoda-new.log 2>&1
+env: COMPARATOR_LANDRUN=/home/ubuntu/tools/bin/landrun COMPARATOR_LEAN4EXPORT=/home/ubuntu/tools/lean4export/.lake/build/bin/lean4export COMPARATOR_NANODA=/home/ubuntu/tools/nanoda-new/target/release/nanoda_bin LEAN_ABORT_ON_PANIC=1 PATH starts with /home/ubuntu/.elan/toolchains/leanprover--lean4---v4.34.1/bin
+nanoda_pid: 60321 nanoda_seconds: 261
+comparator_pid: 11817
+rc_of_time_wrapper: 143 (143 = we stopped the comparator after nanoda's verdict; 124 = outer timeout)
+verdict_okay_line: 0
+verdict_nanoda: crash: stack overflow in thread 'thread_0' (not a verdict)
+verdict_lean_kernel: not-reached
+error_before_or_after_kernels: none
+verdict_lines:
+  1931:thread 'thread_0' (61976) has overflowed its stack
+  1932:fatal runtime error: stack overflow, aborting
+  1933:nanoda kernel rejected the solution
+nanoda_output (log lines after 'Running nanoda kernel on solution', first 15):
+  Running nanoda kernel on solution
+  
+  thread 'thread_0' (61976) has overflowed its stack
+  fatal runtime error: stack overflow, aborting
+  nanoda kernel rejected the solution
+  Running Lean default kernel on solution.
+  Command exited with non-zero status 143
+  	Command being timed: "lake env stdbuf -oL /home/ubuntu/tools/comparator/.lake/build/bin/comparator /home/ubuntu/out/B.LinearProgramming.nanoda-new.json"
+  	User time (seconds): 8256.84
+  	System time (seconds): 1784.97
+  	Percent of CPU this job got: 824%
+  	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:17.84
+  	Average shared text size (kbytes): 0
+  	Average unshared data size (kbytes): 0
+  	Average stack size (kbytes): 0
+  	Average total size (kbytes): 0
+process_exit_status (pacct): lean4export pid=12295 ppid=11817 started=2026-12-02T14:26:38Z elapsed_s=10.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=10043392;iou-sqp-49147 pid=49147 ppid=11817 started=2026-12-02T14:39:26Z elapsed_s=85.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=11714560;nanoda_bin pid=60321 ppid=11817 started=2026-12-02T14:41:53Z elapsed_s=261.7 status=[killed by signal 6] raw_exitcode=6 vsize_at_exit_kb=1608704;comparator pid=11817 ppid=11537 started=2026-12-02T14:26:13Z elapsed_s=1209.1 status=[killed by signal 15] raw_exitcode=15 vsize_at_exit_kb=6643712;
+seconds_total: 1219
+max_rss_kb_whole_tree (GNU time, largest single process incl. builds): 8450132
+peak_rss_per_process (VmHWM sampled every 2 s):
+  lean4export pid=49147 peak_rss_kb=8450612
+  comparator pid=11817 peak_rss_kb=3029044
+  nanoda_bin pid=60321 peak_rss_kb=1343348
+  lean4export pid=12295 peak_rss_kb=7111740
+export: export_bytes=816728609 export_lines=15198743 export_sha256=bbe3d73060f4e9089dbef70e3b9f5ef0df53a7c636e22064fbf58e3d8504b7ff
+phases:
+  2026-12-02T14:26:05Z start
+  2026-12-02T14:26:15Z comparator pid 11817
+  2026-12-02T14:26:15Z Building ComparatorChallenges.LinearProgramming
+  2026-12-02T14:26:40Z lean4export pid 12295 started
+  2026-12-02T14:26:40Z Build completed successfully (#1)
+  2026-12-02T14:26:40Z Exporting
+  2026-12-02T14:26:52Z Building OAI.Optimization.LinearProgramming.Optimization
+  2026-12-02T14:39:26Z lean4export pid 49147 started
+  2026-12-02T14:39:26Z Build completed successfully (#2)
+  2026-12-02T14:41:54Z nanoda_bin pid 60321 started
+  2026-12-02T14:41:54Z export hard-linked from /tmp/tmp.XXTkDObw
+  2026-12-02T14:41:56Z Running nanoda kernel on solution
+  2026-12-02T14:46:15Z nanoda_bin pid 60321 gone
+  2026-12-02T14:46:17Z nanoda kernel rejected the solution
+  2026-12-02T14:46:17Z Running Lean default kernel on solution.
+  2026-12-02T14:46:22Z stopped the comparator 5 s after nanoda's verdict line (rejected); its Lean-kernel step is not waited for
+  2026-12-02T14:46:24Z end rc=143

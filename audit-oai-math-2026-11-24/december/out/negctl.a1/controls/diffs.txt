@@ -1,0 +1,78 @@
+--- ComparatorChallenges/Hirsch.lean
++++ ComparatorChallenges/NegCtl/HirschStmtChallenge.lean
+@@ -1,3 +1,5 @@
++-- Negative control for the Papex audit (Job A, Dec 2026). Not part of openai/math.
++-- A2: copy of ComparatorChallenges/Hirsch.lean; theorem_1_2 now asks for facetCount = d + excess + 1.
+ import Mathlib.Analysis.Convex.Extreme
+ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+ import Mathlib.Analysis.Normed.Module.FiniteDimension
+@@ -154,7 +156,7 @@
+   ∀ a b : ℝ, 0 < a → 0 < b → ∃ c delta : ℝ, 0 < c ∧ 0 < delta ∧
+     ∃ threshold : ℕ, ∀ d excess : ℕ, threshold ≤ min d excess →
+       ∃ poly : Polytope, Simple poly.body ∧ (graph poly.body 1).Connected ∧
+-        poly.dimension = d ∧ poly.facetCount = d + excess ∧
++        poly.dimension = d ∧ poly.facetCount = d + excess + 1 ∧
+         ∃ first last : poly.V,
+           c * excess * min ((excess : ℝ) ^ a) ((d : ℝ) ^ b) ≤
+             poly.dist ⌊((min d excess : ℕ) : ℝ) ^ delta⌋₊ first last := by
+
+--- ComparatorChallenges/Hirsch.lean
++++ ComparatorChallenges/NegCtl/HirschDefChallenge.lean
+@@ -1,3 +1,5 @@
++-- Negative control for the Papex audit (Job A, Dec 2026). Not part of openai/math.
++-- A2b: copy of ComparatorChallenges/Hirsch.lean; the body of `Subpolynomial` uses < instead of <=.
+ import Mathlib.Analysis.Convex.Extreme
+ import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+ import Mathlib.Analysis.Normed.Module.FiniteDimension
+@@ -96,7 +98,7 @@
+ end Polytope
+ 
+ def Subpolynomial (seq : ℕ → ℕ) : Prop :=
+-  ∀ eps : ℝ, 0 < eps → ∀ᶠ n : ℕ in atTop, (seq n : ℝ) ≤ (n : ℝ) ^ eps
++  ∀ eps : ℝ, 0 < eps → ∀ᶠ n : ℕ in atTop, (seq n : ℝ) < (n : ℝ) ^ eps
+ 
+ def Superpolynomial (seq : ℕ → ℕ) : Prop :=
+   ∀ exponent : ℝ, ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ exponent ≤ (seq n : ℝ)
+
+--- OAI/Geometry/Hirsch/Main.lean
++++ ComparatorChallenges/NegCtl/HirschAxiomSol.lean
+@@ -1,3 +1,5 @@
++-- Negative control for the Papex audit (Job A, Dec 2026). Not part of openai/math.
++-- A3: copy of OAI/Geometry/Hirsch/Main.lean; theorem_1_2 is proved from `axiom negCtlExtra : False`.
+ import OAI.Geometry.Hirsch.Potential
+ import Mathlib.Combinatorics.SimpleGraph.Diam
+ 
+@@ -17,6 +19,8 @@
+ open Filter
+ 
+ namespace OAI.Geometry.Hirsch
++
++axiom negCtlExtra : False
+ 
+ /-- The numerical layers used to drive the clock construction. -/
+ theorem Layer.numericalLayers : Layer.NumericalLayers :=
+@@ -115,6 +119,6 @@
+         poly.dimension = d ∧ poly.facetCount = d + excess ∧
+         ∃ first last : poly.V,
+           c * excess * min ((excess : ℝ) ^ a) ((d : ℝ) ^ b) ≤
+-            poly.dist ⌊((min d excess : ℕ) : ℝ) ^ delta⌋₊ first last := excess_of_cap capped
++            poly.dist ⌊((min d excess : ℕ) : ℝ) ^ delta⌋₊ first last := negCtlExtra.elim
+ 
+ end OAI.Geometry.Hirsch
+
+--- OAI/Geometry/Hirsch/Main.lean
++++ ComparatorChallenges/NegCtl/HirschSorrySol.lean
+@@ -1,3 +1,5 @@
++-- Negative control for the Papex audit (Job A, Dec 2026). Not part of openai/math.
++-- A4: copy of OAI/Geometry/Hirsch/Main.lean; the proof of theorem_1_2 is replaced by `sorry`.
+ import OAI.Geometry.Hirsch.Potential
+ import Mathlib.Combinatorics.SimpleGraph.Diam
+ 
+@@ -115,6 +117,6 @@
+         poly.dimension = d ∧ poly.facetCount = d + excess ∧
+         ∃ first last : poly.V,
+           c * excess * min ((excess : ℝ) ^ a) ((d : ℝ) ^ b) ≤
+-            poly.dist ⌊((min d excess : ℕ) : ℝ) ^ delta⌋₊ first last := excess_of_cap capped
++            poly.dist ⌊((min d excess : ℕ) : ℝ) ^ delta⌋₊ first last := by sorry
+ 
+ end OAI.Geometry.Hirsch
