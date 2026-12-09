@@ -40,6 +40,7 @@ t261206b/           6 December 2026: nine claims run by the automatic trigger; s
 tr261207/           7 December 2026: one claim run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 t261207c/           7 December 2026: seven claims run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 t261208b/           8 December 2026: four claims run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
+tr261209/           9 December 2026: one claim run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 readings/bressan/   an AI-assisted reading of that repository's Lean statements against the papers; a reading, not a measurement
 ```
 
