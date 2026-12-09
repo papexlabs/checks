@@ -20,14 +20,16 @@ that makes the statement empty, or a difference between two records of the same 
 nothing beyond the one attempt.
 
 Nothing here is a review. No proof was checked step by step. Parts of the proofs were read, only to
-take out the fixed numbers they rest on (section 1) and to see which axioms they use (section 4).
+take out the fixed numbers they rest on and how the counterexample is picked (section 1) and to see
+which axioms they use (section 4).
 
 "Decided by" says who gave the answer: a program of ours, the Lean kernel, or a reading (an AI-assisted
 comparison of two texts, which a person can repeat). The programs and the Lean check files were written
 with an AI model (Claude) and run by Papex Labs. Before publication a second AI pass (same model family) read
 this table against the programs and their output, twice; the text was revised after it.
 
-25 attempts: 13 Held, 0 Broke, 12 Could not run.
+25 attempts: 13 Held, 0 Broke, 12 Could not run. Six rows of section 1 apply to both Erdős 488 claims;
+counted once for each claim they apply to, that is 31: 16 Held, 0 Broke, 15 Could not run.
 
 ## Files
 
@@ -74,7 +76,7 @@ Repository `Dominik-O22/erdos424-density` @ `321ae16d5b54`.
 | Attempt | Result | Decided by | What happened |
 | --- | --- | --- | --- |
 | Definition against OEIS | Held | program (`erdos-424/hof.c`) | A C program written from the Lean definition (start with 2 and 3; with a ≠ b in the set, ab − 1 is in the set) gives all 10,000 terms of OEIS A005244's table (last term 27,939). No Lean was run for this row. A definition of a different set would have shown here. |
-| Palomar's entry | Held | program (sha256) | Palomar entry PALOMAR-2026-12-05-000051 v1 is on commit `880d923`, our re-run on `321ae16`. The `Challenge.lean` of the two commits is byte-identical (sha256 `b48882ab…`, the value Palomar records), so both records are about the same statement. Palomar's own automated review: outcome "neutral", no warnings; its text is not public (hash only). |
+| Palomar's entry | Held | program (sha256) | Palomar entry PALOMAR-2026-12-05-000051 v1 is on commit `880d923`, three commits after `321ae16`, the commit of our re-run. The `Challenge.lean` of the two commits is byte-identical (sha256 `b48882ab…`, the value Palomar records), so both records are about the same statement. Palomar's own automated review: outcome "neutral", no warnings; its text is not public (hash only). |
 | No member is 1 mod 3 | Could not run | program (`erdos-424/hof2.c`) | Carried out, no power. 11,008,672,164 members up to 2·10^10; none is congruent to 1 modulo 3. That follows from a two-line induction (0·x − 1 ≡ 2 and 2·2 − 1 ≡ 0 modulo 3), which the claim's own file states, so the count tests our program and not the claim. |
 | Density trend | Could not run | program (`erdos-424/hof2.c`) | Carried out, no power. The proportion of members is 0.5190, 0.5353, 0.5474 below 10^8, 10^9, 10^10 and 0.5504 at 2·10^10. A count up to any finite bound cannot contradict a statement about a limit. The gap to 2/3 times log10(N) is 1.200, 1.181, 1.183, 1.193 at 10^7…10^10, which is what a gap shrinking like 1/log N would give; that is a fit, not evidence for the value 2/3. |
 
@@ -120,6 +122,7 @@ Repository `physical-superintelligence/aaronson-ambainis` @ `2a6ceaef872a` (only
 ## What this pilot did not look at
 
 - Whether any proof is right beyond what the kernel says. No proof was checked step by step.
-- The written papers of the claims, and whether they match the Lean code.
+- Whether the written papers of the claims match the Lean code. Of those papers only the DEST paper's
+  sentence on Axiom 2.8 was looked at (section 4).
 - 424's value 2/3 and the "finite below the radius" half of the two-disk claim: no computation here can reach them.
 - Holmes's 2005 paper (see 4).
