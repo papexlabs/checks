@@ -1,0 +1,93 @@
+# step 3 build started 2026-12-05T20:35:42Z as jb3ad2a68x81fef005a4 in /home/jb3ad2a68x81fef005a4/repo
+# command: lake build
+Running as unit: chk1-b3ad2a68-a1-03-build.service
+✔ [3096/3134] Built EFX.Core (1.4s)
+✔ [3097/3134] Built EFX.Parameters (1.6s)
+✔ [3098/3134] Built EFX.Routing (1.0s)
+✔ [3099/3134] Built EFX.MatchingPaths (2.0s)
+✔ [3100/3134] Built EFX.Source (1.1s)
+✔ [3101/3134] Built EFX.InitialData (1.5s)
+✔ [3102/3134] Built EFX.Boundary (1.9s)
+✔ [3103/3134] Built EFX.AugmentingPaths (2.3s)
+✔ [3104/3134] Built EFX.Support (2.5s)
+✔ [3105/3134] Built EFX.ExchangeSeedData (1.3s)
+✔ [3106/3134] Built EFX.CompletionState (1.9s)
+✔ [3107/3134] Built EFX.CompressedPrices (2.8s)
+✔ [3108/3134] Built EFX.Deletion (3.4s)
+✔ [3109/3134] Built EFX.CompletionInit (1.8s)
+✔ [3110/3134] Built EFX.Matching (1.9s)
+✔ [3111/3134] Built EFX.CompletionMoves (3.6s)
+✔ [3112/3134] Built EFX.FirstPass (4.1s)
+✔ [3113/3134] Built EFX.GreedyDeletion (2.6s)
+✔ [3114/3134] Built EFX.CompletionTransfer (3.1s)
+✔ [3115/3134] Built EFX.ExchangeOwnership (3.0s)
+✔ [3116/3134] Built EFX.SecondPass (3.8s)
+✔ [3117/3134] Built EFX.ExchangeEstimates (11s)
+✔ [3118/3134] Built EFX.Runtime (3.1s)
+✔ [3119/3134] Built EFX.InitialAllocation (2.4s)
+✔ [3120/3134] Built EFX.Estimates (1.7s)
+✔ [3121/3134] Built EFX.Completion (2.8s)
+✔ [3122/3134] Built EFX.OperationCount (3.1s)
+✔ [3123/3134] Built EFX.ExchangeSeedState (2.9s)
+✔ [3124/3134] Built EFX.ExchangeSeedStep (3.3s)
+✔ [3125/3134] Built EFX.ExchangeSeedMoves (2.8s)
+✔ [3126/3134] Built EFX.ExchangeSeedHistorical (2.9s)
+✔ [3127/3134] Built EFX.ExchangeSeed (2.5s)
+✔ [3128/3134] Built EFX.Theorem (2.3s)
+✔ [3129/3134] Built EFX.Finite (2.4s)
+✔ [3130/3134] Built EFX.AlgorithmCost (3.3s)
+✔ [3131/3134] Built EFX (2.1s)
+ℹ [3133/3134] Built Audit (12s)
+info: Audit.lean:18:0: EFX.exists_cubicEFX_with_run {n m : ℕ} (V : EFX.Profile n m) (hn : 0 < n) (hm : n < m)
+  (nonneg : ∀ (i : Fin n) (g : Fin m), 0 ≤ V i g) (b : Fin n ↪ Fin m) (support : ∀ (i : Fin n), 0 < V i (b i)) :
+  ∃ X, EFX.ApproxEFX EFX.cubicFactor V (EFX.bundle X) ∧ Nonempty (EFX.CoreRun V X)
+info: Audit.lean:19:0: EFX.CoreRun.total_operation_bound [p : EFX.Parameters] {n m N M : ℕ} {V : EFX.Profile n m} {X : EFX.Allocation n m}
+  (c : EFX.CoreRun V X) (hn : 0 < n) (hm : n ≤ m) (agentBound : n ≤ N) (goodBound : m ≤ M)
+  (stages : List (Fin n → Option (Fin m))) (incomplete : ∀ F ∈ stages, EFX.AugmentingPaths.matchedCount F < n)
+  (advance : List.Pairwise (fun F H => EFX.AugmentingPaths.matchedCount F < EFX.AugmentingPaths.matchedCount H) stages)
+  (low high exceptions : List (Fin n)) (first : low.Nodup) (second : high.Nodup) (third : exceptions.Nodup)
+  (supportCost supportFactor unitCost graphPasses : ℕ) (support : supportCost ≤ supportFactor * N * M ^ 2) :
+  ∃ cost,
+    EFX.Completion.CountedRun c.data graphPasses c.first c.steps c.last cost ∧
+      supportCost +
+          unitCost *
+            (EFX.preprocessingVisits m stages.length (EFX.AugmentingPaths.augmentationScans V stages) low high
+                exceptions +
+              cost) ≤
+        (supportFactor + unitCost * (33 + 8 * (8 + 2 * graphPasses))) * N ^ 4 * M ^ 2
+info: Audit.lean:20:0: EFX.CoreRun.operation_bound [p : EFX.Parameters] {n m : ℕ} {V : EFX.Profile n m} {X : EFX.Allocation n m}
+  (c : EFX.CoreRun V X) (hn : 0 < n) (hm : n ≤ m) (graphPasses : ℕ) :
+  ∃ cost,
+    EFX.Completion.CountedRun c.data graphPasses c.first c.steps c.last cost ∧
+      cost ≤ 8 * (8 + 2 * graphPasses) * n ^ 4 * m ^ 2
+info: Audit.lean:21:0: EFX.exists_parametricEFX_from_support_matching (p : EFX.Parameters) (repair : EFX.ExchangeSeedHypotheses p) {n m : ℕ}
+  (V : EFX.Profile n m) (hn : 0 < n) (hm : n < m) (hV : ∀ (i : Fin n) (g : Fin m), 0 ≤ V i g) (matched : Finset (Fin n))
+  (F : { x // x ∈ matched } ↪ Fin m) (positive : ∀ (j : { x // x ∈ matched }), 0 < V (↑j) (F j))
+  (noAugment : ∀ (i : Fin n), EFX.Support.Reached V matched F i → ∀ (g : Fin m), 0 < V i g → ∃ j, F j = g) :
+  ∃ X, EFX.RateEFX p.r V X
+info: Audit.lean:22:0: 'EFX.CoreRun.total_operation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: EFX.exists_parametricEFX_finite.{u_1, u_2} (p : EFX.Parameters) (repair : EFX.ExchangeSeedHypotheses p) {I : Type u_1}
+  {G : Type u_2} [Fintype I] [Nonempty I] [Fintype G] (v : I → G → ℝ) (nonneg : ∀ (i : I) (g : G), 0 ≤ v i g) :
+  ∃ B, (∀ (g : G), ∃! i, g ∈ B i) ∧ ∀ (i j : I), ∀ h ∈ B j, 1 / p.r * ∑ g ∈ (B j).erase h, v i g ≤ ∑ g ∈ B i, v i g
+info: Audit.lean:24:0: EFX.exists_cubicRootEFX_finite.{u_1, u_2} {I : Type u_1} {G : Type u_2} [Fintype I] [Nonempty I] [Fintype G] (α : ℝ)
+  (root : 2 * α ^ 3 - 2 * α ^ 2 + 2 * α - 1 = 0) (v : I → G → ℝ) (nonneg : ∀ (i : I) (g : G), 0 ≤ v i g) :
+  ∃ B, (∀ (g : G), ∃! i, g ∈ B i) ∧ ∀ (i j : I), ∀ h ∈ B j, α * ∑ g ∈ (B j).erase h, v i g ≤ ∑ g ∈ B i, v i g
+info: Audit.lean:25:0: EFX.exists_twentyThirtyFirstsEFX_finite.{u_1, u_2} {I : Type u_1} {G : Type u_2} [Fintype I] [Nonempty I] [Fintype G]
+  (v : I → G → ℝ) (nonneg : ∀ (i : I) (g : G), 0 ≤ v i g) :
+  ∃ B, (∀ (g : G), ∃! i, g ∈ B i) ∧ ∀ (i j : I), ∀ h ∈ B j, 20 / 31 * ∑ g ∈ (B j).erase h, v i g ≤ ∑ g ∈ B i, v i g
+info: Audit.lean:26:0: 'EFX.exists_cubicEFX_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27:0: 'EFX.exists_cubicRootEFX_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:28:0: 'EFX.exists_twentyThirtyFirstsEFX_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:29:0: 'EFX.cubicFactor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:30:0: 'EFX.cubicFactor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:31:0: 'EFX.tribonacci_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:65:0: The cubic theorem, bounded completion, support reduction, price computation and scan counts passed the dependency audit.
+info: Audit.lean:65:0: Inspected 1022 project declarations, including 600 theorems. Transitive axioms: [propext, Classical.choice, Quot.sound].
+info: Audit.lean:65:0: The kernel replayed all 1022 project declarations.
+Build completed successfully (3134 jobs).
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 49.938s
+CPU time consumed: 2min 15.855s
+Memory peak: 5.6M
+Memory swap peak: 0B

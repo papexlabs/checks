@@ -1,0 +1,55 @@
+# step 5 repo-cmd-0 started 2026-12-05T20:36:33Z as jb3ad2a68x81fef005a4 in /home/jb3ad2a68x81fef005a4/repo
+# command: lake env lean --trust=0 -DwarningAsError=true Audit.lean
+Running as unit: chk1-b3ad2a68-a1-05-repo-cmd-0.service
+EFX.exists_cubicEFX_with_run {n m : ℕ} (V : EFX.Profile n m) (hn : 0 < n) (hm : n < m)
+  (nonneg : ∀ (i : Fin n) (g : Fin m), 0 ≤ V i g) (b : Fin n ↪ Fin m) (support : ∀ (i : Fin n), 0 < V i (b i)) :
+  ∃ X, EFX.ApproxEFX EFX.cubicFactor V (EFX.bundle X) ∧ Nonempty (EFX.CoreRun V X)
+EFX.CoreRun.total_operation_bound [p : EFX.Parameters] {n m N M : ℕ} {V : EFX.Profile n m} {X : EFX.Allocation n m}
+  (c : EFX.CoreRun V X) (hn : 0 < n) (hm : n ≤ m) (agentBound : n ≤ N) (goodBound : m ≤ M)
+  (stages : List (Fin n → Option (Fin m))) (incomplete : ∀ F ∈ stages, EFX.AugmentingPaths.matchedCount F < n)
+  (advance : List.Pairwise (fun F H => EFX.AugmentingPaths.matchedCount F < EFX.AugmentingPaths.matchedCount H) stages)
+  (low high exceptions : List (Fin n)) (first : low.Nodup) (second : high.Nodup) (third : exceptions.Nodup)
+  (supportCost supportFactor unitCost graphPasses : ℕ) (support : supportCost ≤ supportFactor * N * M ^ 2) :
+  ∃ cost,
+    EFX.Completion.CountedRun c.data graphPasses c.first c.steps c.last cost ∧
+      supportCost +
+          unitCost *
+            (EFX.preprocessingVisits m stages.length (EFX.AugmentingPaths.augmentationScans V stages) low high
+                exceptions +
+              cost) ≤
+        (supportFactor + unitCost * (33 + 8 * (8 + 2 * graphPasses))) * N ^ 4 * M ^ 2
+EFX.CoreRun.operation_bound [p : EFX.Parameters] {n m : ℕ} {V : EFX.Profile n m} {X : EFX.Allocation n m}
+  (c : EFX.CoreRun V X) (hn : 0 < n) (hm : n ≤ m) (graphPasses : ℕ) :
+  ∃ cost,
+    EFX.Completion.CountedRun c.data graphPasses c.first c.steps c.last cost ∧
+      cost ≤ 8 * (8 + 2 * graphPasses) * n ^ 4 * m ^ 2
+EFX.exists_parametricEFX_from_support_matching (p : EFX.Parameters) (repair : EFX.ExchangeSeedHypotheses p) {n m : ℕ}
+  (V : EFX.Profile n m) (hn : 0 < n) (hm : n < m) (hV : ∀ (i : Fin n) (g : Fin m), 0 ≤ V i g) (matched : Finset (Fin n))
+  (F : { x // x ∈ matched } ↪ Fin m) (positive : ∀ (j : { x // x ∈ matched }), 0 < V (↑j) (F j))
+  (noAugment : ∀ (i : Fin n), EFX.Support.Reached V matched F i → ∀ (g : Fin m), 0 < V i g → ∃ j, F j = g) :
+  ∃ X, EFX.RateEFX p.r V X
+'EFX.CoreRun.total_operation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EFX.exists_parametricEFX_finite.{u_1, u_2} (p : EFX.Parameters) (repair : EFX.ExchangeSeedHypotheses p) {I : Type u_1}
+  {G : Type u_2} [Fintype I] [Nonempty I] [Fintype G] (v : I → G → ℝ) (nonneg : ∀ (i : I) (g : G), 0 ≤ v i g) :
+  ∃ B, (∀ (g : G), ∃! i, g ∈ B i) ∧ ∀ (i j : I), ∀ h ∈ B j, 1 / p.r * ∑ g ∈ (B j).erase h, v i g ≤ ∑ g ∈ B i, v i g
+EFX.exists_cubicRootEFX_finite.{u_1, u_2} {I : Type u_1} {G : Type u_2} [Fintype I] [Nonempty I] [Fintype G] (α : ℝ)
+  (root : 2 * α ^ 3 - 2 * α ^ 2 + 2 * α - 1 = 0) (v : I → G → ℝ) (nonneg : ∀ (i : I) (g : G), 0 ≤ v i g) :
+  ∃ B, (∀ (g : G), ∃! i, g ∈ B i) ∧ ∀ (i j : I), ∀ h ∈ B j, α * ∑ g ∈ (B j).erase h, v i g ≤ ∑ g ∈ B i, v i g
+EFX.exists_twentyThirtyFirstsEFX_finite.{u_1, u_2} {I : Type u_1} {G : Type u_2} [Fintype I] [Nonempty I] [Fintype G]
+  (v : I → G → ℝ) (nonneg : ∀ (i : I) (g : G), 0 ≤ v i g) :
+  ∃ B, (∀ (g : G), ∃! i, g ∈ B i) ∧ ∀ (i j : I), ∀ h ∈ B j, 20 / 31 * ∑ g ∈ (B j).erase h, v i g ≤ ∑ g ∈ B i, v i g
+'EFX.exists_cubicEFX_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFX.exists_cubicRootEFX_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFX.exists_twentyThirtyFirstsEFX_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFX.cubicFactor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFX.cubicFactor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFX.tribonacci_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+The cubic theorem, bounded completion, support reduction, price computation and scan counts passed the dependency audit.
+Inspected 1022 project declarations, including 600 theorems. Transitive axioms: [propext, Classical.choice, Quot.sound].
+The kernel replayed all 1022 project declarations.
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 13.334s
+CPU time consumed: 13.542s
+Memory peak: 5.6M
+Memory swap peak: 0B
