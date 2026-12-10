@@ -255,7 +255,7 @@ below, U is the part after `¬`. Upstream also has `erdos_180.variants.counterex
 
 | Attempt | Result | Decided by | What happened |
 | --- | --- | --- | --- |
-| Our records against upstream's link | Held | program (`upstream-history.sh`) for upstream and the repository; our records' pin read from our own records (`formalPin` `94bc0feb…`, read 2026-12-09) | Our three records pin commit `94bc0feb6a9f`; upstream's `formal_proof` links pin the same commit; it is the repository's only commit and still its `main`. GitHub gives the repository's creation time as 2026-08-05 21:07 UTC, a day after PR #4715 had pinned this commit (08-04), so the repository was re-created or moved in between; a different commit under the same name would have shown here, and the commit is the same. Our records' "formal proof" link points to `blob/main`, not to the commit. |
+| Our records against upstream's link | Held | program (`upstream-history.sh`) for upstream and the repository; our records' pin read from our own records (`formalPin` `94bc0feb…`, read 2026-12-09) | Our three records pin commit `94bc0feb6a9f`; upstream's `formal_proof` links pin the same commit; it is the repository's only commit and still its `main`. GitHub gives the repository's creation time as 2026-08-05 21:07 UTC, a day after PR #4715 had pinned this commit (08-04), so the repository was re-created or moved in between; a different commit under the same name would have shown here, and the commit is the same. Our records' "formal proof" link pointed to `blob/main`, not to the commit, when the attempt ran; the three links were pinned to the commit on 2026-12-10. |
 
 ## What this round did not look at
 
