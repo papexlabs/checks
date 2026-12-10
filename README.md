@@ -53,6 +53,7 @@ t261209i/           9 December 2026: one claim run by the automatic trigger; sam
 audit-oai-math-2026-11-24/  re-run of the nine openai/math Lean checks of 23–24 November 2026 with Comparator, the Lean kernel and nanoda (runs 25 November to 3 December 2026); start at its INDEX.md
 readings/bressan/   an AI-assisted reading of that repository's Lean statements against the papers; a reading, not a measurement
 break-2026-12-09/   9 December 2026: a pilot of cheap attempts to break six listed claims (statement against its source, recomputation outside Lean, edge cases); programs, their output and a table; not a re-run and not a review
+break-2026-12-10/   10 December 2026: round two of the break attempts, on seven listed claims on Erdős problems (statement against formal-conjectures and the problem's wording, definitions and edge cases in the Lean kernel, records against each other); programs, their output and a table; not a re-run and not a review
 ```
 
 Batch 1b's notes file is not published yet; its summary and records are. Where both batches hold a claim, the page links to the later one. In batch 1 the summary and notes with `-v2` in the name are the corrected reading; the files without it are kept as originally written.

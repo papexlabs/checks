@@ -1,0 +1,69 @@
+ten-proofs pinned: 94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6 2026-08-02T00:22:31Z
+ten-proofs main today: 94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6
+formal-conjectures main used: 39ed548739e245ee8ac460a2ae0298a0efebd1fa
+== history of FormalConjectures/ErdosProblems/183.lean
+d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af 2026-10-29T17:12:38Z feat: add linter to enforce Palomar submissions (#7631)
+6fbb54f24ccc2e64dcfaffc28c58950e377110d2 2026-09-18T14:37:39Z chore: modulize FormalConjectures/ (#4688)
+5e96abdea75319cf391f03a129488b0a7498c4dd 2026-08-07T07:14:35Z ErdosProblems: add 146, 180, 183 with openai/ten-proofs formal_proof links (#4715)
+== history of FormalConjectures/ErdosProblems/146.lean
+d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af 2026-10-29T17:12:38Z feat: add linter to enforce Palomar submissions (#7631)
+7db2ea3b91bfbd0ab620215163e6c488bbb916d5 2026-10-14T11:54:29Z chore: remove prop valued `answer(...)`s (#6762)
+75a6d3d52d0b87e78317f2fcc37319d807779030 2026-10-14T09:23:28Z  chore: tag every yes-or-no question with the question attribute  (#6740)
+6fbb54f24ccc2e64dcfaffc28c58950e377110d2 2026-09-18T14:37:39Z chore: modulize FormalConjectures/ (#4688)
+b82b08faa9006484021c12005ab41287fb2ffb69 2026-09-09T16:54:25Z feat(ErdosProblems): Define Ramsey defintions and add all problems associated with those definitions (#5330)
+5e96abdea75319cf391f03a129488b0a7498c4dd 2026-08-07T07:14:35Z ErdosProblems: add 146, 180, 183 with openai/ten-proofs formal_proof links (#4715)
+== history of FormalConjectures/ErdosProblems/180.lean
+d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af 2026-10-29T17:12:38Z feat: add linter to enforce Palomar submissions (#7631)
+7db2ea3b91bfbd0ab620215163e6c488bbb916d5 2026-10-14T11:54:29Z chore: remove prop valued `answer(...)`s (#6762)
+75a6d3d52d0b87e78317f2fcc37319d807779030 2026-10-14T09:23:28Z  chore: tag every yes-or-no question with the question attribute  (#6740)
+6fbb54f24ccc2e64dcfaffc28c58950e377110d2 2026-09-18T14:37:39Z chore: modulize FormalConjectures/ (#4688)
+5e96abdea75319cf391f03a129488b0a7498c4dd 2026-08-07T07:14:35Z ErdosProblems: add 146, 180, 183 with openai/ten-proofs formal_proof links (#4715)
+== pull request 4715 (added all three files)
+merged 2026-08-07T07:14:36Z
+ErdosProblems: add 146, 180, 183 with openai/ten-proofs formal_proof links
+fixes #382, fixes #407 fixes #409 
+
+Adds statements and `formal_proof` links for three Erdős problems resolved in [openai/ten-proofs](https://github.com/openai/ten-proofs), pinned to `94bc0fe`. Not my work.
+
+| Problem | What the proof gives |
+|--:|---|
+| 146 | a connected bipartite 2-degenerate `H` with `ex(n;H) ≥ c·n^(3/2+ε)`, so the conjectured `ex(n;H) ≪ n^(2-1/r)` fails at `r = 2` |
+| 180 | a family with no single member controlling its extremal number, so the Erdős–Simonovits compactness conjecture is false |
+| 183 | `R(3;k)^(1/k) → ∞`, plus an explicit superexponential lower bound |
+
+FC had no file for any of the three, so the statements are new rather than links onto existing ones.
+
+## Why these three
+
+`problems.yaml` upstream already records `formal_status: Lean` for 146, 180 and 183, each pointing at this exact commit, with `formalized: no`. So these are gaps erdosproblems has flagged and already accepted the formalization for.
+
+The repo is Apache-2.0, its `formalization.yaml` reports `sorry_count: 0` with axioms exactly `[propext, Classical.choice, Quot.sound]`, and it ships with a paper.
+
+ten-proofs contains twelve results in total; the other nine are not Erdős problems and would need FC statements in areas the repo does not currently cover (sphere packing, metric codes, sofic groups, Connes rigidity, Ehrhart, quantum parallel repetition, closest-vector hardness, permanent lower bounds). Those want domain review rather than transcription, so they are left out here.
+
+## Statements
+
+Each FC statement mirrors the linked theorem's own definitions, so the correspondence is an
+unfolding rather than an argument.
+
+- **183** — `TriangleFree` and `ForcesMonochromaticTriangle` are stated over Mathlib's
+  `TopEdgeLabeling`, as the proof does, and `multicolourTriangleRamsey` is the same `sInf`. The
+  headline is the divergence; `erdos_183.variants.explicit_lower_bound` carries the explicit bound.
+- **146** — `IsDegenerate` and `neighborsWithin` match the proof's, and the headline uses the same
+  `IsBigO` phrasing over `SimpleGraph (Fin q)`. Headline is `answer(False)`; the 2-degenerate
+  counterexample is the linked variant.
+- **180** — `FiniteGraph`, `FamilyFree`, `familyExtremal`, `IsCyclicFamily` and `IsCompactFamily`
+  all mirror the proof's, and the headline is its `CompactnessConjectureStatement`. Headline is
+  `answer(False)`; the counterexample is the linked variant.
+
+An earlier version of this PR wrote the statements independently and got 180 wrong: the family was
+`Finset (SimpleGraph (Fin q))`, which forces every member onto a common vertex count, where the
+problem is about a finite set of finite graphs of any orders. It also dropped the `IsCyclicFamily`
+hypothesis. Both are fixed.
+
+## What I have not done
+
+I have not rebuilt the proofs. They pin Lean 4.32 against their own Mathlib, so the `sorry_count: 0`
+and axiom claims are from the repo's own `formalization.yaml` and its CI rather than something
+rerun here.
+

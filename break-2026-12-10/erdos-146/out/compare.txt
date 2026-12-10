@@ -1,0 +1,15 @@
+renamings applied to upstream text: [('H.IsDegenerater', 'IsDegeneraterH'), ('IsBigOatTop', 'IsBigOFilter.atTop'), ('(extremalNumbernH', '(SimpleGraph.extremalNumbernH')]
+upstream erdos_146  f68f69314c77 166
+1 main: claim not_erdos_146 (definition unfolded) == upstream erdos_146: equal = False
+   insert: upstream '' | claim '('
+   insert: upstream '' | claim ':ℕ)'
+   -> the one difference above, if any, is the exponent constant: `(2:ℝ)` upstream, `((2:ℕ):ℝ)` claim; the kernel file decides whether they are the same real number
+1b same after reading `((2:ℕ):ℝ)` as `(2:ℝ)`: equal = True
+   upstream util IsDegenerate: IsDegenerate{V:Type*}(H:SimpleGraphV)(r:ℕ):Prop:=∀s:FinsetV,s.Nonempty→∃v∈s,(neighborsWithinHsv).card≤r
+   claim IsDegenerate        : IsDegenerate{V:Type*}(r:ℕ)(G:SimpleGraphV):Prop:=∀s:FinsetV,s.Nonempty→∃v∈s,(neighborsWithinGsv).card≤r
+2 def IsDegenerate, after upstream (H r) -> claim (r G) and H -> G: equal = True
+   upstream util neighborsWithin: neighborsWithin{V:Type*}(H:SimpleGraphV)(s:FinsetV)(v:V):FinsetV:=s.filter(H.Adjv) (preceded by `open scoped Classical in`)
+   claim neighborsWithin        : neighborsWithin{V:Type*}(G:SimpleGraphV)(s:FinsetV)(v:V):FinsetV:=s.filter(G.Adjv) (body is `by classical; exact ...`)
+3 def neighborsWithin, after H -> G: equal = True
+   claim variant has one extra conjunct: (∀coloring:H.Coloring(Fin2),∀side:Fin2,2<(Finset.univ.filter(funvertex:Finq=>coloringvertex=side)).sup(funvertex=>H.degreevertex))∧
+4 variant: claim twoDegenerateExtremalCounterexample minus that conjunct == upstream variant: equal = True

@@ -1,0 +1,14 @@
+upstream erdos_583: {V:Type*}[FintypeV](G:SimpleGraphV)(hG:G.Connected):∃D:FinsetG.Subgraph,(∀H∈D,IsPathSubgraphH)∧IsDecompositionGD∧D.card≤⌈(Fintype.cardV:ℚ)/2⌉₊
+claim prescribed_endpoint: (G:SimpleGraphV)[DecidableRelG.Adj](hx:V)(hconn:G.Connected)(hhne:h≠x)(hhpos:0<G.degreeh)(hhEven:Even(G.degreeh))(hxEven:Even(G.degreex))(hcap:∀a,Even(G.degreea)→a≠h→a≠x→eDegreeGa≤3):∃D:DecompositionG,D.size≤(Fintype.cardV+1)/2∧2≤D.endpointCounth
+claim ceiling_bound: (G:SimpleGraphV)[DecidableRelG.Adj](hconn:G.Connected)(hcount:(Finset.univ.filter(funv:V=>Even(G.degreev)∧3<eDegreeGv)).card≤2):HasPathBudgetG((Fintype.cardV+1)/2)
+claim simultaneous_floor_add_one: (hconn:G.Connected)(hx:V)(hne:h≠x)(hh:Even(G.degreeh))(hx:Even(G.degreex))(hcap:∀v,Even(G.degreev)→v≠h→v≠x→eDegreeGv≤3):∃D:DecompositionG,D.size≤Fintype.cardV/2+1∧2≤D.endpointCounth∧2≤D.endpointCountx
+claim odd_order_simultaneous: (m:ℕ)(horder:Fintype.cardV=2*m+1)(hconn:G.Connected)(hx:V)(hne:h≠x)(hh:Even(G.degreeh))(hx:Even(G.degreex))(hcap:∀v,Even(G.degreev)→v≠h→v≠x→eDegreeGv≤3):∃D:DecompositionG,D.size≤m+1∧2≤D.endpointCounth∧2≤D.endpointCountx
+differences, ceiling_bound against upstream:
+  hypothesis present in the claim, absent upstream: count of even vertices with more than three even neighbours ≤ 2 : True
+  budget: claim "(Fintype.card V + 1) / 2" (natural-number division) | upstream "⌈(Fintype.card V : ℚ) / 2⌉₊": True True
+  decomposition: claim "HasPathBudget G k" (own structure Decomposition: Fin size → NonemptyPath, every edge in exactly one path) | upstream "Finset G.Subgraph, each IsPathSubgraph, IsDecomposition": True True
+  extra instances in the claim: [DecidableEq V] (section variable), [DecidableRel G.Adj]: True
+Palomar entry commit: 5f4130a2e14b836cfaa86cad6ae59beb9768b9ea | theorems: ['Gallai.Submission.prescribed_endpoint', 'Gallai.Submission.ceiling_bound', 'Gallai.Submission.simultaneous_floor_add_one', 'Gallai.Submission.odd_order_simultaneous']
+Palomar challenge_sha256: 6af2ab713e7fa77346e3899cbc7bf1ac58f69014fae51c8a7a8caac4dd3f77f3 | ours: 6af2ab713e7fa77346e3899cbc7bf1ac58f69014fae51c8a7a8caac4dd3f77f3 | equal: True
+Palomar solution_sha256 : 393cbfca453fc367a9ba370daadee939b8b934215fd0546bd90d32b840647cf2 | ours: 393cbfca453fc367a9ba370daadee939b8b934215fd0546bd90d32b840647cf2 | equal: True
+Palomar review outcome: neutral | status: registered
