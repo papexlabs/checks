@@ -6,6 +6,102 @@ Runner: `runner/box/job.py`, version "tr4 2026-12-04 (tr3 + group plans: the rep
 
 ## Claims
 
+### 10e89085 · NousResearch/math-and-science · commit 0cd09ee741e4
+
+- record: `results/10e89085.json` (the same record as `out/10e89085.a1/result.json`); logs: `out/10e89085.a1/steps/`
+- recipe lake-comparator, class A, toolchain leanprover/lean4:v4.35.0; job.py b9d543ff49bb
+- pass1 (`comparator.json`): config as shipped: nanoda accepts (nanoda kernel accepts the solution); Lean default accepts (Lean default kernel accepts the solution); binaries: leanexport 51fbcd9a90f1, nanoda_bin c240b74c152a, leanchecker 525f3825e509
+- pass2 (`comparator.json`, run as `tmp/pass2-0.json`): nanoda on, `lake comparator --solution-from-export` with the solution export pass 1 built: nanoda accepts (nanoda kernel accepts the solution); Lean default not_run; binaries: leanexport 51fbcd9a90f1, nanoda_bin-7aa1 f00ef172a095, leanchecker 525f3825e509
+- deviations (2, each once): the runner ran no `lake build` before `lake comparator`; pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- statement match / axiom check inferred from Comparator's order of work; the source each mode was read from: passes 1 and 2: source: Lake's src/lake/Lake/CLI/Check.lean at v4.35.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C1 (lake comparator of Lean 4.36.0): source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C2 (lake check of Lean 4.36.0): Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt; C3 (lake check of Lean 4.35.0): Lake's src/lake/Lake/CLI/Check.lean at v4.35.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt
+
+Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.35.0):
+
+- comparator.json: exports by leanexport of the project's toolchain: challenge SHA-256 7b4c408753760d02 (43485804 bytes, no pass-1 copy to compare); solution SHA-256 cd2657d8a9ab8b52 (133367805 bytes, byte-identical to pass 1's capture)
+- comparator.json: C1 (`lake comparator` of Lean 4.36.0 on those exports): statement match pass, axiom check pass; log `out/10e89085.a1/steps/07-cur-0-C1.log`
+- comparator.json: C2 (`lake check --paranoid` of Lean 4.36.0) printed `Uses axioms: propext, Quot.sound, Classical.choice`: the axioms referred to by any constant in the solution export (Lake Check/Axioms.lean usedAxioms), not only by the theorem; printed only after every kernel accepted. A list, not a check (see Controls). Log `out/10e89085.a1/steps/08-cur-0-C2.log`
+- comparator.json: C3 (`lake check --paranoid` of Lean 4.35.0) printed `Uses axioms: propext, Quot.sound, Classical.choice`: the axioms referred to by any constant in the solution export (Lake Check/Axioms.lean usedAxioms), not only by the theorem; printed only after every kernel accepted. A list, not a check (see Controls). Log `out/10e89085.a1/steps/09-cur-0-C3.log`
+
+| step | checker | build SHA-256 | from | answer | printed | declarations printed | other printed lines |
+|---|---|---|---|---|---|---|---|
+| C1 | Lean 4.36.0 kernel | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 toolchain | accepts | accepted | - | - |
+| C2 | Lean 4.36.0 paranoid kernel (leanchecker-paranoid) | 6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268 | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | lean4lean (Lean 4.36.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.36.0 bundle | accepts | accepted | 17670 | [anonymous]:thmDecl _private.Lemmas.SWShapeLayoutMetric.0.SWShapeGeom.cstep._proof_1_9: lean4lean took 1006; [anonymous]:thmDecl _private.Lemmas.SWShapeLayoutMetric.0.SWShapeGeom.tri._proof_1_7: lean4lean took 3254; [anonymous]:thmDecl _private.Lemmas.SWShapeLayoutMetric.0.SWShapeGeom.circleTriangle |
+| C2 | nanoda 4c544ed4 (Lean 4.36.0 bundle) | 836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | con-leche b46cb0e6 (Lean 4.36.0 bundle) | 693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98 | Lean 4.36.0 bundle | accepts | accepted | 17669 | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-leche: accepted 17669 declarations (--verified) |
+| C2 | con-ron cb54c9a4 (Lean 4.36.0 bundle) | 79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff | Lean 4.36.0 bundle | accepts | accepted | 17669 | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-ron: accepted 17669 declarations (--verified) |
+| C3 | Lean 4.35.0 paranoid kernel (leanchecker-paranoid) | 75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f | Lean 4.35.0 bundle | accepts | accepted | - | - |
+| C3 | lean4lean (Lean 4.35.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.35.0 bundle | accepts | accepted | 17670 | [anonymous]:thmDecl _private.Lemmas.SWShapeLayoutMetric.0.SWShapeGeom.tri._proof_1_7: lean4lean took 3185; [anonymous]:thmDecl _private.Lemmas.SWShapeLayoutMetric.0.SWShapeGeom.circleTriangle._proof_1_1: lean4lean took 2225; [anonymous]:thmDecl SWComb.steps._proof_1_8: lean4lean took 1330; [anonymou |
+| C3 | nanoda 3a240721 (Lean 4.35.0 bundle) | c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610 | Lean 4.35.0 bundle | accepts | accepted | - | - |
+| C3 | con-leche 67f04630 (Lean 4.35.0 bundle) | 1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f | Lean 4.35.0 bundle | accepts | accepted | 17673 | con-leche: accepted 17673 declarations (--verified) |
+| C3 | con-ron dd8d8218 (Lean 4.35.0 bundle) | dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8 | Lean 4.35.0 bundle | accepts | accepted | 17673 | con-ron: accepted 17673 declarations (--verified) |
+| C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
+| C3 | Lean 4.35.0 kernel (inside --paranoid) | 525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c | Lean 4.35.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
+
+### 26bc6395 · LucasAlves8Sp/Double-midset-conjecture-for-metric-continua · commit b675cf4ad398
+
+- record: `results/26bc6395.json` (the same record as `out/26bc6395.a1/result.json`); logs: `out/26bc6395.a1/steps/`
+- recipe lake-comparator, class A, toolchain leanprover/lean4:v4.35.0-rc2; job.py b9d543ff49bb
+- pass1 (`comparator.json`): config as shipped: nanoda accepts (nanoda kernel accepts the solution); Lean default accepts (Lean default kernel accepts the solution); binaries: leanexport c45b64c047a9, nanoda_bin 029631364274, leanchecker 56498ef44562
+- pass2 (`comparator.json`, run as `tmp/pass2-0.json`): nanoda on, `lake comparator --solution-from-export` with the solution export pass 1 built: nanoda accepts (nanoda kernel accepts the solution); Lean default not_run; binaries: leanexport c45b64c047a9, nanoda_bin-7aa1 f00ef172a095, leanchecker 56498ef44562
+- deviations (2, each once): the runner ran no `lake build` before `lake comparator`; pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- statement match / axiom check inferred from Comparator's order of work; the source each mode was read from: passes 1 and 2: source: Lake's src/lake/Lake/CLI/Check.lean at v4.35.0-rc2, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C1 (lake comparator of Lean 4.36.0): source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C2 (lake check of Lean 4.36.0): Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt; C3 (lake check of Lean 4.35.0-rc2): Lake's src/lake/Lake/CLI/Check.lean at v4.35.0-rc2: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt
+
+Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.35.0-rc2):
+
+- comparator.json: exports by leanexport of the project's toolchain: challenge SHA-256 d74b947f6ea2203e (52065273 bytes, no pass-1 copy to compare); solution SHA-256 3a4a405867f7dddc (154973117 bytes, byte-identical to pass 1's capture)
+- comparator.json: C1 (`lake comparator` of Lean 4.36.0 on those exports): statement match pass, axiom check pass; log `out/26bc6395.a1/steps/07-cur-0-C1.log`
+- comparator.json: C2 (`lake check --paranoid` of Lean 4.36.0) printed `Uses axioms: propext, Quot.sound, Classical.choice`: the axioms referred to by any constant in the solution export (Lake Check/Axioms.lean usedAxioms), not only by the theorem; printed only after every kernel accepted. A list, not a check (see Controls). Log `out/26bc6395.a1/steps/08-cur-0-C2.log`
+- comparator.json: C3 (`lake check --paranoid` of Lean 4.35.0-rc2) printed `Uses axioms: propext, Quot.sound, Classical.choice`: the axioms referred to by any constant in the solution export (Lake Check/Axioms.lean usedAxioms), not only by the theorem; printed only after every kernel accepted. A list, not a check (see Controls). Log `out/26bc6395.a1/steps/09-cur-0-C3.log`
+
+| step | checker | build SHA-256 | from | answer | printed | declarations printed | other printed lines |
+|---|---|---|---|---|---|---|---|
+| C1 | Lean 4.36.0 kernel | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 toolchain | accepts | accepted | - | - |
+| C2 | Lean 4.36.0 paranoid kernel (leanchecker-paranoid) | 6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268 | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | lean4lean (Lean 4.36.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.36.0 bundle | accepts | accepted | 25834 | checked 25834 declarations |
+| C2 | nanoda 4c544ed4 (Lean 4.36.0 bundle) | 836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | con-leche b46cb0e6 (Lean 4.36.0 bundle) | 693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98 | Lean 4.36.0 bundle | accepts | accepted | 25833 | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-leche: accepted 25833 declarations (--verified) |
+| C2 | con-ron cb54c9a4 (Lean 4.36.0 bundle) | 79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff | Lean 4.36.0 bundle | accepts | accepted | 25833 | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-ron: accepted 25833 declarations (--verified) |
+| C3 | Lean 4.35.0-rc2 paranoid kernel (leanchecker-paranoid) | e1e3163f5d25eb910e9c1bf2b05e18570d8a29b400035a2f8aa893e70cb44df4 | Lean 4.35.0-rc2 bundle | accepts | accepted | - | - |
+| C3 | lean4lean (Lean 4.35.0-rc2 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.35.0-rc2 bundle | accepts | accepted | 25834 | checked 25834 declarations |
+| C3 | nanoda (pin unknown) (Lean 4.35.0-rc2 bundle) | 0296313642743674f9529837ab2b4f4639a293b3d68b70f43d145a1af3dc46ce | Lean 4.35.0-rc2 bundle | accepts | accepted | - | - |
+| C3 | con-leche (Lean 4.35.0-rc2 bundle) | 693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98 | Lean 4.35.0-rc2 bundle | accepts | accepted | 25833 | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-leche: accepted 25833 declarations (--verified) |
+| C3 | con-ron (Lean 4.35.0-rc2 bundle) | b7c0da6c6dc11209b49dde4513125fdf3ebf0a3a65f0b51b02619646a52f6690 | Lean 4.35.0-rc2 bundle | accepts | accepted | 25833 | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-ron: accepted 25833 declarations (--verified) |
+| C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
+| C3 | Lean 4.35.0-rc2 kernel (inside --paranoid) | 56498ef44562dea791751d32b20876b0f07afb0c0e9eacbbbc79567eb592a7b4 | Lean 4.35.0-rc2 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
+
+### 39b248ce · johnrudge/periodic_difference · commit 2895c36b6fc9
+
+- record: `results/39b248ce.json` (the same record as `out/39b248ce.a1/result.json`); logs: `out/39b248ce.a1/steps/`
+- recipe lake-comparator, class A, toolchain leanprover/lean4:v4.35.0; job.py b9d543ff49bb
+- pass1 (`comparator.json`): config as shipped: Lean default accepts (Lean default kernel accepts the solution); binaries: leanexport 51fbcd9a90f1, leanchecker 525f3825e509
+- pass2 (`comparator.json`, run as `tmp/pass2-0.json`): nanoda on, `lake comparator --solution-from-export` with the solution export pass 1 built: nanoda accepts (nanoda kernel accepts the solution); Lean default not_run; binaries: leanexport 51fbcd9a90f1, nanoda_bin-7aa1 f00ef172a095, leanchecker 525f3825e509
+- deviations (2, each once): the runner ran no `lake build` before `lake comparator`; pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- statement match / axiom check inferred from Comparator's order of work; the source each mode was read from: passes 1 and 2: source: Lake's src/lake/Lake/CLI/Check.lean at v4.35.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C1 (lake comparator of Lean 4.36.0): source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C2 (lake check of Lean 4.36.0): Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt; C3 (lake check of Lean 4.35.0): Lake's src/lake/Lake/CLI/Check.lean at v4.35.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt
+
+Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.35.0):
+
+- comparator.json: exports by leanexport of the project's toolchain: challenge SHA-256 dfa52436bd1c5c98 (24306903 bytes, no pass-1 copy to compare); solution SHA-256 d49837f42cb01779 (584333594 bytes, byte-identical to pass 1's capture)
+- comparator.json: C1 (`lake comparator` of Lean 4.36.0 on those exports): statement match pass, axiom check pass; log `out/39b248ce.a1/steps/07-cur-0-C1.log`
+- comparator.json: C2 printed no axiom list: the run was ended before every kernel had answered (kernel phase time limit 4374 s reached; SIGTERM by the runner)
+- comparator.json: C3 (`lake check --paranoid` of Lean 4.35.0) printed `Uses axioms: propext, Quot.sound, Classical.choice`: the axioms referred to by any constant in the solution export (Lake Check/Axioms.lean usedAxioms), not only by the theorem; printed only after every kernel accepted. A list, not a check (see Controls). Log `out/39b248ce.a1/steps/09-cur-0-C3.log`
+
+| step | checker | build SHA-256 | from | answer | printed | declarations printed | other printed lines |
+|---|---|---|---|---|---|---|---|
+| C1 | Lean 4.36.0 kernel | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 toolchain | accepts | accepted | - | - |
+| C2 | Lean 4.36.0 paranoid kernel (leanchecker-paranoid) | 6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268 | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | lean4lean (Lean 4.36.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.36.0 bundle | accepts | accepted | 59517 | [anonymous]:thmDecl _private.PeriodicDifference.APLemmaJTCheck3.0.PeriodicDifference.Trop.Bump.APLemma.jt_ok3._proof_1_1: lean4lean took 2563; [anonymous]:thmDecl _private.PeriodicDifference.APLemmaOrd19.0.PeriodicDifference.Trop.Bump.APLemma.ord_ok19._proof_1_1: lean4lean took 17431; [anonymous]:th |
+| C2 | nanoda 4c544ed4 (Lean 4.36.0 bundle) | 836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | con-leche b46cb0e6 (Lean 4.36.0 bundle) | 693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98 | Lean 4.36.0 bundle | accepts | accepted | 59516 | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-leche: accepted 59516 declarations (--verified) |
+| C2 | con-ron cb54c9a4 (Lean 4.36.0 bundle) | 79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff | Lean 4.36.0 bundle | accepts | accepted | 59516 | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-ron: accepted 59516 declarations (--verified) |
+| C3 | Lean 4.35.0 paranoid kernel (leanchecker-paranoid) | 75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f | Lean 4.35.0 bundle | accepts | accepted | - | - |
+| C3 | lean4lean (Lean 4.35.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.35.0 bundle | accepts | accepted | 59517 | [anonymous]:thmDecl _private.PeriodicDifference.APLemmaJTCheck3.0.PeriodicDifference.Trop.Bump.APLemma.jt_ok3._proof_1_1: lean4lean took 2624; [anonymous]:thmDecl _private.PeriodicDifference.APLemmaOrd19.0.PeriodicDifference.Trop.Bump.APLemma.ord_ok19._proof_1_1: lean4lean took 17559; [anonymous]:th |
+| C3 | nanoda 3a240721 (Lean 4.35.0 bundle) | c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610 | Lean 4.35.0 bundle | accepts | accepted | - | - |
+| C3 | con-leche 67f04630 (Lean 4.35.0 bundle) | 1e65ffc8b0b3028741ed18750b6938d3a0eb11f67ae42aea4bcea85ecbb3bd8f | Lean 4.35.0 bundle | accepts | accepted | 59520 | con-leche: accepted 59520 declarations (--verified) |
+| C3 | con-ron dd8d8218 (Lean 4.35.0 bundle) | dffb74c9f1ef654d69948beacd7865746a2144d560fe37fcfb84d4d374ad52c8 | Lean 4.35.0 bundle | accepts | accepted | 59520 | con-ron: accepted 59520 declarations (--verified) |
+| C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | no_answer | crashed (killed by signal 15) | - | - |
+| C3 | Lean 4.35.0 kernel (inside --paranoid) | 525f3825e509584271babe5dfc397197ff703153de9d227e26e5b8d0b8a8904c | Lean 4.35.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
+
 ### 4eee71d1 · jjtripodo-lgtm/erdos-708-g4-g5 · commit 00fbb23c3084
 
 - record: `results/4eee71d1.json` (the same record as `out/4eee71d1.a1/result.json`); logs: `out/4eee71d1.a1/steps/`
@@ -38,6 +134,31 @@ Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.35.0-rc2):
 | C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 | C3 | Lean 4.35.0-rc2 kernel (inside --paranoid) | 56498ef44562dea791751d32b20876b0f07afb0c0e9eacbbbc79567eb592a7b4 | Lean 4.35.0-rc2 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 
+### 7cafcdda · Commutator-IO/GrothendieckArchivesProofs · commit 242c53f52016
+
+- record: `results/7cafcdda.json` (the same record as `out/7cafcdda.a1/result.json`); logs: `out/7cafcdda.a1/steps/`
+- recipe lake-comparator, class A, toolchain leanprover/lean4:v4.36.0; job.py b9d543ff49bb
+- pass1 (`comparator.json`): config as shipped: Lean default accepts (Lean default kernel accepts the solution); binaries: leanexport 0d918179573e, leanchecker a9c9e6e08e00
+- pass2 (`comparator.json`, run as `tmp/pass2-0.json`): nanoda on, `lake comparator --solution-from-export` with the solution export pass 1 built: nanoda accepts (nanoda kernel accepts the solution); Lean default not_run; binaries: leanexport 0d918179573e, nanoda_bin-7aa1 f00ef172a095, leanchecker a9c9e6e08e00
+- deviations (2, each once): the runner ran no `lake build` before `lake comparator`; pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- statement match / axiom check inferred from Comparator's order of work; the source each mode was read from: passes 1 and 2: source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C1 (lake comparator of Lean 4.36.0): source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C2 (lake check of Lean 4.36.0): Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt
+
+Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.36.0):
+
+- comparator.json: exports by leanexport of the project's toolchain: challenge SHA-256 d1cf53fbb16e186b (419511413 bytes, no pass-1 copy to compare); solution SHA-256 a029f6c392967115 (972915574 bytes, byte-identical to pass 1's capture)
+- comparator.json: C2 (`lake check --paranoid` of Lean 4.36.0) printed `Uses axioms: Quot.sound, propext, Classical.choice`: the axioms referred to by any constant in the solution export (Lake Check/Axioms.lean usedAxioms), not only by the theorem; printed only after every kernel accepted. A list, not a check (see Controls). Log `out/7cafcdda.a1/steps/07-cur-0-C2.log`
+- comparator.json: C3 not run: the project's toolchain is the current one
+
+| step | checker | build SHA-256 | from | answer | printed | declarations printed | other printed lines |
+|---|---|---|---|---|---|---|---|
+| pass 1 | Lean 4.36.0 kernel | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle | accepts | - | - | - |
+| C2 | Lean 4.36.0 paranoid kernel (leanchecker-paranoid) | 6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268 | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | lean4lean (Lean 4.36.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.36.0 bundle | accepts | accepted | 88834 | [anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1672; [anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1226; [anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 83646; [anonymous]:thmDecl  |
+| C2 | nanoda 4c544ed4 (Lean 4.36.0 bundle) | 836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | con-leche b46cb0e6 (Lean 4.36.0 bundle) | 693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98 | Lean 4.36.0 bundle | accepts | accepted | 88833 | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-leche: accepted 88833 declarations (--verified) |
+| C2 | con-ron cb54c9a4 (Lean 4.36.0 bundle) | 79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff | Lean 4.36.0 bundle | accepts | accepted | 88833 | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-ron: accepted 88833 declarations (--verified) |
+| C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
+
 ### cb591b98 · QuanyuTang/bruck-conjecture-formalization · commit 098ebb9ce3aa
 
 - record: `results/cb591b98.json` (the same record as `out/cb591b98.a1/result.json`); logs: `out/cb591b98.a1/steps/`
@@ -69,8 +190,6 @@ Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.35.0-rc2):
 | C3 | con-ron (Lean 4.35.0-rc2 bundle) | b7c0da6c6dc11209b49dde4513125fdf3ebf0a3a65f0b51b02619646a52f6690 | Lean 4.35.0-rc2 bundle | accepts | accepted | 52585 | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-ron: accepted 52585 declarations (--verified) |
 | C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 | C3 | Lean 4.35.0-rc2 kernel (inside --paranoid) | 56498ef44562dea791751d32b20876b0f07afb0c0e9eacbbbc79567eb592a7b4 | Lean 4.35.0-rc2 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
-
-4 claims of this round are not in this copy: no row of theirs passed the publish step's checks, and their records and logs stay with the round.
 
 ## Controls
 
