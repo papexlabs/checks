@@ -26,6 +26,7 @@ Fixed vocabulary only. No cell is cut: long cells hold their full text. The same
 | ctl-lakeexp-v4.37.0-rc1-cur | control |  | ctl-A9.toy-nanoda.json | done | pass 1 | built | pass | pass | accepts | accepts \| build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin, sha256 3962fc5c75c2...) | accepts \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | False | {"pass1": 0, "pass2": 0} |  |  |
 | 88267b69 | A | callitanything/orevkov-maps-lean | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | False | {"pass1": 0, "pass2": 0} |  |  |
 | 26c6d7ea | A | callitanything/orevkov-maps-lean | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | False | {"pass1": 0, "pass2": 0} |  |  |
+| 7aba29dc | A | truth-mines/rado-three-variable-bound | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
 
 ## Row details
 
@@ -296,3 +297,18 @@ Per row: the commit and who chose it, the runner's job.py, the cache step, the e
 - pass 2 stopped by the runner: false (systemd: Finished with result: success; Main processes terminated with: code=exited/status=0)
 - nanoda_7aa17cf6_build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...); how the runner set it: external_kernels.nanoda = /opt/chk1/bin/nanoda_bin-7aa17cf6 (an absolute path)
 - deviation: the runner ran no `lake build` before `lake comparator`
+
+### 7aba29dc · comparator.json
+
+- repo: truth-mines/rado-three-variable-bound; commit: b5de80c0075970f6cf16de6038846092a38b24c3 (pinned in the claim)
+- recipe: lake-comparator; toolchain: leanprover/lean4:v4.35.0; result: ctl_copy/out/7aba29dc.a1
+- runner job.py sha256: b9d543ff49bb2c47c2247809a459934d1027ca0ff00505f34db10cdd8fa6bdf4
+- cache_get: ran (`lake exe cache get`, exit 0, 51.4 s)
+- saved export checked before pass 2: {"path": "/srv/chk1/exports/7aba29dc.a1/step03-leanchecker-24073.export", "sha256": "bbeea2c3b5a886c78f4ea8a9bdbf6e5c905ed03799c50b7e666a62a82e69dd21", "sha256_matches_capture": true, "readable_by_job_user": true}
+- permitted axioms beyond propext, Quot.sound, Classical.choice: none (read from: prep copy of the shipped config (SHA-256 matches the box's record))
+- Comparator exit: pass 1 0; pass 2 none (stopped by the runner)
+- pass 2 stopped by the runner: true (systemd: Finished with result: success; Main processes terminated with: code=killed/status=TERM)
+- nanoda_7aa17cf6_build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...); how the runner set it: external_kernels.nanoda = /opt/chk1/bin/nanoda_bin-7aa17cf6 (an absolute path)
+- deviation: the runner ran no `lake build` before `lake comparator`
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)

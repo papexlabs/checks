@@ -38,6 +38,30 @@ Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.37.0-rc1):
 | C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 | C3 | Lean 4.37.0-rc1 kernel (inside --paranoid) | 9b16589118248301962af443e432b8993c65d5d7ba400bc4fc6e88505c34c607 | Lean 4.37.0-rc1 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 
+### 7aba29dc · truth-mines/rado-three-variable-bound · commit b5de80c00759
+
+- record: `results/7aba29dc.json` (the same record as `out/7aba29dc.a1/result.json`); logs: `out/7aba29dc.a1/steps/`
+- recipe lake-comparator, class A, toolchain leanprover/lean4:v4.35.0; job.py b9d543ff49bb
+- pass1 (`comparator.json`): config as shipped: Lean default accepts (Lean default kernel accepts the solution); binaries: leanexport 51fbcd9a90f1, leanchecker 525f3825e509
+- pass2 (`comparator.json`, run as `tmp/pass2-0.json`): nanoda on, `lake comparator --solution-from-export` with the solution export pass 1 built: nanoda accepts (nanoda kernel accepts the solution); Lean default not_run; binaries: leanexport 51fbcd9a90f1, nanoda_bin-7aa1 f00ef172a095, leanchecker 525f3825e509
+- deviations (2, each once): the runner ran no `lake build` before `lake comparator`; pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- statement match / axiom check inferred from Comparator's order of work; the source each mode was read from: passes 1 and 2: source: Lake's src/lake/Lake/CLI/Check.lean at v4.35.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C1 (lake comparator of Lean 4.36.0): source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running … kernel on solution' is printed at :409; C2 (lake check of Lean 4.36.0): Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt; C3 (lake check of Lean 4.35.0): Lake's src/lake/Lake/CLI/Check.lean at v4.35.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt
+
+Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.35.0):
+
+- comparator.json: exports by leanexport of the project's toolchain: challenge SHA-256 73428acb5d92bfcb (17863371 bytes, no pass-1 copy to compare); solution SHA-256 bbeea2c3b5a886c7 (399960730 bytes, byte-identical to pass 1's capture)
+- comparator.json: C1 (`lake comparator` of Lean 4.36.0 on those exports): statement match pass, axiom check pass; log `out/7aba29dc.a1/steps/07-cur-0-C1.log`
+- comparator.json: C2 printed no axiom list: the run was ended before every kernel had answered (kernel phase time limit 4374 s reached; SIGTERM by the runner)
+- comparator.json: C3 printed no axiom list: the run was ended before every kernel had answered (kernel phase time limit 4374 s reached; SIGTERM by the runner)
+
+| step | checker | build SHA-256 | from | answer | printed | declarations printed | other printed lines |
+|---|---|---|---|---|---|---|---|
+| C1 | Lean 4.36.0 kernel | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 toolchain | accepts | accepted | - | - |
+| C2 | Lean 4.36.0 paranoid kernel (leanchecker-paranoid) | 6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268 | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | lean4lean (Lean 4.36.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.36.0 bundle | no_answer | crashed (killed by signal 15) | - | - |
+| C3 | Lean 4.35.0 paranoid kernel (leanchecker-paranoid) | 75faa63ffbbaf94aa4e15a24477eff8069e314123093b5812a362fb78fcadc9f | Lean 4.35.0 bundle | accepts | accepted | - | - |
+| C3 | lean4lean (Lean 4.35.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.35.0 bundle | no_answer | crashed (killed by signal 15) | - | - |
+
 ### 88267b69 · callitanything/orevkov-maps-lean · commit cda4eb485083
 
 - record: `results/88267b69.json` (the same record as `out/88267b69.a1/result.json`); logs: `out/88267b69.a1/steps/`
@@ -70,7 +94,7 @@ Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.37.0-rc1):
 | C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 | C3 | Lean 4.37.0-rc1 kernel (inside --paranoid) | 9b16589118248301962af443e432b8993c65d5d7ba400bc4fc6e88505c34c607 | Lean 4.37.0-rc1 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 
-2 claims of this round are not in this copy: no row of theirs passed the publish step's checks, and their records and logs stay with the round.
+1 claim of this round is not in this copy: no row of theirs passed the publish step's checks, and their records and logs stay with the round.
 
 ## Controls
 
