@@ -1,0 +1,326 @@
+# step 5 repo-cmd-0 started 2026-12-14T16:00:46Z as j21ca8791x8ba7089bdf in /home/j21ca8791x8ba7089bdf/repo/lean
+# command: lake env lean Verify.lean
+Running as unit: chk1-21ca8791-a1-05-repo-cmd-0.service
+def AlonTarsiTwoPPlusOne.squareSign : {n : ℕ} → {L : Fin n → Fin n → Fin n} → LatinSquare.IsLatin L → ℤ :=
+fun {n} {L} hL =>
+  (∏ i, ↑(Equiv.Perm.sign (DeterminantFormula.rowPerm hL i))) * ∏ j, ↑(Equiv.Perm.sign (AlonTarsiOrders.colPerm hL j))
+def AlonTarsiTwoPPlusOne.fdelsSubFdols : (n : ℕ) → [NeZero n] → ℤ :=
+fun n [NeZero n] => ∑ L, AlonTarsiTwoPPlusOne.squareSign ⋯
+def AlonTarsiTwoPPlusOne.AT : (n : ℕ) → [NeZero n] → ℤ :=
+fun n [NeZero n] => AlonTarsiTwoPPlusOne.fdelsSubFdols n / ↑(n - 1).factorial
+def AlonTarsiTwoPPlusOne.normalisedCount : (n : ℕ) → [NeZero n] → ℤ :=
+fun n [NeZero n] => ∑ L, AlonTarsiTwoPPlusOne.squareSign ⋯
+def AlonTarsiTwoPPlusOne.JsubI : (n : ℕ) → Matrix (Fin n) (Fin n) ℕ :=
+fun n => Matrix.of fun i j => if i = j then 0 else 1
+def AlonTarsiTwoPPlusOne.detCoeff : {k : ℕ} → ℕ → Matrix (Fin k) (Fin k) ℕ → ℤ :=
+fun {k} r M => (AlonTarsiTwoPPlusOne.detX k ^ r).coeff (AlonTarsiTwoPPlusOne.expOf M)
+def AlonTarsiTwoPPlusOne.N : ℕ → ℤ :=
+fun p => AlonTarsiTwoPPlusOne.detCoeff (2 * p) (AlonTarsiTwoPPlusOne.JsubI (2 * p + 1))
+def AlonTarsiTwoPPlusOne.aCount : ℕ → ℕ → ℕ :=
+fun p k => {T ∈ (AlonTarsiOrders.completeStar (2 * p + 1)).transitionSystems | AlonTarsiOrders.numCycles T = k}.card
+def AlonTarsiTwoPPlusOne.b3 : (p : ℕ) → [NeZero p] → ℕ :=
+fun p [NeZero p] => AlonTarsiTwoPPlusOne.fixCount p 3 (1, 1)
+AlonTarsiTwoPPlusOne.AT_eq_normalisedCount : ∀ (n : ℕ) [inst : NeZero n],
+  AlonTarsiTwoPPlusOne.AT n = AlonTarsiTwoPPlusOne.normalisedCount n
+'AlonTarsiTwoPPlusOne.AT_eq_normalisedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.fdelsSubFdols_eq_AT : ∀ (n : ℕ) [inst : NeZero n],
+  AlonTarsiTwoPPlusOne.fdelsSubFdols n = ↑(n - 1).factorial * AlonTarsiTwoPPlusOne.AT n
+'AlonTarsiTwoPPlusOne.fdelsSubFdols_eq_AT' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.detCoeff_JsubI : ∀ (n : ℕ) [inst : NeZero n],
+  AlonTarsiTwoPPlusOne.detCoeff (n - 1) (AlonTarsiTwoPPlusOne.JsubI n) =
+    (-1) ^ (n * (n - 1) / 2) * ↑(n - 1).factorial * AlonTarsiTwoPPlusOne.AT n
+'AlonTarsiTwoPPlusOne.detCoeff_JsubI' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.N_eq : ∀ {p : ℕ},
+  Odd p → AlonTarsiTwoPPlusOne.N p = -(↑(2 * p).factorial * AlonTarsiTwoPPlusOne.AT (2 * p + 1))
+'AlonTarsiTwoPPlusOne.N_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.sameCycle_mul_swap_iff : ∀ {α : Type u_1} [Fintype α] [inst : DecidableEq α] (σ : Equiv.Perm α)
+  {e f : α}, ¬σ.SameCycle e f → ∀ (x : α), (σ * Equiv.swap e f).SameCycle e x ↔ σ.SameCycle e x ∨ σ.SameCycle f x
+'AlonTarsiTwoPPlusOne.sameCycle_mul_swap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.sameCycle_mul_swap_iff_of_not : ∀ {α : Type u_1} [Fintype α] [inst : DecidableEq α]
+  (σ : Equiv.Perm α) {e f : α},
+  ¬σ.SameCycle e f →
+    ∀ {x : α}, ¬σ.SameCycle e x ∧ ¬σ.SameCycle f x → ∀ (y : α), (σ * Equiv.swap e f).SameCycle x y ↔ σ.SameCycle x y
+'AlonTarsiTwoPPlusOne.sameCycle_mul_swap_iff_of_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.numCycles_mul_swap : ∀ {α : Type u_1} [Fintype α] [inst : DecidableEq α] (σ : Equiv.Perm α)
+  {e f : α}, ¬σ.SameCycle e f → AlonTarsiOrders.numCycles σ = AlonTarsiOrders.numCycles (σ * Equiv.swap e f) + 1
+'AlonTarsiTwoPPlusOne.numCycles_mul_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.not_sameCycle_mul_swap : ∀ {α : Type u_1} [Fintype α] [inst : DecidableEq α] (τ : Equiv.Perm α)
+  {e f : α}, e ≠ f → τ.SameCycle e f → ¬(τ * Equiv.swap e f).SameCycle e f
+'AlonTarsiTwoPPlusOne.not_sameCycle_mul_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiOrders.Multidigraph.mul_swap_mem_transitionSystems_iff : ∀ {V : Type u_1} {X : Type u_2} [inst : Fintype X]
+  [inst_1 : DecidableEq X] [inst_2 : DecidableEq V] (G : AlonTarsiOrders.Multidigraph V X) (e f : X) (σ : Equiv.Perm X),
+  σ * Equiv.swap e f ∈ (G.swapHeads e f).transitionSystems ↔ σ ∈ G.transitionSystems
+'AlonTarsiOrders.Multidigraph.mul_swap_mem_transitionSystems_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AlonTarsiTwoPPlusOne.circuitPolyStar_eval_one_sub_eq : ∀ (n : ℕ) [NeZero n],
+  Polynomial.eval (1 - ↑n) (AlonTarsiOrders.circuitPolyStar n) =
+    AlonTarsiTwoPPlusOne.detCoeff (n - 1) (AlonTarsiTwoPPlusOne.JsubI n)
+'AlonTarsiTwoPPlusOne.circuitPolyStar_eval_one_sub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiOrders.circuitPolyStar_eval_neg_eq_zero : ∀ {n a : ℕ},
+  a + 2 ≤ n → Polynomial.eval (-↑a) (AlonTarsiOrders.circuitPolyStar n) = 0
+'AlonTarsiOrders.circuitPolyStar_eval_neg_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiOrders.coeff_det_pow : ∀ {n : ℕ} (F : Finset (AlonTarsiOrders.StarArc n)) (a : ℕ),
+  ((1 - AlonTarsiOrders.arcMatrix n).det ^ a).coeff (AlonTarsiOrders.arcExponent F) =
+    Polynomial.eval (-↑a) (AlonTarsiOrders.subStar n F).circuitPoly
+'AlonTarsiOrders.coeff_det_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.N_eq_eval : ∀ (p : ℕ),
+  AlonTarsiTwoPPlusOne.N p = Polynomial.eval (-↑(2 * p)) (AlonTarsiOrders.circuitPolyStar (2 * p + 1))
+'AlonTarsiTwoPPlusOne.N_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.N_eq_sum : ∀ (p : ℕ),
+  AlonTarsiTwoPPlusOne.N p =
+    ∑ k ∈ Finset.range ((AlonTarsiOrders.circuitPolyStar (2 * p + 1)).natDegree + 1),
+      ↑(AlonTarsiTwoPPlusOne.aCount p k) * (-2 * ↑p) ^ k
+'AlonTarsiTwoPPlusOne.N_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.sum_neg_p : ∀ {p : ℕ},
+  0 < p →
+    ∑ k ∈ Finset.range ((AlonTarsiOrders.circuitPolyStar (2 * p + 1)).natDegree + 1),
+        ↑(AlonTarsiTwoPPlusOne.aCount p k) * (-↑p) ^ k =
+      0
+'AlonTarsiTwoPPlusOne.sum_neg_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.pow_dvd_aCount_one : ∀ {p : ℕ}, 0 < p → p ^ (2 * p + 1) ∣ AlonTarsiTwoPPlusOne.aCount p 1
+'AlonTarsiTwoPPlusOne.pow_dvd_aCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.N_modEq_three : ∀ {p : ℕ},
+  2 ≤ p →
+    ↑p ∣ ↑(AlonTarsiTwoPPlusOne.aCount p 4) →
+      AlonTarsiTwoPPlusOne.N p ≡ -4 * ↑p ^ 3 * ↑(AlonTarsiTwoPPlusOne.aCount p 3) [ZMOD ↑p ^ 5]
+'AlonTarsiTwoPPlusOne.N_modEq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.sameCycle_apply_of_commute : ∀ {α : Type u_1} [Fintype α] [DecidableEq α] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] {T ρ : Equiv.Perm α},
+  ρ * T = T * ρ → ρ ^ p = 1 → AlonTarsiOrders.numCycles T < p → ∀ (e : α), T.SameCycle e (ρ e)
+'AlonTarsiTwoPPlusOne.sameCycle_apply_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.apply_eq_of_sameCycle : ∀ {α : Type u_1} [Fintype α] {T ρ : Equiv.Perm α},
+  ρ * T = T * ρ → ∀ {x e : α}, ρ x = x → T.SameCycle x e → ρ e = e
+'AlonTarsiTwoPPlusOne.apply_eq_of_sameCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.false_of_commute_two : ∀ {α : Type u_1} [Fintype α] [DecidableEq α] {p : ℕ}
+  [hp : Fact (Nat.Prime p)] {T ρ₁ ρ₂ : Equiv.Perm α},
+  ρ₁ * T = T * ρ₁ →
+    ρ₂ * T = T * ρ₂ →
+      ρ₁ ^ p = 1 →
+        ρ₂ ^ p = 1 →
+          AlonTarsiOrders.numCycles T < p →
+            ∀ (e₀ : α),
+              (∀ (s t s' t' : ℕ),
+                  s < p →
+                    t < p → s' < p → t' < p → (ρ₁ ^ s) ((ρ₂ ^ t) e₀) = (ρ₁ ^ s') ((ρ₂ ^ t') e₀) → s = s' ∧ t = t') →
+                False
+'AlonTarsiTwoPPlusOne.false_of_commute_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.not_fixed_both : ∀ {p : ℕ} [inst : NeZero p] [hp : Fact (Nat.Prime p)] {k : ℕ},
+  k < p → ∀ (T : AlonTarsiTwoPPlusOne.Rout p k), ¬((1, 0) +ᵥ T = T ∧ (0, 1) +ᵥ T = T)
+'AlonTarsiTwoPPlusOne.not_fixed_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.card_modEq_sum_lines : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {X : Type u_1} [inst : Fintype X]
+  [inst_1 : DecidableEq X] [inst_2 : AddAction (ZMod p × ZMod p) X],
+  (∀ (x : X), ¬((1, 0) +ᵥ x = x ∧ (0, 1) +ᵥ x = x)) →
+    ↑(Fintype.card X) ≡ ∑ l, ↑{x | AlonTarsiTwoPPlusOne.lineGen l +ᵥ x = x}.card [ZMOD ↑p ^ 2]
+'AlonTarsiTwoPPlusOne.card_modEq_sum_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.dvd_card_fixed : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)] {X : Type u_1} [inst : Fintype X]
+  [inst_1 : AddAction (ZMod p × ZMod p) X],
+  (∀ (x : X), ¬((1, 0) +ᵥ x = x ∧ (0, 1) +ᵥ x = x)) →
+    ∀ (l : Option (ZMod p)) [inst_2 : DecidablePred fun x => AlonTarsiTwoPPlusOne.lineGen l +ᵥ x = x],
+      p ∣ {x | AlonTarsiTwoPPlusOne.lineGen l +ᵥ x = x}.card
+'AlonTarsiTwoPPlusOne.dvd_card_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.aCount_modEq_lines : ∀ {p : ℕ} [inst : NeZero p] [hp : Fact (Nat.Prime p)] {k : ℕ},
+  k < p →
+    ↑(AlonTarsiTwoPPlusOne.aCount p k) ≡
+      ↑(AlonTarsiTwoPPlusOne.fixCount p k (1, 0)) + ↑(AlonTarsiTwoPPlusOne.fixCount p k (0, 1)) +
+        (↑p - 1) * ↑(AlonTarsiTwoPPlusOne.fixCount p k (1, 1)) [ZMOD
+      ↑p ^ 2]
+'AlonTarsiTwoPPlusOne.aCount_modEq_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.dvd_aCount : ∀ {p : ℕ} [NeZero p] [hp : Fact (Nat.Prime p)] {k : ℕ},
+  k < p → ↑p ∣ ↑(AlonTarsiTwoPPlusOne.aCount p k)
+'AlonTarsiTwoPPlusOne.dvd_aCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.fixCount_diag : ∀ {p : ℕ} [inst : NeZero p] [inst_1 : Fact (Nat.Prime p)] {l : ZMod p},
+  l ≠ 0 → ∀ (k : ℕ), AlonTarsiTwoPPlusOne.fixCount p k (1, l) = AlonTarsiTwoPPlusOne.fixCount p k (1, 1)
+'AlonTarsiTwoPPlusOne.fixCount_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.fixCount_axis_B : ∀ {p : ℕ} [inst : NeZero p] (k : ℕ),
+  AlonTarsiTwoPPlusOne.fixCount p k (0, 1) = AlonTarsiTwoPPlusOne.fixCount p k (1, 0)
+'AlonTarsiTwoPPlusOne.fixCount_axis_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiOrders.numCycles_skew : ∀ {p : ℕ} {Q : Type u_1} [inst : Fintype Q] [inst_1 : DecidableEq Q] [NeZero p]
+  (π : Equiv.Perm Q) (d : Q → ZMod p) [inst_3 : Fact (Nat.Prime p)],
+  AlonTarsiOrders.numCycles (AlonTarsiOrders.skew π d) =
+    ∑ C ∈ AlonTarsiOrders.cycleSets π, if ∑ y ∈ C, d y = 0 then p else 1
+'AlonTarsiOrders.numCycles_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.numCycles_axSystem : ∀ (p : ℕ) (M : Type u_1) [inst : Fintype M] [inst_1 : DecidableEq M]
+  [inst_2 : Fact (Nat.Prime p)] (Φ : Equiv.Perm (AlonTarsiTwoPPlusOne.StarArcOn M)) (κ : M → ZMod p)
+  (π : Equiv.Perm ({ δ // δ ≠ 0 } ⊕ M)),
+  AlonTarsiOrders.numCycles (AlonTarsiTwoPPlusOne.axSystem p M Φ κ π) =
+    AlonTarsiOrders.numCycles Φ +
+      ∑ C ∈ AlonTarsiOrders.cycleSets π, if ∑ x ∈ C, Sum.elim (fun δ => ↑δ) κ x = 0 then p else 1
+'AlonTarsiTwoPPlusOne.numCycles_axSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.exists_eq_axSystem : ∀ (p : ℕ) (M : Type u_1) [inst : Fintype M] [inst_1 : DecidableEq M]
+  [inst_2 : Fact (Nat.Prime p)] {T : Equiv.Perm (AlonTarsiTwoPPlusOne.AxArc p M)},
+  T ∈ (AlonTarsiTwoPPlusOne.axGraph p M).transitionSystems →
+    AlonTarsiTwoPPlusOne.axShift p M * T = T * AlonTarsiTwoPPlusOne.axShift p M →
+      ∃ Φ κ π, T = AlonTarsiTwoPPlusOne.axSystem p M Φ κ π
+'AlonTarsiTwoPPlusOne.exists_eq_axSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.axis : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  5 ≤ p → p ^ 2 ∣ AlonTarsiTwoPPlusOne.fixCount p 3 (1, 0)
+'AlonTarsiTwoPPlusOne.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.axis_B : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  5 ≤ p → p ^ 2 ∣ AlonTarsiTwoPPlusOne.fixCount p 3 (0, 1)
+'AlonTarsiTwoPPlusOne.axis_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.dvd_b3 : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)], 5 ≤ p → p ∣ AlonTarsiTwoPPlusOne.b3 p
+'AlonTarsiTwoPPlusOne.dvd_b3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.prop_reduction : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  5 ≤ p →
+    p ∣ AlonTarsiTwoPPlusOne.b3 p ∧ AlonTarsiTwoPPlusOne.N p ≡ 4 * ↑p ^ 3 * ↑(AlonTarsiTwoPPlusOne.b3 p) [ZMOD ↑p ^ 5]
+'AlonTarsiTwoPPlusOne.prop_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def AlonTarsiTwoPPlusOne.gam : (p : ℕ) →
+  Equiv.Perm Bool → AlonTarsiOrders.Multidigraph Bool (AlonTarsiTwoPPlusOne.QArc p) :=
+fun p σ => { tail := Sum.elim (fun o => (↑o).1) id, head := Sum.elim (fun o => (↑o).2.1) ⇑σ }
+def AlonTarsiTwoPPlusOne.volt : (p : ℕ) → (Bool → ZMod p) → AlonTarsiTwoPPlusOne.QArc p → ZMod p :=
+fun p r => Sum.elim (fun o => (↑o).2.2) r
+AlonTarsiTwoPPlusOne.b3_eq_sum : ∀ (p : ℕ) [inst : NeZero p] [inst_1 : Fact (Nat.Prime p)],
+  AlonTarsiTwoPPlusOne.b3 p =
+    {x |
+        x.2.2 ∈ (AlonTarsiTwoPPlusOne.gam p x.1).transitionSystems ∧
+          (∑ C ∈ AlonTarsiOrders.cycleSets x.2.2, if ∑ y ∈ C, AlonTarsiTwoPPlusOne.volt p x.2.1 y = 0 then p else 1) =
+            3}.card
+'AlonTarsiTwoPPlusOne.b3_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.numCycles_dSys : ∀ (p : ℕ) [inst : NeZero p] [inst_1 : Fact (Nat.Prime p)] (σ : Equiv.Perm Bool)
+  (r : Bool → ZMod p) (π : Equiv.Perm (AlonTarsiTwoPPlusOne.QArc p)),
+  AlonTarsiOrders.numCycles (AlonTarsiTwoPPlusOne.dSys p σ r π) =
+    ∑ C ∈ AlonTarsiOrders.cycleSets π, if ∑ x ∈ C, AlonTarsiTwoPPlusOne.volt p r x = 0 then p else 1
+'AlonTarsiTwoPPlusOne.numCycles_dSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.exists_eq_dSys : ∀ (p : ℕ) [inst : NeZero p] [Fact (Nat.Prime p)]
+  {T : Equiv.Perm (AlonTarsiTwoPPlusOne.DArc p)},
+  T ∈ (AlonTarsiTwoPPlusOne.dGraph p).transitionSystems →
+    AlonTarsiTwoPPlusOne.dShift p * T = T * AlonTarsiTwoPPlusOne.dShift p →
+      ∃ σ r π, T = AlonTarsiTwoPPlusOne.dSys p σ r π
+'AlonTarsiTwoPPlusOne.exists_eq_dSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.b3_eq_JS : ∀ {p : ℕ} [inst : NeZero p] [Fact (Nat.Prime p)],
+  3 < p →
+    AlonTarsiTwoPPlusOne.b3 p =
+      ∑ σ, (p * (p - 1) * (AlonTarsiTwoPPlusOne.Uset σ).card + (p - 1) ^ 2 * (AlonTarsiTwoPPlusOne.Xset σ).card)
+'AlonTarsiTwoPPlusOne.b3_eq_JS' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.cnt_balance : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]
+  (G : AlonTarsiOrders.Multidigraph Bool X) {π : Equiv.Perm X},
+  π ∈ G.transitionSystems →
+    ∀ {C : Finset X},
+      C ∈ AlonTarsiOrders.cycleSets π →
+        AlonTarsiTwoPPlusOne.cnt G C false true = AlonTarsiTwoPPlusOne.cnt G C true false
+'AlonTarsiTwoPPlusOne.cnt_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.dvd_card_Uset : ∀ {p : ℕ} [inst : NeZero p] [Fact (Nat.Prime p)],
+  3 < p → ∀ (σ : Equiv.Perm Bool), p ∣ (AlonTarsiTwoPPlusOne.Uset σ).card
+'AlonTarsiTwoPPlusOne.dvd_card_Uset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.averaging : ∀ {p : ℕ} [inst : NeZero p] [Fact (Nat.Prime p)] (σ : Equiv.Perm Bool) {k : ℕ},
+  0 < k → k < p → p * AlonTarsiTwoPPlusOne.Ws σ k = (p - 1) * AlonTarsiTwoPPlusOne.Wc σ k
+'AlonTarsiTwoPPlusOne.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.numEulerianCircuits_two : ∀ {Y : Type u_1} [inst : Fintype Y] [inst_1 : DecidableEq Y]
+  (H : AlonTarsiOrders.Multidigraph Bool Y),
+  H.IsEulerian →
+    (∀ (v : Bool), 1 ≤ H.outDeg v) →
+      H.numEulerianCircuits =
+        AlonTarsiTwoPPlusOne.nArcs H true false * (H.outDeg false - 1).factorial * (H.outDeg true - 1).factorial
+'AlonTarsiTwoPPlusOne.numEulerianCircuits_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.card_two_cycles : ∀ {V : Type u_1} {X : Type u_2} [inst : Fintype X] [inst_1 : DecidableEq X]
+  [inst_2 : DecidableEq V] (G : AlonTarsiOrders.Multidigraph V X) (e : X) (S : Finset X),
+  e ∉ S →
+    {T ∈ G.transitionSystems | AlonTarsiOrders.numCycles T = 2 ∧ ∀ (x : X), x ∈ S ↔ ¬T.SameCycle e x}.card =
+      (G.restrict fun x => x ∈ S).numEulerianCircuits * (G.restrict fun x => x ∉ S).numEulerianCircuits
+'AlonTarsiTwoPPlusOne.card_two_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.card_three_cycles_eq_sum : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]
+  {V : Type u_2} [inst_2 : DecidableEq V] (G : AlonTarsiOrders.Multidigraph V X) {e f : X},
+  e ≠ f →
+    ∀ (Q : Finset X → Prop) [inst_3 : DecidablePred Q],
+      {T ∈ G.transitionSystems |
+            AlonTarsiOrders.numCycles T = 3 ∧ ¬T.SameCycle e f ∧ Q (AlonTarsiTwoPPlusOne.third T e f)}.card =
+        ∑ S ∈ (AlonTarsiTwoPPlusOne.ordArcs e f).powerset with Q S,
+          ((G.swapHeads e f).restrict fun x => x ∈ S).numEulerianCircuits *
+            ((G.swapHeads e f).restrict fun x => x ∉ S).numEulerianCircuits
+'AlonTarsiTwoPPlusOne.card_three_cycles_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.vandermonde_factorial : ∀ (a b L : ℕ),
+  (a + b + 1).factorial * AlonTarsiTwoPPlusOne.vandSum a b L = (a + b + L + 1).factorial * a.factorial * b.factorial
+'AlonTarsiTwoPPlusOne.vandermonde_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.prop_exact_id : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]
+  {G : AlonTarsiOrders.Multidigraph Bool X} {eA eB : X},
+  eA ≠ eB →
+    G.tail eA = false →
+      G.tail eB = true →
+        G.head eA = false →
+          G.head eB = true →
+            ∀ {m LA LB k : ℕ},
+              1 ≤ k →
+                k ≤ m →
+                  AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) false false = LA →
+                    AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) true true = LB →
+                      AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) false true = m →
+                        AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) true false = m →
+                          k *
+                              {T ∈ G.transitionSystems |
+                                  AlonTarsiOrders.numCycles T = 3 ∧
+                                    ¬T.SameCycle eA eB ∧
+                                      AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.third T eA eB) false true =
+                                        k}.card =
+                            (m + 1 - k) * (m + LA).factorial * (m + LB).factorial
+'AlonTarsiTwoPPlusOne.prop_exact_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.prop_exact_swap : ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X]
+  {G : AlonTarsiOrders.Multidigraph Bool X} {eA eB : X},
+  eA ≠ eB →
+    G.tail eA = false →
+      G.tail eB = true →
+        G.head eA = true →
+          G.head eB = false →
+            ∀ {m LA LB k : ℕ},
+              1 ≤ k →
+                k ≤ m →
+                  AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) false false = LA →
+                    AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) true true = LB →
+                      AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) false true = m →
+                        AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.ordArcs eA eB) true false = m →
+                          k *
+                              {T ∈ G.transitionSystems |
+                                  AlonTarsiOrders.numCycles T = 3 ∧
+                                    ¬T.SameCycle eA eB ∧
+                                      AlonTarsiTwoPPlusOne.cnt G (AlonTarsiTwoPPlusOne.third T eA eB) false true =
+                                        k}.card =
+                            (m - k) * (m + LA).factorial * (m + LB).factorial
+'AlonTarsiTwoPPlusOne.prop_exact_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.W_formula : ∀ {p : ℕ} [inst : NeZero p] (σ : Equiv.Perm Bool) {k : ℕ},
+  1 ≤ k →
+    k ≤ p → k * AlonTarsiTwoPPlusOne.Wc σ k = ((p + if σ false = false then 1 else 0) - k) * (2 * p - 1).factorial ^ 2
+'AlonTarsiTwoPPlusOne.W_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.boundary_zero : ∀ {p : ℕ} [inst : NeZero p] [Fact (Nat.Prime p)] (σ : Equiv.Perm Bool),
+  p ^ 2 ∣ AlonTarsiTwoPPlusOne.Ws σ 0
+'AlonTarsiTwoPPlusOne.boundary_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.boundary_p : ∀ {p : ℕ} [inst : NeZero p] [Fact (Nat.Prime p)] (σ : Equiv.Perm Bool),
+  p ^ 2 ∣ AlonTarsiTwoPPlusOne.Ws σ p
+'AlonTarsiTwoPPlusOne.boundary_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.factorial_two_p_sub_one : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  ∃ u, (2 * p - 1).factorial = p * u ∧ ↑u = 1
+'AlonTarsiTwoPPlusOne.factorial_two_p_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.sum_inv_eq_zero : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  p ≠ 2 → ∑ j ∈ Finset.range (p - 1), (↑(j + 1))⁻¹ = 0
+'AlonTarsiTwoPPlusOne.sum_inv_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.card_Xset_modEq : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  5 ≤ p → ∀ (σ : Equiv.Perm Bool), ↑(AlonTarsiTwoPPlusOne.Xset σ).card ≡ -↑p [ZMOD ↑p ^ 2]
+'AlonTarsiTwoPPlusOne.card_Xset_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.b3_modEq : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  5 ≤ p → ↑(AlonTarsiTwoPPlusOne.b3 p) ≡ -2 * ↑p [ZMOD ↑p ^ 2]
+'AlonTarsiTwoPPlusOne.b3_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.main_theorem : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  5 ≤ p → AlonTarsiTwoPPlusOne.AT (2 * p + 1) ≡ 4 * ↑p ^ 2 [ZMOD ↑p ^ 3]
+'AlonTarsiTwoPPlusOne.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.pow_three_not_dvd_AT : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)],
+  5 ≤ p → ↑p ^ 2 ∣ AlonTarsiTwoPPlusOne.AT (2 * p + 1) ∧ ¬↑p ^ 3 ∣ AlonTarsiTwoPPlusOne.AT (2 * p + 1)
+'AlonTarsiTwoPPlusOne.pow_three_not_dvd_AT' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiTwoPPlusOne.AT_ne_zero : ∀ {p : ℕ} [hp : Fact (Nat.Prime p)], 5 ≤ p → AlonTarsiTwoPPlusOne.AT (2 * p + 1) ≠ 0
+'AlonTarsiTwoPPlusOne.AT_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.corollary : {p | Nat.Prime p ∧ p % 15 = 13}.Infinite ∧
+  ∀ (p : ℕ),
+    Nat.Prime p →
+      p % 15 = 13 →
+        3 ∣ 2 * p + 1 ∧
+          1 < 2 * p + 1 ∧
+            ¬Nat.Prime (2 * p + 1) ∧ 5 ∣ 2 * p - 1 ∧ ¬Nat.Prime (2 * p - 1) ∧ AlonTarsiTwoPPlusOne.AT (2 * p + 1) ≠ 0
+'AlonTarsiTwoPPlusOne.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiTwoPPlusOne.new_orders_below_100 : {n ∈ Finset.range 100 |
+    ∃ p < 50, Nat.Prime p ∧ p ≠ 2 ∧ n = 2 * p + 1 ∧ ¬Nat.Prime n ∧ ¬Nat.Prime (n - 2) ∧ 16 < n} =
+  {27, 35, 87, 95}
+'AlonTarsiTwoPPlusOne.new_orders_below_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.723s
+CPU time consumed: 5.148s
+Memory peak: 8.3M
+Memory swap peak: 0B
