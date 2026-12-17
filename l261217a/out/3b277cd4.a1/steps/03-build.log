@@ -1,0 +1,249 @@
+# step 3 build started 2026-12-17T22:26:44Z as j3b277cd4x10456a776f in /home/j3b277cd4x10456a776f/repo
+# command: lake build MainProof
+Running as unit: chk1-3b277cd4-a1-03-build.service
+✔ [5918/5926] Built Problem (2.2s)
+ℹ [5920/5926] Built MoussuProof (191s)
+info: formal/MoussuProof.lean:28668:0: def Moussu.RealFO.lang : FirstOrder.Language :=
+{ Functions := Moussu.RealFO.Op, Relations := Moussu.RealFO.Rel }
+info: formal/MoussuProof.lean:28669:0: inductive Moussu.RealFO.Op : ℕ → Type
+number of parameters: 0
+constructors:
+Moussu.RealFO.Op.param : ℝ → Moussu.RealFO.Op 0
+Moussu.RealFO.Op.add : Moussu.RealFO.Op 2
+Moussu.RealFO.Op.mul : Moussu.RealFO.Op 2
+Moussu.RealFO.Op.power : ℝ → Moussu.RealFO.Op 1
+Moussu.RealFO.Op.box : {n : ℕ} → (f : (Fin n → ℝ) → ℝ) → AnalyticOnNhd ℝ f (Metric.closedBall 0 1) → Moussu.RealFO.Op n
+info: formal/MoussuProof.lean:28670:0: def Moussu.RealFO.interpret : {n : ℕ} → Moussu.RealFO.Op n → (Fin n → ℝ) → ℝ :=
+fun x x_1 x_2 =>
+  match x, x_1, x_2 with
+  | .(0), Moussu.RealFO.Op.param c, x => c
+  | .(2), Moussu.RealFO.Op.add, v => v 0 + v 1
+  | .(2), Moussu.RealFO.Op.mul, v => v 0 * v 1
+  | .(1), Moussu.RealFO.Op.power a, v => if 0 < v 0 then v 0 ^ a else 0
+  | x, Moussu.RealFO.Op.box f hf, v => if v ∈ Metric.closedBall 0 1 then f v else 0
+info: formal/MoussuProof.lean:28671:0: def Moussu.RealFO.OMinimal : Prop :=
+∀ (S : Set ℝ), ∅.Definable₁ Moussu.RealFO.lang S → ∃ J, (∀ I ∈ J, Convex ℝ I) ∧ S = ⋃ I ∈ J, I
+info: formal/MoussuProof.lean:28672:0: def Moussu.RealFO.PolynomiallyBounded : Prop :=
+∀ (f : ℝ → ℝ), (Moussu.RealFO.Graph fun x => f (x 0)) → ∃ n, ∀ᶠ (t : ℝ) in Filter.atTop, |f t| ≤ t ^ n
+info: formal/MoussuProof.lean:28673:0: def Moussu.RealFO.ExactPreparation : Prop :=
+∀ (n : ℕ) (f : (Fin (n + 1) ⊕ Unit → ℝ) → ℝ),
+  Moussu.RealFO.Graph f →
+    ∃ m P θ A e u,
+      (∀ (i : Fin m), Moussu.RealFO.Defined (P i)) ∧
+        (∀ (z : Fin (n + 1) ⊕ Unit → ℝ), ∃ i, z ∈ P i) ∧
+          (∀ (i : Fin m), Moussu.RealFO.Graph (θ i)) ∧
+            (∀ (i : Fin m), Moussu.RealFO.Graph (A i)) ∧
+              (∀ (i : Fin m), Moussu.RealFO.Graph (u i)) ∧
+                ∀ (i : Fin m),
+                  ∀ z ∈ P i,
+                    z (Sum.inr ()) ≠ θ i (z ∘ Sum.inl) ∧
+                      |u i z - 1| < 1 / 2 ∧ f z = |z (Sum.inr ()) - θ i (z ∘ Sum.inl)| ^ e i * A i (z ∘ Sum.inl) * u i z
+info: formal/MoussuProof.lean:28674:0: theorem Moussu.Literature.miller : ∀ [h : Moussu.Literature.Inputs],
+  Moussu.RealFO.OMinimal ∧ Moussu.RealFO.PolynomiallyBounded :=
+fun [Moussu.Literature.Inputs] => Moussu.Literature.Inputs.structure_theorem
+info: formal/MoussuProof.lean:28675:0: theorem Moussu.Literature.preparationTheorem : ∀ [h : Moussu.Literature.Inputs],
+  Moussu.RealFO.OMinimal → Moussu.RealFO.PolynomiallyBounded → Moussu.RealFO.ExactPreparation :=
+fun [Moussu.Literature.Inputs] => Moussu.Literature.Inputs.preparation
+info: formal/MoussuProof.lean:28676:0: structure Moussu.LocalFlow {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (x : ℝ → E) (p : E) (f : E → ℝ)
+  (g : E → E →L[ℝ] E →L[ℝ] ℝ) : Prop
+number of parameters: 7
+fields:
+  Moussu.LocalFlow.potential : AnalyticAt ℝ f p
+  Moussu.LocalFlow.metric : AnalyticAt ℝ g p
+  Moussu.LocalFlow.symm : ∀ᶠ (z : E) in nhds p, ∀ (v w : E), ((g z) v) w = ((g z) w) v
+  Moussu.LocalFlow.positive : ∀ᶠ (z : E) in nhds p, ∀ (v : E), v ≠ 0 → 0 < ((g z) v) v
+  Moussu.LocalFlow.hd : ∀ᶠ (t : ℝ) in Filter.atTop,
+      ∃ v, HasDerivAt x v t ∧ ∀ (w : E), ((g (x t)) v) w = -(fderiv ℝ f (x t)) w
+  Moussu.LocalFlow.tends : Filter.Tendsto x Filter.atTop (nhds p)
+constructor:
+  Moussu.LocalFlow.mk {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {x : ℝ → E} {p : E} {f : E → ℝ}
+    {g : E → E →L[ℝ] E →L[ℝ] ℝ} (potential : AnalyticAt ℝ f p) (metric : AnalyticAt ℝ g p)
+    (symm : ∀ᶠ (z : E) in nhds p, ∀ (v w : E), ((g z) v) w = ((g z) w) v)
+    (positive : ∀ᶠ (z : E) in nhds p, ∀ (v : E), v ≠ 0 → 0 < ((g z) v) v)
+    (hd : ∀ᶠ (t : ℝ) in Filter.atTop, ∃ v, HasDerivAt x v t ∧ ∀ (w : E), ((g (x t)) v) w = -(fderiv ℝ f (x t)) w)
+    (tends : Filter.Tendsto x Filter.atTop (nhds p)) : Moussu.LocalFlow x p f g
+info: formal/MoussuProof.lean:28677:0: def Moussu.StrongGradient : Prop :=
+∀ (n : ℕ) (x : ℝ → EuclideanSpace ℝ (Fin n)) (p : EuclideanSpace ℝ (Fin n)) (f : EuclideanSpace ℝ (Fin n) → ℝ)
+  (g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ),
+  Moussu.LocalFlow x p f g → ∀ (H : EuclideanSpace ℝ (Fin n) → ℝ), AnalyticAt ℝ H p → Moussu.FixedSign fun t => H (x t)
+info: formal/MoussuProof.lean:28678:0: @[reducible] def Moussu.ManifoldFlow.Metric.{u_3, u_4} : (E : Type u_3) →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      (M : Type u_4) →
+        [inst_2 : TopologicalSpace M] →
+          [inst_3 : ChartedSpace E M] → [IsManifold (modelWithCornersSelf ℝ E) ⊤ M] → Type (max u_4 u_3) :=
+fun E [NormedAddCommGroup E] [NormedSpace ℝ E] M [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℝ E) ⊤ M] =>
+  Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ E) ⊤ E fun z => TangentSpace (modelWithCornersSelf ℝ E) z
+info: formal/MoussuProof.lean:28679:0: def Moussu.ManifoldFlow.EquationAt.{u_1, u_2} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {M : Type u_2} →
+        [inst_2 : TopologicalSpace M] →
+          [inst_3 : ChartedSpace E M] →
+            [inst_4 : IsManifold (modelWithCornersSelf ℝ E) ⊤ M] →
+              Moussu.ManifoldFlow.Metric E M → (M → ℝ) → (ℝ → M) → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {M} [TopologicalSpace M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℝ E) ⊤ M] g f x t =>
+  MDiffAt x t ∧
+    ∀ (w : TangentSpace (modelWithCornersSelf ℝ E) (x t)), ((g.inner (x t)) ((mfderiv% x t) 1)) w = (mfderiv% f (x t)) w
+info: formal/MoussuProof.lean:28680:0: def Moussu.ManifoldFlow.LocalEquation.{u_2} : (n : ℕ) →
+  {M : Type u_2} → [inst : TopologicalSpace M] → [ChartedSpace (Moussu.Graph.Axis n) M] → Set M → M → Prop :=
+fun n {M} [TopologicalSpace M] [ChartedSpace (Moussu.Graph.Axis n) M] S q =>
+  ∃ h,
+    ContMDiffAt (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ h q ∧
+      ∀ᶠ (z : M) in nhds q, z ∈ S ↔ h z = 0
+info: formal/MoussuProof.lean:28682:0: Moussu.compact_fiber [Moussu.Literature.Inputs] : Moussu.CompactFiberTheorem
+info: formal/MoussuProof.lean:28683:0: 'Moussu.compact_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28685:0: Moussu.definable_gradient [Moussu.Literature.Inputs] : Moussu.DefinableGradient
+info: formal/MoussuProof.lean:28686:0: 'Moussu.definable_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28688:0: Moussu.definable_set_germ {n : ℕ} {x : ℝ → EuclideanSpace ℝ (Fin n)} {p : EuclideanSpace ℝ (Fin n)}
+  {f : EuclideanSpace ℝ (Fin n) → ℝ}
+  {g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ}
+  [Moussu.Literature.Inputs] (flow : Moussu.LocalFlow x p f g) {S : Set (EuclideanSpace ℝ (Fin n))}
+  (hs : Moussu.RanGerm p S) : ∃ T, 0 ≤ T ∧ (x '' Set.Ici T ⊆ S ∨ Disjoint (x '' Set.Ici T) S)
+info: formal/MoussuProof.lean:28689:0: 'Moussu.definable_set_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28691:0: Moussu.strong_gradient [Moussu.Literature.Inputs] : Moussu.StrongGradient
+info: formal/MoussuProof.lean:28692:0: 'Moussu.strong_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28694:0: Moussu.moussu {n : ℕ} {x : ℝ → EuclideanSpace ℝ (Fin n)} {p : EuclideanSpace ℝ (Fin n)}
+  {f : EuclideanSpace ℝ (Fin n) → ℝ}
+  {g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ}
+  [Moussu.Literature.Inputs] (hf : AnalyticAt ℝ f p) (hg : AnalyticAt ℝ g p)
+  (hs : ∀ᶠ (z : EuclideanSpace ℝ (Fin n)) in nhds p, ∀ (v w : EuclideanSpace ℝ (Fin n)), ((g z) v) w = ((g z) w) v)
+  (hpos : ∀ᶠ (z : EuclideanSpace ℝ (Fin n)) in nhds p, ∀ (v : EuclideanSpace ℝ (Fin n)), v ≠ 0 → 0 < ((g z) v) v)
+  (hode :
+    ∀ᶠ (t : ℝ) in Filter.atTop,
+      ∃ v, HasDerivAt x v t ∧ ∀ (w : EuclideanSpace ℝ (Fin n)), ((g (x t)) v) w = (fderiv ℝ f (x t)) w)
+  (ht : Filter.Tendsto x Filter.atTop (nhds p)) (H : EuclideanSpace ℝ (Fin n) → ℝ) (hH : AnalyticAt ℝ H p) :
+  (∀ᶠ (t : ℝ) in Filter.atTop, H (x t) = 0) ∨
+    (∀ᶠ (t : ℝ) in Filter.atTop, 0 < H (x t)) ∨ ∀ᶠ (t : ℝ) in Filter.atTop, H (x t) < 0
+info: formal/MoussuProof.lean:28695:0: 'Moussu.moussu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28697:0: Moussu.ManifoldFlow.set_germ.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M] [ChartedSpace (Moussu.Graph.Axis n) M]
+  [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M} {x : ℝ → M} {f : M → ℝ}
+  {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hx : ∀ᶠ (t : ℝ) in Filter.atTop, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ht : Filter.Tendsto x Filter.atTop (nhds p)) {S : Set M} (hs : Moussu.ManifoldFlow.DefinableGerm n p S) :
+  ∃ T, 0 ≤ T ∧ (x '' Set.Ici T ⊆ S ∨ Disjoint (x '' Set.Ici T) S)
+info: formal/MoussuProof.lean:28698:0: 'Moussu.ManifoldFlow.set_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28700:0: Moussu.ManifoldFlow.moussu_of_singleton.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (Moussu.Graph.Axis n) M] [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M}
+  {x : ℝ → M} {f H : M → ℝ} {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} [T2Space M]
+  [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hc : ContinuousOn x (Set.Ici 0)) (hx : ∀ t > 0, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ho : {z | MapClusterPt z Filter.atTop x} = {p})
+  (hH : ContMDiffAt (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ H p) :
+  (∀ᶠ (t : ℝ) in Filter.atTop, H (x t) = 0) ∨
+    (∀ᶠ (t : ℝ) in Filter.atTop, 0 < H (x t)) ∨ ∀ᶠ (t : ℝ) in Filter.atTop, H (x t) < 0
+info: formal/MoussuProof.lean:28701:0: 'Moussu.ManifoldFlow.moussu_of_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28703:0: Moussu.ManifoldFlow.hypersurface_germ.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (Moussu.Graph.Axis n) M] [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M}
+  {x : ℝ → M} {f : M → ℝ} {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} [T2Space M] {S : Set M}
+  [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hc : ContinuousOn x (Set.Ici 0)) (hx : ∀ t > 0, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ho : {z | MapClusterPt z Filter.atTop x} = {p}) (hS : Moussu.ManifoldFlow.LocalEquation n S p) :
+  ∃ T, 0 ≤ T ∧ (x '' Set.Ici T ⊆ S ∨ Disjoint (x '' Set.Ici T) S)
+info: formal/MoussuProof.lean:28704:0: 'Moussu.ManifoldFlow.hypersurface_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28706:0: Moussu.ManifoldFlow.all_or_finite.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (Moussu.Graph.Axis n) M] [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M}
+  {x : ℝ → M} {f : M → ℝ} {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} [T2Space M] {S : Set M}
+  [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hc : ContinuousOn x (Set.Ici 0)) (hx : ∀ t > 0, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ho : {z | MapClusterPt z Filter.atTop x} = {p}) (hS : Moussu.ManifoldFlow.LocalEquation n S p)
+  (hlocal : ∀ t ∈ Set.Ici 0, Moussu.ManifoldFlow.LocalEquation n S (x t)) :
+  x '' Set.Ici 0 ⊆ S ∨ {t | t ∈ Set.Ici 0 ∧ x t ∈ S}.Finite
+info: formal/MoussuProof.lean:28707:0: 'Moussu.ManifoldFlow.all_or_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28709:0: Moussu.ManifoldFlow.zeros.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M] [ChartedSpace (Moussu.Graph.Axis n) M]
+  [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M} {x : ℝ → M} {f H : M → ℝ}
+  {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} [T2Space M] [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hc : ContinuousOn x (Set.Ici 0)) (hx : ∀ t > 0, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ho : {z | MapClusterPt z Filter.atTop x} = {p})
+  (hH : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ H) :
+  (∀ t ≥ 0, H (x t) = 0) ∨ {t | t ∈ Set.Ici 0 ∧ H (x t) = 0}.Finite
+info: formal/MoussuProof.lean:28710:0: 'Moussu.ManifoldFlow.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28712:0: Moussu.ManifoldFlow.all_or_finite_in_open.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (Moussu.Graph.Axis n) M] [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M}
+  {x : ℝ → M} {f : M → ℝ} {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} {S U : Set M} [T2Space M]
+  [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hc : ContinuousOn x (Set.Ici 0)) (hx : ∀ t > 0, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ho : {z | MapClusterPt z Filter.atTop x} = {p}) (hu : IsOpen U) (hp : p ∈ U) (himage : x '' Set.Ici 0 ⊆ U)
+  (hclosed : IsClosed (Subtype.val ⁻¹' S)) (hl : ∀ z ∈ U, z ∈ S → Moussu.ManifoldFlow.LocalEquation n S z) :
+  x '' Set.Ici 0 ⊆ S ∨ {t | t ∈ Set.Ici 0 ∧ x t ∈ S}.Finite
+info: formal/MoussuProof.lean:28713:0: 'Moussu.ManifoldFlow.all_or_finite_in_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28715:0: Moussu.ManifoldFlow.all_or_finite_closed.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (Moussu.Graph.Axis n) M] [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M}
+  {x : ℝ → M} {f : M → ℝ} {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} {S : Set M} [T2Space M]
+  [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hc : ContinuousOn x (Set.Ici 0)) (hx : ∀ t > 0, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ho : {z | MapClusterPt z Filter.atTop x} = {p}) (hclosed : IsClosed S)
+  (hl : ∀ z ∈ S, Moussu.ManifoldFlow.LocalEquation n S z) : x '' Set.Ici 0 ⊆ S ∨ {t | t ∈ Set.Ici 0 ∧ x t ∈ S}.Finite
+info: formal/MoussuProof.lean:28716:0: 'Moussu.ManifoldFlow.all_or_finite_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28718:0: Moussu.ManifoldFlow.hypersurface_representative.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (Moussu.Graph.Axis n) M] [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M}
+  {x : ℝ → M} {f : M → ℝ} {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} {S : Set M} [T2Space M]
+  [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hc : ContinuousOn x (Set.Ici 0)) (hx : ∀ t > 0, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ho : {z | MapClusterPt z Filter.atTop x} = {p}) (hS : Moussu.ManifoldFlow.LocalEquation n S p) :
+  ∃ U,
+    IsOpen U ∧
+      p ∈ U ∧
+        IsClosed (Subtype.val ⁻¹' S) ∧
+          (∃ T, 0 ≤ T ∧ x '' Set.Ici T ⊆ U) ∧
+            ∀ (T : ℝ), 0 ≤ T → x '' Set.Ici T ⊆ U → x '' Set.Ici T ⊆ S ∨ {t | t ∈ Set.Ici T ∧ x t ∈ S}.Finite
+info: formal/MoussuProof.lean:28719:0: 'Moussu.ManifoldFlow.hypersurface_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28721:0: Moussu.ManifoldFlow.first_order_set_germ.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M]
+  [ChartedSpace (Moussu.Graph.Axis n) M] [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M}
+  {x : ℝ → M} {f : M → ℝ} {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M}
+  {e : OpenPartialHomeomorph M (Moussu.Graph.Axis n)} {S : Set M} [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hx : ∀ᶠ (t : ℝ) in Filter.atTop, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ht : Filter.Tendsto x Filter.atTop (nhds p))
+  (he : e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M) (hp : p ∈ e.source)
+  (φ : Moussu.RealFO.lang.Formula (Fin n)) (hs : ∀ᶠ (z : M) in nhds p, z ∈ S ↔ φ.Realize fun i => (↑e z).ofLp i) :
+  ∃ T, 0 ≤ T ∧ (x '' Set.Ici T ⊆ S ∨ Disjoint (x '' Set.Ici T) S)
+info: formal/MoussuProof.lean:28722:0: 'Moussu.ManifoldFlow.first_order_set_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28724:0: Moussu.ManifoldFlow.first_order.{u_1} {n : ℕ} {M : Type u_1} [TopologicalSpace M] [ChartedSpace (Moussu.Graph.Axis n) M]
+  [IsManifold (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M] {p : M} {x : ℝ → M} {f : M → ℝ}
+  {g : Moussu.ManifoldFlow.Metric (Moussu.Graph.Axis n) M} {e : OpenPartialHomeomorph M (Moussu.Graph.Axis n)}
+  [Moussu.Literature.Inputs]
+  (hf : ContMDiff (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) (modelWithCornersSelf ℝ ℝ) ⊤ f)
+  (hx : ∀ᶠ (t : ℝ) in Filter.atTop, Moussu.ManifoldFlow.EquationAt g f x t)
+  (ht : Filter.Tendsto x Filter.atTop (nhds p))
+  (he : e ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (Moussu.Graph.Axis n)) ⊤ M) (hp : p ∈ e.source)
+  (φ : Moussu.RealFO.lang.Formula (Fin n)) :
+  (∀ᶠ (t : ℝ) in Filter.atTop, φ.Realize fun i => (↑e (x t)).ofLp i) ∨
+    ∀ᶠ (t : ℝ) in Filter.atTop, ¬φ.Realize fun i => (↑e (x t)).ofLp i
+info: formal/MoussuProof.lean:28725:0: 'Moussu.ManifoldFlow.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28728:0: 'Moussu.RealFO.interprets_iff_ran' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28729:0: 'Moussu.RealFO.formula_iff_ranSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28730:0: 'Moussu.ManifoldFlow.definable_germ_iff_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28731:0: 'Moussu.Representative.restricted_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28732:0: 'Moussu.Representative.no_equation_at_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28760:0: 'Moussu.conditional_strong_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MoussuProof.lean:28761:0: 'Moussu.conditional_definable_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5922/5926] Built Statement (2.5s)
+info: formal/Statement.lean:190:0: 'Statement.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Statement.lean:191:0: 'Statement.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Statement.lean:192:0: 'Statement.moussu' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Statement.lean:193:0: 'Statement.all_or_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Statement.lean:194:0: 'Statement.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Statement.lean:195:0: 'Statement.analytic_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [5924/5926] Built Answer (1.8s)
+info: formal/Answer.lean:159:0: 'Answer.defines' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Answer.lean:160:0: 'Answer.miller_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Answer.lean:161:0: 'Answer.preparation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Answer.lean:162:0: 'Answer.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5926 jobs).
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3min 17.870s
+CPU time consumed: 7min 12.538s
+Memory peak: 8.6M
+Memory swap peak: 0B
