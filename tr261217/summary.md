@@ -10,6 +10,7 @@ Fixed vocabulary only. No cell is cut: long cells hold their full text. The same
 | ctl-ax-v4.34.1-cur | control |  |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | NegCtl.ax_good (NegCtl.AxiomsCtl): only standard axioms []; NegCtl.ax_sorry (NegCtl.AxiomsCtl): axioms outside propext / Quot.sound / Classical.choice: sorryAx [sorryAx]; NegCtl.ax_extra (NegCtl.AxiomsCtl): axioms outside propext / Quot.sound / Classical.choice: NegCtl.axExtra [NegCtl.axExtra]; NegCtl.ax_classical (NegCtl.AxiomsCtl): only standard axioms [propext, Classical.choice, Quot.sound]; NegCtl.ax_native (NegCtl.AxiomsNative): axioms outside propext / Quot.sound / Classical.choice: NegCtl.ax_native._native.native_decide.ax_1_1 [NegCtl.ax_native._native.native_decide.ax_1_1] |  |
 | ctl-ax-v4.35.0-rc2-cur | control |  |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | NegCtl.ax_good (NegCtl.AxiomsCtl): only standard axioms []; NegCtl.ax_sorry (NegCtl.AxiomsCtl): axioms outside propext / Quot.sound / Classical.choice: sorryAx [sorryAx]; NegCtl.ax_extra (NegCtl.AxiomsCtl): axioms outside propext / Quot.sound / Classical.choice: NegCtl.axExtra [NegCtl.axExtra]; NegCtl.ax_classical (NegCtl.AxiomsCtl): only standard axioms [propext, Classical.choice, Quot.sound]; NegCtl.ax_native (NegCtl.AxiomsNative): axioms outside propext / Quot.sound / Classical.choice: NegCtl.ax_native._native.native_decide.ax_1_1 [NegCtl.ax_native._native.native_decide.ax_1_1] |  |
 | 14c7d895 | B | H0W4RD-dev/erdos-617-proof |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | Erdos617.erdos_617 (Erdos617): only standard axioms [propext, Classical.choice, Quot.sound] |  |
+| 9f35957f | B | jvvk/mathematics |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | Hankel456683.headline (LeanProofs.Hankel456683.Headline): only standard axioms [propext, Classical.choice, Quot.sound]; Hankel456683.D_eq_det_ciglerH (LeanProofs.Hankel456683.Headline): only standard axioms [propext, Classical.choice, Quot.sound] |  |
 
 ## Row details
 
@@ -58,3 +59,13 @@ Per row: the commit and who chose it, the runner's job.py, the cache step, the e
 - runner job.py sha256: b9d543ff49bb2c47c2247809a459934d1027ca0ff00505f34db10cdd8fa6bdf4
 - cache_get: ran (`lake exe cache get`, exit 0, 57.9 s)
 - theorem Erdos617.erdos_617 in Erdos617: axioms beyond the standard three: none
+
+### 9f35957f
+
+- repo: jvvk/mathematics; commit: d531ca5e5f231c1b8d271945b07311cfec1b9dd0 (pinned in the claim)
+- recipe: build-axioms; toolchain: leanprover/lean4:v4.34.0; result: ctl_copy/out/9f35957f.a1
+- runner job.py sha256: b9d543ff49bb2c47c2247809a459934d1027ca0ff00505f34db10cdd8fa6bdf4
+- cache_get: ran (`lake exe cache get`, exit 0, 81.3 s)
+- theorem Hankel456683.headline in LeanProofs.Hankel456683.Headline: axioms beyond the standard three: none
+- theorem Hankel456683.D_eq_det_ciglerH in LeanProofs.Hankel456683.Headline: axioms beyond the standard three: none
+
