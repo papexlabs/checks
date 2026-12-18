@@ -1,0 +1,1099 @@
+# step 4 build-modules started 2026-12-17T23:43:21Z as j0f4769c3x4c8bb9dcc8 in /home/j0f4769c3x4c8bb9dcc8/repo/lean
+# command: lake build Minimax67 Statement67
+Running as unit: chk1-0f4769c3-a1-04-build-modules.service
+⚠ [18588/18808] Replayed Solution
+warning: Solution.lean:6538:20: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} {s : Finset α}, s ≠ ∅ ↔ s.Nonempty
+instead of
+  ∀ {α : Type u_1} {s : Finset α}, s.Nonempty ↔ s ≠ ∅
+warning: Solution.lean:6568:22: `Finset.nonempty_iff_ne_empty` has been deprecated: Use `Finset.ne_empty_iff_nonempty` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Type u_1} {s : Finset α}, s ≠ ∅ ↔ s.Nonempty
+instead of
+  ∀ {α : Type u_1} {s : Finset α}, s.Nonempty ↔ s ≠ ∅
+warning: Solution.lean:7097:64: Try this:
+  ∀ᵉ̵ (̵i₁ ∈ A)̵,̲ (̵∀̲ ̲j₁ ∈ A)̵,̲ (̵∀̲ ̲i₂ ∈ A)̵,̲ (̵∀̲ ̲j₂ ∈ A)̵
+
+The basic `∀` syntax is preferred over `∀ᵉ`.
+warning: Solution.lean:7690:8: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [18999/19597] Replayed Order67
+info: Order67.lean:49:0: 'PA757.obstruction67' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Order67.lean:82:0: 'PA757.exact67_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19001/19597] Replayed Q8
+info: Q8.lean:432:0: def PA757.NoQ8 : System ℝ → Prop :=
+fun H =>
+  ∀ (g : Fin 8 → ℝ),
+    Function.Injective g →
+      {g 0, g 2, g 3} ∈ H →
+        {g 1, g 3, g 4} ∈ H →
+          {g 0, g 4, g 5} ∈ H → {g 1, g 5, g 6} ∈ H → {g 0, g 6, g 7} ∈ H → {g 1, g 7, g 2} ∈ H → False
+info: Q8.lean:433:0: 'PA757.ap_noQ8' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19003/19597] Replayed Simultaneous
+info: Simultaneous.lean:189:0: @simultaneous67 : ∀ {F : Finset ℝ},
+  Critical67 F →
+    ∃ I,
+      FullHigh (apEdges F) I ∧
+        Subcubic (del (apEdges F) I) ∧
+          ∀ J ⊆ I,
+            J.card ≤ 16 ∧
+              (del (apEdges F) J).Nonempty ∧
+                (verts (del (apEdges F) J)).card + J.card = 67 ∧
+                  (del (apEdges F) J).card + 4 * J.card = 65 ∧
+                    tau (del (apEdges F) J) + J.card = 30 ∧
+                      slack (del (apEdges F) J) = 1 ∧
+                        isolates (apEdges F) J = ∅ ∧
+                          ∃ P ∈ comps (del (apEdges F) J),
+                            slack P = 1 ∧ ∀ Q ∈ comps (del (apEdges F) J), Q ≠ P → slack Q = 0
+info: Simultaneous.lean:190:0: 'PA757.Review.simultaneous67' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19005/19597] Replayed Contacts
+info: Contacts.lean:156:0: @four_links : ∀ {α : Type u_2} [inst : DecidableEq α] {H : System α} {x : α} [Infinite α],
+  InA H →
+    Sparse H →
+      slack H ≤ 1 →
+        deg H x = 4 →
+          have F := del H {x};
+          have L := linkDemands H F;
+          Finset.card L = 4 ∧
+            (∀ P ∈ L, P.card = 2 ∧ ∀ p ∈ P, ∀ q ∈ P, ¬(adjGraph F).Adj p q) ∧
+              (∀ P ∈ L, ∀ Q ∈ L, P ≠ Q → Disjoint P Q) ∧ ¬CanMeet F L ∧ ∀ D ⊂ L, CanMeet F D
+info: Contacts.lean:157:0: 'PA757.Review.four_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Contacts.lean:158:0: @component_inputs : ∀ {α : Type u_2} [inst : DecidableEq α] {H C : System α} [Infinite α],
+  InA H →
+    Sparse H →
+      slack H ≤ 1 →
+        Subcubic H →
+          C ∈ comps H →
+            InA C ∧
+              Sparse C ∧
+                Subcubic C ∧
+                  Noncubic C ∧
+                    CutFree C ∧
+                      0 ≤ slack C ∧
+                        slack C ≤ 1 ∧
+                          Finset.card C + 2 ≤ (verts C).card ∧ ↑(verts C).card ≤ ↑(Finset.card C) + 4 + 3 * slack C
+info: Contacts.lean:159:0: 'PA757.Review.component_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19007/19597] Replayed Fresh
+info: Fresh.lean:249:0: 'PA757.Review.two_unavailable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fresh.lean:250:0: 'PA757.Review.tool_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Fresh.lean:251:0: 'PA757.Review.tool_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19009/19597] Replayed Incidence
+info: Incidence.lean:252:0: 'PA757.Review.clean_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:253:0: 'PA757.Review.tight_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:254:0: 'PA757.Review.incompatible_nonleaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:322:0: 'PA757.Review.star_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Incidence.lean:323:0: 'PA757.Review.positive_no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19012/19597] Replayed Numerics
+info: Numerics.lean:159:0: 'PA757.Review.Num.five_mark_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Numerics.lean:160:0: 'PA757.Review.Num.low_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Numerics.lean:161:0: 'PA757.Review.Num.last_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Numerics.lean:162:0: 'PA757.Review.Num.tight_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Numerics.lean:163:0: 'PA757.Review.Num.tight_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Numerics.lean:164:0: 'PA757.Review.Num.positive_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Numerics.lean:165:0: 'PA757.Review.Num.eight_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19014/19597] Replayed Charge
+info: Charge.lean:153:0: @charge : ∀ {P : System ℝ} {ι : Type u_2} [DecidableEq ι] {A : Finset ι} {r : ι → System ℝ},
+  LargeInput →
+    Admissible P →
+      Connected P →
+        slack P = 1 →
+          (∀ i ∈ A, Bridge P (r i)) →
+            Restored P A r →
+              35 ≤ (verts P).card + 7 * A.card → (verts P).card + 7 * A.card ≤ 67 → A.card ≤ (clean P).card
+info: Charge.lean:154:0: 'PA757.Review.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Charge.lean:155:0: 'PA757.Review.count_assignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Charge.lean:156:0: @finish_charges : ∀ {P : System ℝ} {ι : Type u_2} [DecidableEq ι] {A : Finset ι} {r : ι → System ℝ},
+  LargeInput →
+    Admissible P →
+      Connected P →
+        slack P = 1 →
+          WeightBound P →
+            ∀ (s u j : ℕ),
+              (verts P).card + 3 * s + 10 * u + j = 67 →
+                Finset.card P + s + 7 * u + 4 * j = 65 →
+                  s + 2 * u ≤ j + A.card →
+                    (verts P).card + 7 * A.card ≤ 67 → (∀ i ∈ A, Bridge P (r i)) → Restored P A r → False
+info: Charge.lean:157:0: 'PA757.Review.finish_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19016/19597] Replayed Large
+info: Large.lean:206:0: 'PA757.Review.cap_prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Large.lean:207:0: 'PA757.Review.three_links_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Large.lean:256:0: large_contact : TightLeafInput → TightSizeInput → LargeInput
+info: Large.lean:257:0: 'PA757.Review.incompatible_loss_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Large.lean:258:0: 'PA757.Review.large_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19018/19597] Replayed Base67
+info: Base67.lean:130:0: subcubic_exclusion : SubcubicInput → ∀ {F : Finset ℝ}, Critical67 F → ¬Subcubic (apEdges F)
+info: Base67.lean:131:0: 'PA757.Review.subcubic_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Base67.lean:132:0: 'PA757.Review.subcubic_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Base67.lean:133:0: initial67 : SubcubicInput →
+  ∀ {F : Finset ℝ},
+    Critical67 F →
+      ∃ I,
+        FullHigh (apEdges F) I ∧
+          I.Nonempty ∧
+            Subcubic (del (apEdges F) I) ∧
+              ∃ P ∈ comps (del (apEdges F) I),
+                slack P = 1 ∧ WeightBound P ∧ ∀ Q ∈ comps (del (apEdges F) I), Q ≠ P → slack Q = 0
+info: Base67.lean:134:0: 'PA757.Review.initial67' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19020/19597] Replayed Demand
+info: Demand.lean:206:0: 'PA757.Review.Demands.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19022/19597] Replayed LinkAPI
+info: LinkAPI.lean:214:0: 'PA757.Review.Demands.no_two_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19024/19597] Replayed Three
+info: Three.lean:266:0: 'PA757.Review.Demands.three_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Three.lean:267:0: 'PA757.Review.Demands.three_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Three.lean:268:0: 'PA757.Review.Demands.three_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19026/19597] Replayed Cross4
+info: Cross4.lean:164:0: 'PA757.Review.Demands.all_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19028/19597] Replayed Duo
+info: Duo.lean:188:0: @Demands.two_classification : ∀ {F D A B : sys},
+  Demands F D → Tools F D → touched F D = {A, B} → A ≠ B → Duo F D A B ∨ Duo F D B A
+info: Duo.lean:189:0: 'PA757.Review.Demands.two_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19030/19597] Replayed Small
+info: Small.lean:213:0: 'PA757.Review.Raised.forbid_tight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Small.lean:214:0: 'PA757.Review.Raised.tight_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19032/19597] Replayed Tight
+info: Tight.lean:198:0: tight_through : SubcubicInput → No21Input → SmallInput → ∀ n ≤ 67, TightThrough n
+info: Tight.lean:199:0: 'PA757.Review.tight_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19034/19597] Replayed Stage
+info: Stage.lean:185:0: 'PA757.Review.into_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stage.lean:186:0: 'PA757.Review.Stage.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19036/19597] Replayed Merge
+info: Merge.lean:183:0: 'PA757.Review.Stage.zone_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Merge.lean:184:0: 'PA757.Review.Stage.zone_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19038/19597] Replayed Eight
+info: Eight.lean:155:0: 'PA757.Review.eight_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Eight.lean:156:0: 'PA757.Review.Raised.three_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19040/19597] Replayed Next
+info: Next.lean:100:0: ready_stage : SubcubicInput →
+  SmallInput → TightThrough 67 → ∀ {U : Finset ℝ}, Critical67 U → ∃ I P, Stage (apEdges U) I P ∧ (verts P).card ≠ 8
+info: Next.lean:101:0: 'PA757.Review.ready_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19042/19597] Replayed Satellite
+info: Satellite.lean:138:0: 'PA757.Review.Stage.satellite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19044/19597] Replayed Bridges
+info: Bridges.lean:115:0: 'PA757.Review.Stage.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19046/19597] Replayed Counting
+info: Counting.lean:180:0: 'PA757.Review.Stage.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Counting.lean:181:0: 'PA757.Review.Stage.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Counting.lean:182:0: 'PA757.Review.Stage.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19048/19597] Replayed Conclude
+info: Conclude.lean:61:0: def PA757.Review.SubcubicInput : Prop :=
+∀ (H : System ℝ),
+  InA H →
+    Subcubic H →
+      Noncubic H →
+        CutFree H →
+          Finset.card H ≤ 65 →
+            Num.chamber ↑(verts H).card ↑(Finset.card H) ↑(tau H) ∧
+              Num.leafBound ↑(verts H).card ↑(Finset.card H) ↑(tau H) ↑(leaves H).card
+info: Conclude.lean:62:0: def PA757.Review.Num.chamber : ℤ → ℤ → ℤ → Prop :=
+fun n m t => 0 ≤ Num.z n m t ∧ (Num.z n m t ≤ 1 → Num.s n m t < 0 → n = 9 ∨ n % 4 = 1)
+info: Conclude.lean:63:0: def PA757.Review.Num.leafBound : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun n m t L => 9 * Num.z n m t ≤ 54 → 0 < L → Num.lowOrder n ∧ (n = 22 → L ≤ 1)
+info: Conclude.lean:64:0: def PA757.Review.Num.lowOrder : ℤ → Prop :=
+fun n => n = 3 ∨ n = 10 ∨ n = 22 ∨ n = 34 ∨ n = 38 ∨ n = 46 ∨ n = 50 ∨ n = 58
+info: Conclude.lean:65:0: def PA757.Review.No21Input : Prop :=
+∀ (H : System ℝ), InA H → Subcubic H → CutFree H → (verts H).card = 21 → Finset.card H = 18 → tau H = 9 → False
+info: Conclude.lean:66:0: def PA757.Review.SmallInput : Prop :=
+∀ (A : sys),
+  Admissible A →
+    Connected A →
+      slack A = 0 →
+        (verts A).card = 10 ∨ (verts A).card = 17 →
+          PQR A ∧ P32 A ∧ ((verts A).card = 17 → ∀ (f : ℝ), deg A f ≠ 1) ∧ ((verts A).card = 10 → (leaves A).card ≤ 1)
+info: Conclude.lean:67:0: def PA757.Review.PQR : sys → Prop :=
+fun A =>
+  ∀ (x : ℝ) (e f : link) (p q : ℝ),
+    x ∉ verts A →
+      Finset.card e = 2 →
+        Finset.card f = 2 →
+          e ⊆ verts A →
+            f ⊆ verts A →
+              p ∈ verts A →
+                q ∈ verts A →
+                  p ≠ q →
+                    Disjoint e f →
+                      p ∉ e →
+                        p ∉ f →
+                          q ∉ e →
+                            q ∉ f → Admissible (insert (insert x e) (insert (insert x f) A)) → CanMeet A {e, f, {p, q}}
+info: Conclude.lean:68:0: def PA757.Review.P32 : sys → Prop :=
+fun A =>
+  ∀ (e : link) (p q r : ℝ),
+    Finset.card e = 2 →
+      e ⊆ verts A →
+        (∀ u ∈ e, ∀ v ∈ e, ¬(adjGraph A).Adj u v) →
+          p ∈ verts A →
+            q ∈ verts A →
+              r ∈ verts A →
+                p ≠ q →
+                  p ≠ r →
+                    q ≠ r →
+                      p ∉ e →
+                        q ∉ e →
+                          r ∉ e →
+                            ((verts A).card = 17 ∨ ∃ z, deg A z = 1 ∧ z ∉ e ∧ z ≠ p ∧ z ≠ q ∧ z ≠ r) →
+                              CanMeet A {e, {p}, {q}} ∨ CanMeet A {e, {p}, {r}} ∨ CanMeet A {e, {q}, {r}}
+info: Conclude.lean:69:0: exact67_of_inputs : SubcubicInput → No21Input → SmallInput → Chain.Exact 67 38
+info: Conclude.lean:70:0: 'PA757.Review.exact67_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19052/19597] Replayed MarkCost
+info: MarkCost.lean:137:0: 'PA757.Review.Psi.cost_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkCost.lean:138:0: 'PA757.Review.Psi.cost_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19054/19597] Replayed Split
+info: Split.lean:268:0: 'PA757.Review.Psi.Prior.splitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Split.lean:269:0: 'PA757.Review.Psi.Prior.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19056/19597] Replayed Growth
+info: Growth.lean:168:0: 'PA757.Review.Psi.fork_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19058/19597] Replayed Bounds
+info: Bounds.lean:128:0: 'PA757.Review.Psi.Light.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19060/19597] Replayed Reserve
+info: Reserve.lean:108:0: 'PA757.Review.Psi.short_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19062/19597] Replayed HallCost
+info: HallCost.lean:190:0: 'PA757.Review.Psi.Pieces.short_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: HallCost.lean:191:0: 'PA757.Review.Psi.Pieces.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19064/19597] Replayed Pairs
+info: Pairs.lean:162:0: 'PA757.Review.Psi.Light.serve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19066/19597] Replayed Residual
+info: Residual.lean:145:0: 'PA757.Review.Psi.Light.serve128' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19068/19597] Replayed Five
+info: Five.lean:111:0: 'PA757.Review.Psi.Light.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19070/19597] Replayed Narrow
+info: Narrow.lean:125:0: 'PA757.Review.Psi.Narrow.incomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19072/19597] Replayed Partial
+info: Partial.lean:112:0: 'PA757.Review.Psi.Light.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Partial.lean:113:0: 'PA757.Review.Psi.Light.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19074/19597] Replayed HomeCost
+info: HomeCost.lean:126:0: 'PA757.Review.Psi.home_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19076/19597] Replayed HomeJoin
+info: HomeJoin.lean:144:0: 'PA757.Review.Psi.Light.home_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19078/19597] Replayed Persist
+info: Persist.lean:128:0: 'PA757.Review.Psi.Light.persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Persist.lean:129:0: 'PA757.Review.Psi.Light.hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Persist.lean:130:0: 'PA757.Review.Psi.Light.fork_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19080/19597] Replayed SeenAll
+info: SeenAll.lean:105:0: 'PA757.Review.Psi.Light.seen128' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SeenAll.lean:106:0: 'PA757.Review.Psi.Light.with_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19082/19597] Replayed BadTwo
+info: BadTwo.lean:114:0: 'PA757.Review.Psi.Light.bad_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19084/19597] Replayed Triangle
+info: Triangle.lean:114:0: 'PA757.Review.Psi.Light.edge_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Triangle.lean:115:0: 'PA757.Review.Psi.Light.incomp_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19086/19597] Replayed NewPins
+info: NewPins.lean:110:0: 'PA757.Review.Psi.outer_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: NewPins.lean:111:0: 'PA757.Review.Psi.insert_cold_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19088/19597] Replayed AddCold
+info: AddCold.lean:125:0: 'PA757.Review.Psi.ColdSet.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AddCold.lean:126:0: 'PA757.Review.Psi.ColdSet.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19090/19597] Replayed BlockCost
+info: BlockCost.lean:165:0: 'PA757.Review.Psi.ColdSet.nonsep' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19092/19597] Replayed Change
+info: Change.lean:243:0: 'PA757.Review.Psi.Change.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Change.lean:244:0: 'PA757.Review.Psi.Change.tau_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19094/19597] Replayed Collapse
+info: Collapse.lean:104:0: 'PA757.Review.Psi.Change.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19096/19597] Replayed Halves
+info: Halves.lean:191:0: 'PA757.Review.Psi.Divided.d_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Halves.lean:192:0: 'PA757.Review.Psi.Divided.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19098/19597] Replayed OnSides
+info: OnSides.lean:126:0: 'PA757.Review.Psi.Divided.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OnSides.lean:127:0: 'PA757.Review.Psi.Change.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19100/19597] Replayed Shifted
+info: Shifted.lean:150:0: 'PA757.Review.Psi.Change.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19102/19597] Replayed FixedCost
+info: FixedCost.lean:190:0: 'PA757.Review.Psi.Fixed.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedCost.lean:191:0: 'PA757.Review.Psi.Fixed.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19104/19597] Replayed ReplaceCost
+info: ReplaceCost.lean:98:0: 'PA757.Review.Psi.Change.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReplaceCost.lean:99:0: 'PA757.Review.Psi.Change.fixed_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19106/19597] Replayed Trim
+info: Trim.lean:224:0: 'PA757.Review.Psi.trim_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Trim.lean:225:0: 'PA757.Review.Psi.Light.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19108/19597] Replayed SupportStep
+info: SupportStep.lean:173:0: 'PA757.Review.Psi.Light.shed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SupportStep.lean:174:0: 'PA757.Review.Psi.Shed.resolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19110/19597] Replayed OldStar
+info: OldStar.lean:246:0: 'PA757.Review.Psi.Shed.star_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19112/19597] Replayed Aim
+info: Aim.lean:102:0: 'PA757.Review.Psi.select_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19114/19597] Replayed Through
+info: Through.lean:135:0: 'PA757.Review.Psi.Shed.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19116/19597] Replayed Strip
+info: Strip.lean:101:0: 'PA757.Review.Psi.Shed.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Strip.lean:102:0: 'PA757.Review.Psi.Shed.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19118/19597] Replayed Trio
+info: Trio.lean:114:0: 'PA757.Review.Psi.Shed.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19120/19597] Replayed TriSide
+info: TriSide.lean:102:0: 'PA757.Review.Psi.Trio.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TriSide.lean:103:0: 'PA757.Review.Psi.TriangleMarks.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19122/19597] Replayed TriCross
+info: TriCross.lean:72:0: 'PA757.Review.Psi.Post.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TriCross.lean:73:0: 'PA757.Review.Psi.Post.free_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19124/19597] Replayed TriCount
+info: TriCount.lean:124:0: 'PA757.Review.Psi.TriFail.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19126/19597] Replayed TriLarge
+info: TriLarge.lean:104:0: 'PA757.Review.Psi.TriFail.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19128/19597] Replayed AvoidFork
+info: AvoidFork.lean:114:0: 'PA757.Review.Psi.TriFail.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19130/19597] Replayed Primary
+info: Primary.lean:110:0: 'PA757.Review.Psi.Prior.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Primary.lean:111:0: 'PA757.Review.Psi.Prior.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19132/19597] Replayed FiveReq
+info: FiveReq.lean:145:0: 'PA757.Review.Psi.FiveReq.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19134/19597] Replayed FiveSides
+info: FiveSides.lean:153:0: 'PA757.Review.Psi.FiveSides.spans' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19136/19597] Replayed FiveBoth
+info: FiveBoth.lean:114:0: 'PA757.Review.Psi.FiveReq.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FiveBoth.lean:115:0: 'PA757.Review.Psi.FiveSides.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19138/19597] Replayed LinkTotals
+info: LinkTotals.lean:109:0: 'PA757.Review.Psi.five_from_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19140/19597] Replayed LowCases
+info: LowCases.lean:97:0: 'PA757.Review.Psi.Prior.low_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19142/19597] Replayed LowRows
+info: LowRows.lean:115:0: 'PA757.Review.Psi.DoubleLeaf.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19144/19597] Replayed LowMoves
+info: LowMoves.lean:125:0: 'PA757.Review.Psi.Ternary.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowMoves.lean:126:0: 'PA757.Review.Psi.Binary.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19146/19597] Replayed LowTable
+info: LowTable.lean:81:0: 'PA757.Review.Psi.Prior.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowTable.lean:82:0: 'PA757.Review.Psi.Prior.low_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19148/19597] Replayed Neighbour
+info: Neighbour.lean:98:0: 'PA757.Review.Psi.Eligible.neighbour' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19150/19597] Replayed MidFork
+info: MidFork.lean:99:0: 'PA757.Review.Psi.Prior.fork_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19152/19597] Replayed Outside
+info: Outside.lean:86:0: 'PA757.Review.Psi.outside_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Outside.lean:87:0: 'PA757.Review.Psi.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19154/19597] Replayed FourPairs
+info: FourPairs.lean:94:0: 'PA757.Review.Psi.four_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19156/19597] Replayed MidTwo
+info: MidTwo.lean:121:0: 'PA757.Review.Psi.Regular.one_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19158/19597] Replayed MidCorner
+info: MidCorner.lean:73:0: 'PA757.Review.Psi.Regular.leaf_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19160/19597] Replayed MidLeaf
+info: MidLeaf.lean:140:0: 'PA757.Review.Psi.Regular.leaf_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19162/19597] Replayed Medium
+info: Medium.lean:110:0: 'PA757.Review.Psi.Regular.two_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Medium.lean:111:0: 'PA757.Review.Psi.Regular.cross_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19164/19597] Replayed Guard21
+info: Guard21.lean:50:0: 'PA757.Review.Psi.EightTen.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19166/19597] Replayed Outer
+info: Outer.lean:131:0: 'PA757.Review.Psi.NoChallenge.subcubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19168/19597] Replayed First
+info: First.lean:131:0: 'PA757.Review.Psi.Challenge.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: First.lean:132:0: 'PA757.Review.Psi.Challenge.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19170/19597] Replayed Descend
+info: Descend.lean:99:0: 'PA757.Review.Psi.Challenge.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Descend.lean:100:0: 'PA757.Review.Psi.Challenge.all_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19172/19597] Replayed Boundary
+info: Boundary.lean:131:0: 'PA757.Review.Psi.Border.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Boundary.lean:132:0: 'PA757.Review.Psi.Border.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19174/19597] Replayed TwoBorder
+info: TwoBorder.lean:123:0: 'PA757.Review.Psi.Border.choose_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19176/19597] Replayed TwoCold
+info: TwoCold.lean:86:0: 'PA757.Review.Psi.Polar.nonadj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19178/19597] Replayed Attach
+info: Attach.lean:102:0: 'PA757.Review.Psi.Polar.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19180/19597] Replayed BorderTwoEnd
+info: BorderTwoEnd.lean:141:0: 'PA757.Review.Psi.Challenge.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19182/19597] Replayed ThreeBorder
+info: ThreeBorder.lean:115:0: 'PA757.Review.Psi.Challenge.free_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ThreeBorder.lean:116:0: 'PA757.Review.Psi.MarkedIn.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19184/19597] Replayed Cheap
+info: Cheap.lean:107:0: 'PA757.Review.Psi.Cheap.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19186/19597] Replayed ThreeChoices
+info: ThreeChoices.lean:107:0: 'PA757.Review.Psi.Cheap.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19188/19597] Replayed PickCost
+info: PickCost.lean:117:0: 'PA757.Review.Psi.Pick.dxdy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19190/19597] Replayed PickSplit
+info: PickSplit.lean:63:0: 'PA757.Review.Psi.Pick.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19192/19597] Replayed BorderThreeEnd
+info: BorderThreeEnd.lean:58:0: 'PA757.Review.Psi.Challenge.border52' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BorderThreeEnd.lean:59:0: 'PA757.Review.Psi.MarkedIn.cost90' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19194/19597] Replayed AfterOne
+info: AfterOne.lean:86:0: 'PA757.Review.Psi.Challenge.cubic_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19196/19597] Replayed CubicView
+info: CubicView.lean:143:0: 'PA757.Review.Psi.Challenge.view' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19198/19597] Replayed CubicSize
+info: CubicSize.lean:118:0: 'PA757.Review.Psi.View.count2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19200/19597] Replayed Majority
+info: Majority.lean:83:0: 'PA757.Review.Psi.View.see3' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19202/19597] Replayed TwoViews
+info: TwoViews.lean:87:0: 'PA757.Review.Psi.TwoView.unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19204/19597] Replayed JoinHeavy
+info: JoinHeavy.lean:81:0: 'PA757.Review.Psi.TwoView.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19206/19597] Replayed JoinTwo
+info: JoinTwo.lean:53:0: 'PA757.Review.Psi.TwoView.joined_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19208/19597] Replayed JoinOne
+info: JoinOne.lean:72:0: 'PA757.Review.Psi.TwoView.deny_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19210/19597] Replayed JoinedSmall
+info: JoinedSmall.lean:55:0: 'PA757.Review.Psi.TwoView.joined_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19212/19597] Replayed JoinPair
+info: JoinPair.lean:102:0: 'PA757.Review.Psi.TwoView.no_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19214/19597] Replayed Island
+info: Island.lean:128:0: 'PA757.Review.Psi.TwoView.obtain_island' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19216/19597] Replayed IslandGrow
+info: IslandGrow.lean:92:0: 'PA757.Review.Psi.Island.grown' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19218/19597] Replayed IslandMove
+info: IslandMove.lean:73:0: 'PA757.Review.Psi.Island.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19220/19597] Replayed IslandTriangle
+info: IslandTriangle.lean:68:0: 'PA757.Review.Psi.Island.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19222/19597] Replayed IslandLeaves
+info: IslandLeaves.lean:108:0: 'PA757.Review.Psi.Island.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19224/19597] Replayed IslandIdentify
+info: IslandIdentify.lean:90:0: 'PA757.Review.Psi.Island.arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19226/19597] Replayed IslandPath
+info: IslandPath.lean:94:0: 'PA757.Review.Psi.Island.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19228/19597] Replayed IslandEnd
+info: IslandEnd.lean:127:0: 'PA757.Review.Psi.Challenge.cubic_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19230/19597] Replayed SideWing
+info: SideWing.lean:72:0: 'PA757.Review.Psi.Firm.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19232/19597] Replayed WingChoices
+info: WingChoices.lean:156:0: 'PA757.Review.Psi.Paired.excludes_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19234/19597] Replayed WingEnd
+info: WingEnd.lean:85:0: 'PA757.Review.Psi.Paired.all_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19236/19597] Replayed Transfer
+info: Transfer.lean:147:0: 'PA757.Review.Psi.Transfer.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Transfer.lean:148:0: 'PA757.Review.Psi.Transfer.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19238/19597] Replayed SecondDrop
+info: SecondDrop.lean:114:0: 'PA757.Review.Psi.Facing.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SecondDrop.lean:115:0: 'PA757.Review.Psi.Tip.tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19240/19597] Replayed Across
+info: Across.lean:76:0: 'PA757.Review.Psi.Tip.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19242/19597] Replayed AtomCost
+info: AtomCost.lean:95:0: 'PA757.Review.Psi.Facing.firms' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19244/19597] Replayed DualFirm
+info: DualFirm.lean:101:0: 'PA757.Review.Psi.Facing.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19246/19597] Replayed Spread
+info: Spread.lean:98:0: 'PA757.Review.Psi.Facing.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19248/19597] Replayed Stems
+info: Stems.lean:106:0: 'PA757.Review.Psi.Stems.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19250/19597] Replayed ThreeCubic
+info: ThreeCubic.lean:201:0: 'PA757.Review.Psi.ThreeCubic.exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19252/19597] Replayed Abstain
+info: Abstain.lean:79:0: 'PA757.Review.Psi.avoid_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19254/19597] Replayed AvoidCover
+info: AvoidCover.lean:52:0: 'PA757.Review.Psi.avoid_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19256/19597] Replayed CutAdded
+info: CutAdded.lean:66:0: 'PA757.Review.Psi.cut_added' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19258/19597] Replayed Push
+info: Push.lean:51:0: 'PA757.Review.Psi.Stripped.no_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19260/19597] Replayed ThroughLeaf
+info: ThroughLeaf.lean:74:0: 'PA757.Review.Psi.Stripped.add_leaf_forces' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19262/19597] Replayed NoThird
+info: NoThird.lean:174:0: 'PA757.Review.Psi.Challenge.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19264/19597] Replayed Plain
+info: Plain.lean:116:0: 'PA757.Review.Psi.find_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plain.lean:117:0: 'PA757.Review.Psi.Plain.stems' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19266/19597] Replayed Ground
+info: Ground.lean:81:0: 'PA757.Review.Psi.Plain.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19268/19597] Replayed PlainOrder
+info: PlainOrder.lean:95:0: 'PA757.Review.Psi.Ground.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19270/19597] Replayed MovedFour
+info: MovedFour.lean:84:0: 'PA757.Review.Psi.MovedFour.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19272/19597] Replayed MissingLeaf
+info: MissingLeaf.lean:84:0: 'PA757.Review.Psi.MovedFour.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MissingLeaf.lean:85:0: 'PA757.Review.Psi.MovedFour.ineligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19274/19597] Replayed BothFirm
+info: BothFirm.lean:79:0: 'PA757.Review.Psi.Plain.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19276/19597] Replayed FirmLeaf
+info: FirmLeaf.lean:136:0: 'PA757.Review.Psi.FirmLeaf.serve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19278/19597] Replayed NoPlain
+info: NoPlain.lean:242:0: 'PA757.Review.Psi.Challenge.no222' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19280/19597] Replayed Rings
+info: Rings.lean:123:0: 'PA757.Review.Psi.Rings.Frame.not_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19282/19597] Replayed ArcGraph
+info: ArcGraph.lean:200:0: 'PA757.Review.Psi.Rings.Frame.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19284/19597] Replayed ArcSquare
+info: ArcSquare.lean:166:0: 'PA757.Review.Psi.Rings.Frame.hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19286/19597] Replayed ArcClose
+info: ArcClose.lean:196:0: 'PA757.Review.Psi.Rings.Frame.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19288/19597] Replayed ArcWing
+info: ArcWing.lean:108:0: 'PA757.Review.Psi.Rings.Gap.outerDisj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19290/19597] Replayed ArcRoom
+info: ArcRoom.lean:140:0: 'PA757.Review.Psi.Rings.Gap.m_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19292/19597] Replayed ArcMarks
+info: ArcMarks.lean:163:0: 'PA757.Review.Psi.Rings.Gap.weightEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19294/19597] Replayed ArcLoss
+info: ArcLoss.lean:70:0: 'PA757.Review.Psi.Rings.Gap.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19296/19597] Replayed ArcPrice
+info: ArcPrice.lean:156:0: 'PA757.Review.Psi.Rings.Gap.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19298/19597] Replayed ArcParity
+info: ArcParity.lean:90:0: 'PA757.Review.Psi.Rings.Gap.freeF7' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19300/19597] Replayed ArcLink
+info: ArcLink.lean:195:0: 'PA757.Review.Psi.Rings.Gap.joinedA' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19302/19597] Replayed ArcJoin
+info: ArcJoin.lean:93:0: 'PA757.Review.Psi.Rings.Gap.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19304/19597] Replayed ArcRest
+info: ArcRest.lean:112:0: 'PA757.Review.Psi.Rings.Gap.unavailable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19306/19597] Replayed RestPrice
+info: RestPrice.lean:88:0: 'PA757.Review.Psi.Rings.Gap.rest_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19308/19597] Replayed TwoLive
+info: TwoLive.lean:81:0: 'PA757.Review.Psi.Rings.Gap.bothP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19310/19597] Replayed ExtraMarks
+info: ExtraMarks.lean:82:0: 'PA757.Review.Psi.Spare.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19312/19597] Replayed SpareCost
+info: SpareCost.lean:87:0: 'PA757.Review.Psi.Spare.serve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19314/19597] Replayed SpareLeaf
+info: SpareLeaf.lean:76:0: 'PA757.Review.Psi.spare_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19316/19597] Replayed ThirdPin
+info: ThirdPin.lean:56:0: 'PA757.Review.Psi.Rings.Gap.three_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19318/19597] Replayed WingBound
+info: WingBound.lean:83:0: 'PA757.Review.Psi.Rings.Gap.one_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19320/19597] Replayed WingForce
+info: WingForce.lean:71:0: 'PA757.Review.Psi.Rings.Gap.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19322/19597] Replayed WingExit
+info: WingExit.lean:87:0: 'PA757.Review.Psi.Rings.Gap.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19324/19597] Replayed FinishOuter
+info: FinishOuter.lean:62:0: structure PA757.Review.Psi.LocalInput : Prop
+number of parameters: 0
+fields:
+  PA757.Review.Psi.LocalInput.leaves : ∀ (H : System ℝ),
+      Allowed H → CutFree H → Focused H → (∀ (x : ℝ), Eligible H x → deg H x = 1) ∧ UniqueLeaf H
+  PA757.Review.Psi.LocalInput.meet : ∀ (H : System ℝ),
+      Allowed H → CutFree H → Focused H → (∃ x, deg H x = 1) → ∀ (D : sys) (b : ℝ → ℕ), ¬Trio H D b
+  PA757.Review.Psi.LocalInput.close : ∀ (H : System ℝ),
+      Allowed H →
+        CutFree H → Focused H → ∀ x ∈ verts H, ∀ y ∈ verts H, deg H x ≤ 2 → deg H y ≤ 2 → Incomp H x y → Share H x y
+  PA757.Review.Psi.LocalInput.ten : ∀ (H : System ℝ),
+      Allowed H →
+        CutFree H → Psi.Vector H 10 7 4 → ∀ x ∈ verts H, ∀ y ∈ verts H, Incomp H x y → deg H x = 1 ∨ deg H y = 1
+  PA757.Review.Psi.LocalInput.corner : ∀ (H : System ℝ),
+      Allowed H →
+        CutFree H →
+          Psi.Vector H 22 17 9 →
+            Prior (Finset.card H) → ∀ (x y : ℝ), Share H x y → deg H x = 1 → deg H y = 2 → J (del H {y}) ≤ 1
+constructor:
+  PA757.Review.Psi.LocalInput.mk
+    (leaves :
+      ∀ (H : System ℝ), Allowed H → CutFree H → Focused H → (∀ (x : ℝ), Eligible H x → deg H x = 1) ∧ UniqueLeaf H)
+    (meet :
+      ∀ (H : System ℝ), Allowed H → CutFree H → Focused H → (∃ x, deg H x = 1) → ∀ (D : sys) (b : ℝ → ℕ), ¬Trio H D b)
+    (close :
+      ∀ (H : System ℝ),
+        Allowed H →
+          CutFree H → Focused H → ∀ x ∈ verts H, ∀ y ∈ verts H, deg H x ≤ 2 → deg H y ≤ 2 → Incomp H x y → Share H x y)
+    (ten :
+      ∀ (H : System ℝ),
+        Allowed H →
+          CutFree H → Psi.Vector H 10 7 4 → ∀ x ∈ verts H, ∀ y ∈ verts H, Incomp H x y → deg H x = 1 ∨ deg H y = 1)
+    (corner :
+      ∀ (H : System ℝ),
+        Allowed H →
+          CutFree H →
+            Psi.Vector H 22 17 9 →
+              Prior (Finset.card H) → ∀ (x y : ℝ), Share H x y → deg H x = 1 → deg H y = 2 → J (del H {y}) ≤ 1) :
+    LocalInput
+info: FinishOuter.lean:63:0: exact67_of_finite : LocalInput → No21Input → SmallInput → Chain.Exact 67 38
+info: FinishOuter.lean:64:0: 'PA757.Review.subcubic_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FinishOuter.lean:65:0: 'PA757.Review.exact67_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19326/19597] Replayed Charts
+info: Charts.lean:100:0: 'PA757.Review.Tables.Model.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19328/19597] Replayed FourLeft
+info: FourLeft.lean:106:0: 'PA757.Review.Tables.FourLeft.shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19330/19597] Replayed FourShape
+info: FourShape.lean:98:0: 'PA757.Review.Tables.FourLeft.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19332/19597] Replayed TenStart
+info: TenStart.lean:70:0: 'PA757.Review.Tables.ten_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenStart.lean:71:0: 'PA757.Review.Tables.ten_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19334/19597] Replayed MatchPick
+info: MatchPick.lean:76:0: 'PA757.Review.Tables.choices_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19336/19597] Replayed RestoreGrid
+info: RestoreGrid.lean:87:0: 'PA757.Review.Tables.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19338/19597] Replayed TableMasks
+info: TableMasks.lean:73:0: 'PA757.Review.Tables.relabels.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TableMasks.lean:74:0: 'PA757.Review.Tables.smallCover.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19340/19597] Replayed TableForbidden
+info: TableForbidden.lean:55:0: 'PA757.Review.Tables.fWitness.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TableForbidden.lean:56:0: 'PA757.Review.Tables.qWitness.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19342/19597] Replayed TableCount
+info: TableCount.lean:61:0: 'PA757.Review.Tables.loose.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19344/19597] Replayed TableCert
+info: TableCert.lean:74:0: 'PA757.Review.Tables.certify.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19348/19597] Replayed TenStar
+info: TenStar.lean:385:0: 'PA757.Review.Tables.star_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19351/19597] Replayed TenTriangle
+info: TenTriangle.lean:386:0: 'PA757.Review.Tables.triangle_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19354/19597] Replayed TenSingles
+info: TenSingles.lean:337:0: 'PA757.Review.Tables.singles_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19356/19597] Replayed TenList
+info: TenList.lean:52:0: 'PA757.Review.Tables.ten_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenList.lean:53:0: 'PA757.Review.Tables.ten_cplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenList.lean:54:0: 'PA757.Review.Tables.omitted_control' depends on axioms: [propext, Classical.choice]
+ℹ [19358/19597] Replayed CoverBits
+info: CoverBits.lean:72:0: 'PA757.Review.Tables.book.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19360/19597] Replayed TableSlice
+info: TableSlice.lean:70:0: 'PA757.Review.Tables.Chart.omit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19362/19597] Replayed TableBlock
+info: TableBlock.lean:75:0: 'PA757.Review.Tables.leafCert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19364/19597] Replayed TablePairs
+info: TablePairs.lean:66:0: 'PA757.Review.Tables.goodPairs.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TablePairs.lean:67:0: 'PA757.Review.Tables.cornerTest.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19366/19597] Replayed ThirdBits
+info: ThirdBits.lean:97:0: 'PA757.Review.Tables.wide.serve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19368/19597] Replayed Waivers
+info: Waivers.lean:85:0: 'PA757.Review.Tables.waived.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19370/19597] Replayed GivenPair
+info: GivenPair.lean:82:0: 'PA757.Review.Tables.reviewed.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19372/19597] Replayed TableThree
+info: TableThree.lean:56:0: 'PA757.Review.Tables.reviewed.local_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TableThree.lean:57:0: 'PA757.Review.Tables.reviewed.pqr' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19374/19597] Replayed TableTwo
+info: TableTwo.lean:85:0: 'PA757.Review.Tables.pair32.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19376/19597] Replayed TableFacts
+info: TableFacts.lean:88:0: 'PA757.Review.Tables.pass.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19378/19597] Replayed TenDuties
+info: TenDuties.lean:12:0: 'PA757.Review.Tables.ten0_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenDuties.lean:17:0: 'PA757.Review.Tables.ten1_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenDuties.lean:22:0: 'PA757.Review.Tables.ten2_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenDuties.lean:27:0: 'PA757.Review.Tables.ten3_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenDuties.lean:32:0: 'PA757.Review.Tables.ten4_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19380/19597] Replayed TenDone
+info: TenDone.lean:76:0: 'PA757.Review.Tables.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenDone.lean:77:0: 'PA757.Review.Tables.ten_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TenDone.lean:78:0: 'PA757.Review.Tables.ten_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19382/19597] Replayed AtomBound
+info: AtomBound.lean:98:0: 'PA757.Review.Tables.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AtomBound.lean:99:0: 'PA757.Review.Tables.Label.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19384/19597] Replayed CubicNotes
+info: CubicNotes.lean:84:0: 'PA757.Review.Tables.cubicTest.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19386/19597] Replayed DoubleCharts
+info: DoubleCharts.lean:77:0: 'PA757.Review.Tables.Label.poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: DoubleCharts.lean:78:0: 'PA757.Review.Tables.Label.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19388/19597] Replayed JoinedTens
+info: JoinedTens.lean:67:0: 'PA757.Review.Tables.direct_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JoinedTens.lean:68:0: 'PA757.Review.Tables.return_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19391/19597] Replayed ReverseFive
+info: ReverseFive.lean:69:0: 'PA757.Review.Tables.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19393/19597] Replayed Pair22
+info: Pair22.lean:81:0: 'PA757.Review.Tables.Stage.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19395/19597] Replayed Meet22
+info: Meet22.lean:77:0: 'PA757.Review.Tables.Stage.cross_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19397/19597] Replayed Return22
+info: Return22.lean:90:0: 'PA757.Review.Tables.Stage.rebuild' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19403/19597] Replayed GridAct
+info: GridAct.lean:205:0: 'PA757.Review.Tables.cross_verified' depends on axioms: [propext, Classical.choice]
+info: GridAct.lean:258:0: 'PA757.Review.Tables.swap_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19407/19597] Replayed Grid22Book0
+info: Grid22Book0.lean:12:0: 'PA757.Review.Tables.cell22_0_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book0.lean:17:0: 'PA757.Review.Tables.cell22_1_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book0.lean:22:0: 'PA757.Review.Tables.cell22_2_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book0.lean:27:0: 'PA757.Review.Tables.cell22_3_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book0.lean:32:0: 'PA757.Review.Tables.cell22_4_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book0.lean:37:0: 'PA757.Review.Tables.cell22_5_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19410/19597] Replayed Grid22Book1
+info: Grid22Book1.lean:12:0: 'PA757.Review.Tables.cell22_6_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book1.lean:17:0: 'PA757.Review.Tables.cell22_7_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book1.lean:22:0: 'PA757.Review.Tables.cell22_8_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book1.lean:27:0: 'PA757.Review.Tables.cell22_9_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book1.lean:32:0: 'PA757.Review.Tables.cell22_10_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book1.lean:37:0: 'PA757.Review.Tables.cell22_11_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19413/19597] Replayed Grid22Book2
+info: Grid22Book2.lean:12:0: 'PA757.Review.Tables.cell22_12_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book2.lean:17:0: 'PA757.Review.Tables.cell22_13_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book2.lean:22:0: 'PA757.Review.Tables.cell22_14_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book2.lean:27:0: 'PA757.Review.Tables.cell22_15_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book2.lean:32:0: 'PA757.Review.Tables.cell22_16_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book2.lean:37:0: 'PA757.Review.Tables.cell22_17_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19416/19597] Replayed Grid22Book3
+info: Grid22Book3.lean:12:0: 'PA757.Review.Tables.cell22_18_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book3.lean:17:0: 'PA757.Review.Tables.cell22_19_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book3.lean:22:0: 'PA757.Review.Tables.cell22_20_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book3.lean:27:0: 'PA757.Review.Tables.cell22_21_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book3.lean:32:0: 'PA757.Review.Tables.cell22_22_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book3.lean:37:0: 'PA757.Review.Tables.cell22_23_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19419/19597] Replayed Grid22Book4
+info: Grid22Book4.lean:12:0: 'PA757.Review.Tables.cell22_24_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book4.lean:17:0: 'PA757.Review.Tables.cell22_25_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book4.lean:22:0: 'PA757.Review.Tables.cell22_26_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book4.lean:27:0: 'PA757.Review.Tables.cell22_27_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book4.lean:32:0: 'PA757.Review.Tables.cell22_28_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book4.lean:37:0: 'PA757.Review.Tables.cell22_29_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19422/19597] Replayed Grid22Book5
+info: Grid22Book5.lean:12:0: 'PA757.Review.Tables.cell22_30_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book5.lean:17:0: 'PA757.Review.Tables.cell22_31_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book5.lean:22:0: 'PA757.Review.Tables.cell22_32_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book5.lean:27:0: 'PA757.Review.Tables.cell22_33_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book5.lean:32:0: 'PA757.Review.Tables.cell22_34_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid22Book5.lean:37:0: 'PA757.Review.Tables.cell22_35_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19425/19597] Replayed Grid22Book6
+info: Grid22Book6.lean:12:0: 'PA757.Review.Tables.cell22_36_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19427/19597] Replayed Grid22All
+info: Grid22All.lean:56:0: 'PA757.Review.Tables.cell22_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19429/19597] Replayed Close22
+info: Close22.lean:86:0: 'PA757.Review.Tables.Stage.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Close22.lean:87:0: 'PA757.Review.Tables.local_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Close22.lean:88:0: 'PA757.Review.Tables.psi_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19431/19597] Replayed Bare17
+info: Bare17.lean:66:0: 'PA757.Review.Tables.rooted17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bare17.lean:67:0: 'PA757.Review.Tables.plain_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19433/19597] Replayed SmallRows
+info: SmallRows.lean:80:0: 'PA757.Review.Tables.little_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19435/19597] Replayed Trio17
+info: Trio17.lean:94:0: 'PA757.Review.Tables.split17' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Trio17.lean:95:0: 'PA757.Review.Tables.contacts17' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19437/19597] Replayed Options17
+info: Options17.lean:78:0: 'PA757.Review.Tables.raise_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19439/19597] Replayed Raise17
+info: Raise17.lean:68:0: 'PA757.Review.Tables.raised17' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19444/19597] Replayed GridSeventeen
+info: GridSeventeen.lean:29:0: 'PA757.Review.Tables.plain_verified' depends on axioms: [propext, Classical.choice]
+info: GridSeventeen.lean:1006:0: 'PA757.Review.Tables.raised_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19448/19597] Replayed Grid17Book0
+info: Grid17Book0.lean:12:0: 'PA757.Review.Tables.cell17_0_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid17Book0.lean:17:0: 'PA757.Review.Tables.cell17_1_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid17Book0.lean:22:0: 'PA757.Review.Tables.cell17_2_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19451/19597] Replayed Grid17Book1
+info: Grid17Book1.lean:12:0: 'PA757.Review.Tables.cell17_3_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid17Book1.lean:17:0: 'PA757.Review.Tables.cell17_4_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid17Book1.lean:22:0: 'PA757.Review.Tables.cell17_5_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19454/19597] Replayed Grid17Book2
+info: Grid17Book2.lean:12:0: 'PA757.Review.Tables.cell17_6_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid17Book2.lean:17:0: 'PA757.Review.Tables.cell17_7_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid17Book2.lean:22:0: 'PA757.Review.Tables.cell17_8_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19457/19597] Replayed Grid17Book3
+info: Grid17Book3.lean:12:0: 'PA757.Review.Tables.cell17_9_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19459/19597] Replayed Grid17All
+info: Grid17All.lean:26:0: 'PA757.Review.Tables.cell17_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19461/19597] Replayed Finish17
+info: Finish17.lean:43:0: 'PA757.Review.Tables.small_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Finish17.lean:44:0: 'PA757.Review.Tables.exact67_of_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Finish17.lean:45:0: exact67_of_21 : No21Input → Chain.Exact 67 38
+ℹ [19463/19597] Replayed EightPoint
+info: EightPoint.lean:93:0: 'PA757.Review.Tables.Octet.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19465/19597] Replayed EightStem
+info: EightStem.lean:68:0: 'PA757.Review.Tables.Octet.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19467/19597] Replayed Grid8
+info: Grid8.lean:54:0: 'PA757.Review.Tables.Octet.proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19469/19597] Replayed FullStar
+info: FullStar.lean:81:0: 'PA757.Review.Tables.fullTest.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19471/19597] Replayed Screen20
+info: Screen20.lean:74:0: 'PA757.Review.Tables.checked20.deny' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19473/19597] Replayed Library20
+info: Library20.lean:80:0: 'PA757.Review.Tables.serve17' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19475/19597] Replayed GridMini
+info: GridMini.lean:24:0: 'PA757.Review.Tables.deletions_test' depends on axioms: [propext, Classical.choice]
+ℹ [19477/19597] Replayed Restore20
+info: Restore20.lean:69:0: 'PA757.Review.Tables.mem_picks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19479/19597] Replayed ColdGrid
+info: ColdGrid.lean:57:0: 'PA757.Review.Tables.given_cold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19481/19597] Replayed PushModel
+info: PushModel.lean:48:0: 'PA757.Review.Tables.push_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19483/19597] Replayed ReuseLabel
+info: ReuseLabel.lean:73:0: 'PA757.Review.Tables.Chart.named_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19485/19597] Replayed ArcModel
+info: ArcModel.lean:57:0: 'PA757.Review.Tables.arc_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19487/19597] Replayed ReadBoth
+info: ReadBoth.lean:85:0: 'PA757.Review.Tables.readBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReadBoth.lean:86:0: 'PA757.Review.Tables.BothRead.name' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19489/19597] Replayed RestoreTip
+info: RestoreTip.lean:78:0: 'PA757.Review.Tables.tip_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19491/19597] Replayed DirectModel
+info: DirectModel.lean:43:0: 'PA757.Review.Tables.direct_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19493/19597] Replayed PickPoles
+info: PickPoles.lean:67:0: 'PA757.Review.Tables.Reading.poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19495/19597] Replayed SwapBack
+info: SwapBack.lean:71:0: 'PA757.Review.Tables.BothRead.swap_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19497/19597] Replayed SwapModel
+info: SwapModel.lean:36:0: 'PA757.Review.Tables.swap_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19499/19597] Replayed TraceClosure
+info: TraceClosure.lean:41:0: 'PA757.Review.Tables.guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TraceClosure.lean:42:0: 'PA757.Review.Tables.no21_of_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19501/19597] Replayed Choice67
+info: Choice67.lean:19:0: 'PA757.Review.exact_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19506/19597] Replayed Grid20Book0
+info: Grid20Book0.lean:12:0: 'PA757.Review.Tables.rem20_0_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book0.lean:17:0: 'PA757.Review.Tables.rem20_1_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book0.lean:22:0: 'PA757.Review.Tables.rem20_2_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book0.lean:27:0: 'PA757.Review.Tables.rem20_3_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book0.lean:32:0: 'PA757.Review.Tables.rem20_4_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book0.lean:37:0: 'PA757.Review.Tables.rem20_5_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book0.lean:42:0: 'PA757.Review.Tables.rem20_6_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book0.lean:47:0: 'PA757.Review.Tables.rem20_7_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19509/19597] Replayed Grid20Book1
+info: Grid20Book1.lean:12:0: 'PA757.Review.Tables.rem20_8_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book1.lean:17:0: 'PA757.Review.Tables.rem20_9_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book1.lean:22:0: 'PA757.Review.Tables.rem20_10_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book1.lean:27:0: 'PA757.Review.Tables.rem20_11_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book1.lean:32:0: 'PA757.Review.Tables.rem20_12_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book1.lean:37:0: 'PA757.Review.Tables.rem20_13_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book1.lean:42:0: 'PA757.Review.Tables.rem20_14_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book1.lean:47:0: 'PA757.Review.Tables.rem20_15_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19512/19597] Replayed Grid20Book2
+info: Grid20Book2.lean:12:0: 'PA757.Review.Tables.rem20_16_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book2.lean:17:0: 'PA757.Review.Tables.rem20_17_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book2.lean:22:0: 'PA757.Review.Tables.rem20_18_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book2.lean:27:0: 'PA757.Review.Tables.rem20_19_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book2.lean:32:0: 'PA757.Review.Tables.rem20_20_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book2.lean:37:0: 'PA757.Review.Tables.rem20_21_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book2.lean:42:0: 'PA757.Review.Tables.rem20_22_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book2.lean:47:0: 'PA757.Review.Tables.rem20_23_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19515/19597] Replayed Grid20Book3
+info: Grid20Book3.lean:12:0: 'PA757.Review.Tables.rem20_24_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book3.lean:17:0: 'PA757.Review.Tables.rem20_25_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book3.lean:22:0: 'PA757.Review.Tables.rem20_26_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book3.lean:27:0: 'PA757.Review.Tables.rem20_27_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book3.lean:32:0: 'PA757.Review.Tables.rem20_28_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book3.lean:37:0: 'PA757.Review.Tables.rem20_29_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book3.lean:42:0: 'PA757.Review.Tables.rem20_30_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book3.lean:47:0: 'PA757.Review.Tables.rem20_31_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19518/19597] Replayed Grid20Book4
+info: Grid20Book4.lean:12:0: 'PA757.Review.Tables.rem20_32_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book4.lean:17:0: 'PA757.Review.Tables.rem20_33_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book4.lean:22:0: 'PA757.Review.Tables.rem20_34_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book4.lean:27:0: 'PA757.Review.Tables.rem20_35_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book4.lean:32:0: 'PA757.Review.Tables.rem20_36_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book4.lean:37:0: 'PA757.Review.Tables.rem20_37_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book4.lean:42:0: 'PA757.Review.Tables.rem20_38_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book4.lean:47:0: 'PA757.Review.Tables.rem20_39_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19521/19597] Replayed Grid20Book5
+info: Grid20Book5.lean:12:0: 'PA757.Review.Tables.rem20_40_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book5.lean:17:0: 'PA757.Review.Tables.rem20_41_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book5.lean:22:0: 'PA757.Review.Tables.rem20_42_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book5.lean:27:0: 'PA757.Review.Tables.rem20_43_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book5.lean:32:0: 'PA757.Review.Tables.rem20_44_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book5.lean:37:0: 'PA757.Review.Tables.rem20_45_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book5.lean:42:0: 'PA757.Review.Tables.rem20_46_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book5.lean:47:0: 'PA757.Review.Tables.rem20_47_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19524/19597] Replayed Grid20Book6
+info: Grid20Book6.lean:12:0: 'PA757.Review.Tables.rem20_48_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book6.lean:17:0: 'PA757.Review.Tables.rem20_49_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book6.lean:22:0: 'PA757.Review.Tables.rem20_50_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book6.lean:27:0: 'PA757.Review.Tables.rem20_51_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book6.lean:32:0: 'PA757.Review.Tables.rem20_52_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book6.lean:37:0: 'PA757.Review.Tables.rem20_53_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book6.lean:42:0: 'PA757.Review.Tables.rem20_54_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book6.lean:47:0: 'PA757.Review.Tables.rem20_55_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19527/19597] Replayed Grid20Book7
+info: Grid20Book7.lean:12:0: 'PA757.Review.Tables.rem20_56_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book7.lean:17:0: 'PA757.Review.Tables.rem20_57_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book7.lean:22:0: 'PA757.Review.Tables.rem20_58_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book7.lean:27:0: 'PA757.Review.Tables.rem20_59_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book7.lean:32:0: 'PA757.Review.Tables.rem20_60_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book7.lean:37:0: 'PA757.Review.Tables.rem20_61_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book7.lean:42:0: 'PA757.Review.Tables.rem20_62_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book7.lean:47:0: 'PA757.Review.Tables.rem20_63_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19530/19597] Replayed Grid20Book8
+info: Grid20Book8.lean:12:0: 'PA757.Review.Tables.rem20_64_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book8.lean:17:0: 'PA757.Review.Tables.rem20_65_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book8.lean:22:0: 'PA757.Review.Tables.rem20_66_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book8.lean:27:0: 'PA757.Review.Tables.rem20_67_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book8.lean:32:0: 'PA757.Review.Tables.rem20_68_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book8.lean:37:0: 'PA757.Review.Tables.rem20_69_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book8.lean:42:0: 'PA757.Review.Tables.rem20_70_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book8.lean:47:0: 'PA757.Review.Tables.rem20_71_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19533/19597] Replayed Grid20Book9
+info: Grid20Book9.lean:12:0: 'PA757.Review.Tables.rem20_72_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book9.lean:17:0: 'PA757.Review.Tables.rem20_73_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book9.lean:22:0: 'PA757.Review.Tables.rem20_74_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book9.lean:27:0: 'PA757.Review.Tables.rem20_75_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book9.lean:32:0: 'PA757.Review.Tables.rem20_76_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book9.lean:37:0: 'PA757.Review.Tables.rem20_77_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book9.lean:42:0: 'PA757.Review.Tables.rem20_78_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book9.lean:47:0: 'PA757.Review.Tables.rem20_79_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19536/19597] Replayed Grid20Book10
+info: Grid20Book10.lean:12:0: 'PA757.Review.Tables.rem20_80_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book10.lean:17:0: 'PA757.Review.Tables.rem20_81_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book10.lean:22:0: 'PA757.Review.Tables.rem20_82_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book10.lean:27:0: 'PA757.Review.Tables.rem20_83_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book10.lean:32:0: 'PA757.Review.Tables.rem20_84_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book10.lean:37:0: 'PA757.Review.Tables.rem20_85_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book10.lean:42:0: 'PA757.Review.Tables.rem20_86_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book10.lean:47:0: 'PA757.Review.Tables.rem20_87_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19539/19597] Replayed Grid20Book11
+info: Grid20Book11.lean:12:0: 'PA757.Review.Tables.rem20_88_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book11.lean:17:0: 'PA757.Review.Tables.rem20_89_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book11.lean:22:0: 'PA757.Review.Tables.rem20_90_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book11.lean:27:0: 'PA757.Review.Tables.rem20_91_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book11.lean:32:0: 'PA757.Review.Tables.rem20_92_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book11.lean:37:0: 'PA757.Review.Tables.rem20_93_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book11.lean:42:0: 'PA757.Review.Tables.rem20_94_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book11.lean:47:0: 'PA757.Review.Tables.rem20_95_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19542/19597] Replayed Grid20Book12
+info: Grid20Book12.lean:12:0: 'PA757.Review.Tables.rem20_96_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book12.lean:17:0: 'PA757.Review.Tables.rem20_97_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book12.lean:22:0: 'PA757.Review.Tables.rem20_98_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book12.lean:27:0: 'PA757.Review.Tables.rem20_99_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book12.lean:32:0: 'PA757.Review.Tables.rem20_100_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book12.lean:37:0: 'PA757.Review.Tables.rem20_101_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book12.lean:42:0: 'PA757.Review.Tables.rem20_102_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book12.lean:47:0: 'PA757.Review.Tables.rem20_103_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19545/19597] Replayed Grid20Book13
+info: Grid20Book13.lean:12:0: 'PA757.Review.Tables.rem20_104_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book13.lean:17:0: 'PA757.Review.Tables.rem20_105_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book13.lean:22:0: 'PA757.Review.Tables.rem20_106_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book13.lean:27:0: 'PA757.Review.Tables.rem20_107_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book13.lean:32:0: 'PA757.Review.Tables.rem20_108_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book13.lean:37:0: 'PA757.Review.Tables.rem20_109_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book13.lean:42:0: 'PA757.Review.Tables.rem20_110_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book13.lean:47:0: 'PA757.Review.Tables.rem20_111_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19548/19597] Replayed Grid20Book14
+info: Grid20Book14.lean:12:0: 'PA757.Review.Tables.rem20_112_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book14.lean:17:0: 'PA757.Review.Tables.rem20_113_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book14.lean:22:0: 'PA757.Review.Tables.rem20_114_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book14.lean:27:0: 'PA757.Review.Tables.rem20_115_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book14.lean:32:0: 'PA757.Review.Tables.rem20_116_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book14.lean:37:0: 'PA757.Review.Tables.rem20_117_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book14.lean:42:0: 'PA757.Review.Tables.rem20_118_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book14.lean:47:0: 'PA757.Review.Tables.rem20_119_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19551/19597] Replayed Grid20Book15
+info: Grid20Book15.lean:12:0: 'PA757.Review.Tables.rem20_120_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book15.lean:17:0: 'PA757.Review.Tables.rem20_121_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book15.lean:22:0: 'PA757.Review.Tables.rem20_122_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book15.lean:27:0: 'PA757.Review.Tables.rem20_123_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book15.lean:32:0: 'PA757.Review.Tables.rem20_124_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book15.lean:37:0: 'PA757.Review.Tables.rem20_125_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book15.lean:42:0: 'PA757.Review.Tables.rem20_126_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book15.lean:47:0: 'PA757.Review.Tables.rem20_127_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19554/19597] Replayed Grid20Book16
+info: Grid20Book16.lean:12:0: 'PA757.Review.Tables.rem20_128_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book16.lean:17:0: 'PA757.Review.Tables.rem20_129_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book16.lean:22:0: 'PA757.Review.Tables.rem20_130_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book16.lean:27:0: 'PA757.Review.Tables.rem20_131_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book16.lean:32:0: 'PA757.Review.Tables.rem20_132_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book16.lean:37:0: 'PA757.Review.Tables.rem20_133_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book16.lean:42:0: 'PA757.Review.Tables.rem20_134_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book16.lean:47:0: 'PA757.Review.Tables.rem20_135_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19557/19597] Replayed Grid20Book17
+info: Grid20Book17.lean:12:0: 'PA757.Review.Tables.rem20_136_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book17.lean:17:0: 'PA757.Review.Tables.rem20_137_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book17.lean:22:0: 'PA757.Review.Tables.rem20_138_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book17.lean:27:0: 'PA757.Review.Tables.rem20_139_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book17.lean:32:0: 'PA757.Review.Tables.rem20_140_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book17.lean:37:0: 'PA757.Review.Tables.rem20_141_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book17.lean:42:0: 'PA757.Review.Tables.rem20_142_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book17.lean:47:0: 'PA757.Review.Tables.rem20_143_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19560/19597] Replayed Grid20Book18
+info: Grid20Book18.lean:12:0: 'PA757.Review.Tables.rem20_144_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book18.lean:17:0: 'PA757.Review.Tables.rem20_145_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book18.lean:22:0: 'PA757.Review.Tables.rem20_146_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book18.lean:27:0: 'PA757.Review.Tables.rem20_147_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book18.lean:32:0: 'PA757.Review.Tables.rem20_148_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book18.lean:37:0: 'PA757.Review.Tables.rem20_149_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book18.lean:42:0: 'PA757.Review.Tables.rem20_150_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book18.lean:47:0: 'PA757.Review.Tables.rem20_151_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19563/19597] Replayed Grid20Book19
+info: Grid20Book19.lean:12:0: 'PA757.Review.Tables.rem20_152_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book19.lean:17:0: 'PA757.Review.Tables.rem20_153_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book19.lean:22:0: 'PA757.Review.Tables.rem20_154_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book19.lean:27:0: 'PA757.Review.Tables.rem20_155_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book19.lean:32:0: 'PA757.Review.Tables.rem20_156_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book19.lean:37:0: 'PA757.Review.Tables.rem20_157_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book19.lean:42:0: 'PA757.Review.Tables.rem20_158_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book19.lean:47:0: 'PA757.Review.Tables.rem20_159_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19566/19597] Replayed Grid20Book20
+info: Grid20Book20.lean:12:0: 'PA757.Review.Tables.rem20_160_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book20.lean:17:0: 'PA757.Review.Tables.rem20_161_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book20.lean:22:0: 'PA757.Review.Tables.rem20_162_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book20.lean:27:0: 'PA757.Review.Tables.rem20_163_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book20.lean:32:0: 'PA757.Review.Tables.rem20_164_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book20.lean:37:0: 'PA757.Review.Tables.rem20_165_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book20.lean:42:0: 'PA757.Review.Tables.rem20_166_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book20.lean:47:0: 'PA757.Review.Tables.rem20_167_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19569/19597] Replayed Grid20Book21
+info: Grid20Book21.lean:12:0: 'PA757.Review.Tables.rem20_168_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book21.lean:17:0: 'PA757.Review.Tables.rem20_169_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book21.lean:22:0: 'PA757.Review.Tables.rem20_170_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book21.lean:27:0: 'PA757.Review.Tables.rem20_171_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book21.lean:32:0: 'PA757.Review.Tables.rem20_172_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book21.lean:37:0: 'PA757.Review.Tables.rem20_173_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book21.lean:42:0: 'PA757.Review.Tables.rem20_174_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book21.lean:47:0: 'PA757.Review.Tables.rem20_175_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19572/19597] Replayed Grid20Book22
+info: Grid20Book22.lean:12:0: 'PA757.Review.Tables.rem20_176_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book22.lean:17:0: 'PA757.Review.Tables.rem20_177_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book22.lean:22:0: 'PA757.Review.Tables.rem20_178_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book22.lean:27:0: 'PA757.Review.Tables.rem20_179_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book22.lean:32:0: 'PA757.Review.Tables.rem20_180_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book22.lean:37:0: 'PA757.Review.Tables.rem20_181_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book22.lean:42:0: 'PA757.Review.Tables.rem20_182_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book22.lean:47:0: 'PA757.Review.Tables.rem20_183_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19575/19597] Replayed Grid20Book23
+info: Grid20Book23.lean:12:0: 'PA757.Review.Tables.rem20_184_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book23.lean:17:0: 'PA757.Review.Tables.rem20_185_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book23.lean:22:0: 'PA757.Review.Tables.rem20_186_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book23.lean:27:0: 'PA757.Review.Tables.rem20_187_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book23.lean:32:0: 'PA757.Review.Tables.rem20_188_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book23.lean:37:0: 'PA757.Review.Tables.rem20_189_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book23.lean:42:0: 'PA757.Review.Tables.rem20_190_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Grid20Book23.lean:47:0: 'PA757.Review.Tables.rem20_191_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19577/19597] Replayed Grid20All
+info: Grid20All.lean:239:0: 'PA757.Review.Tables.rem20_done' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19579/19597] Replayed GridDirect20
+info: GridDirect20.lean:1589:0: 'PA757.Review.Tables.direct20_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19582/19597] Replayed GridSwap20
+info: GridSwap20.lean:189:0: 'PA757.Review.Tables.swap20_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19585/19597] Replayed GridPush20
+info: GridPush20.lean:1347:0: 'PA757.Review.Tables.push20_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19588/19597] Replayed GridArc20
+info: GridArc20.lean:301:0: 'PA757.Review.Tables.arc20_verified' depends on axioms: [propext, Classical.choice]
+ℹ [19590/19597] Replayed Final67
+info: Final67.lean:24:0: 'PA757.Review.Tables.no21_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Final67.lean:39:0: def Erdos757EightFifteenths.Is45 : Set ℝ → Prop :=
+fun A => ∀ B ⊆ A, B.ncard = 4 → 11 ≤ (B - B).ncard
+info: Final67.lean:40:0: def Erdos757EightFifteenths.IsSidon.{u_1} : {α : Type u_1} → [AddCommMonoid α] → Set α → Prop :=
+fun {α} [AddCommMonoid α] A =>
+  ∀ i₁ ∈ A, ∀ j₁ ∈ A, ∀ i₂ ∈ A, ∀ j₂ ∈ A, i₁ + i₂ = j₁ + j₂ → i₁ = j₁ ∧ i₂ = j₂ ∨ i₁ = j₂ ∧ i₂ = j₁
+info: Final67.lean:41:0: def PA757.Chain.Exact : ℕ → ℕ → Prop :=
+fun n m => (∀ (F : Finset ℝ), Is45 ↑F → F.card = n → ∃ S ⊆ ↑F, IsSidon S ∧ m ≤ S.ncard) ∧ Chain.Upper n m
+info: Final67.lean:42:0: def PA757.Chain.Upper : ℕ → ℕ → Prop :=
+fun n m => ∃ F, Is45 ↑F ∧ F.card = n ∧ ∀ S ⊆ ↑F, IsSidon S → S.ncard ≤ m
+info: Final67.lean:43:0: def PA757.Critical67 : Finset ℝ → Prop :=
+fun F =>
+  Is45 ↑F ∧
+    F.card = 67 ∧
+      verts (apEdges F) = F ∧
+        ncomp (apEdges F) = 1 ∧
+          (apEdges F).card = 65 ∧
+            tau (apEdges F) = 30 ∧
+              (∀ x ∈ F,
+                  deg (apEdges F) x ≤ 4 ∧
+                    tau (del (apEdges F) {x}) = 29 ∧
+                      (deg (apEdges F) x = 4 → (verts (del (apEdges F) {x})).card = 66)) ∧
+                ∀ K ⊂ apEdges F, tau K ≤ 29
+info: Final67.lean:44:0: exact67_iff : Chain.Exact 67 38 ↔ ¬∃ F, Critical67 F
+info: Final67.lean:45:0: no_critical67 : ¬∃ F, Critical67 F
+info: Final67.lean:46:0: exact67 : Chain.Exact 67 38
+info: Final67.lean:47:0: sidon38 : ∀ (F : Finset ℝ), Is45 ↑F → F.card = 67 → ∃ T ⊆ F, T.card = 38 ∧ IsSidon ↑T
+info: Final67.lean:48:0: 'PA757.Review.no_critical67' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Final67.lean:49:0: 'PA757.Review.exact67' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Final67.lean:50:0: 'PA757.Review.sidon38' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19592/19597] Replayed Statement67
+info: Statement67.lean:95:0: def PA757.Review.distances : Finset ℝ → Finset ℝ :=
+fun B => B.biUnion fun a => Finset.image (fun b => b - a) ({x ∈ B | a < x})
+info: Statement67.lean:96:0: def PA757.Review.fiveOnFour : Finset ℝ → Prop :=
+fun A => ∀ B ⊆ A, B.card = 4 → 5 ≤ (distances B).card
+info: Statement67.lean:97:0: def PA757.Review.uniqueSums : Finset ℝ → Prop :=
+fun T => ∀ a ∈ T, ∀ b ∈ T, ∀ c ∈ T, ∀ d ∈ T, a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d
+info: Statement67.lean:98:0: sharp67 : (∀ (A : Finset ℝ), fiveOnFour A → A.card = 67 → ∃ T ⊆ A, T.card = 38 ∧ uniqueSums T) ∧
+  ∃ A, fiveOnFour A ∧ A.card = 67 ∧ ∀ T ⊆ A, uniqueSums T → T.card ≤ 38
+info: Statement67.lean:99:0: 'PA757.Review.sharp67' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [19594/19597] Replayed Minimax67
+info: Minimax67.lean:83:0: def Check67.lengths : Finset ℝ → Finset ℝ :=
+fun B => Finset.image (fun p => |p.1 - p.2|) ({p ∈ B.product B | p.1 ≠ p.2})
+info: Minimax67.lean:84:0: def Check67.eligible : Finset ℝ → Prop :=
+fun A => A.card = 67 ∧ ∀ B ∈ Finset.powersetCard 4 A, 5 ≤ (lengths B).card
+info: Minimax67.lean:85:0: def Check67.pairs : Finset ℝ → Finset (ℝ × ℝ) :=
+fun T => {p ∈ T.product T | p.1 ≤ p.2}
+info: Minimax67.lean:86:0: def Check67.collisionFree : Finset ℝ → Prop :=
+fun T => (Finset.image (fun p => p.1 + p.2) (pairs T)).card = (pairs T).card
+info: Minimax67.lean:87:0: def Check67.best : Finset ℝ → ℕ :=
+fun A => (Finset.filter collisionFree A.powerset).sup Finset.card
+info: Minimax67.lean:88:0: def Check67.outcomes : Set ℕ :=
+{k | ∃ A, eligible A ∧ best A = k}
+info: Minimax67.lean:89:0: def Check67.f67 : ℕ :=
+sInf outcomes
+info: Minimax67.lean:90:0: value : f67 = 38
+info: Minimax67.lean:91:0: 'Check67.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (19597 jobs).
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 8.736s
+CPU time consumed: 12.535s
+Memory peak: 9.1M
+Memory swap peak: 0B
