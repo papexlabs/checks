@@ -55,7 +55,33 @@ Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.37.0-rc2):
 | C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 | C3 | Lean 4.37.0-rc2 kernel (inside --paranoid) | 9b16589118248301962af443e432b8993c65d5d7ba400bc4fc6e88505c34c607 | Lean 4.37.0-rc2 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
 
-3 claims of this round are not in this copy: no row of theirs passed the publish step's checks, and their records and logs stay with the round.
+### ddd90aa4 · wanli1145/erdos-617-cutoff-17000 · commit 1d6a86a0888f
+
+- record: `results/ddd90aa4.json` (the same record as `out/ddd90aa4.a1/result.json`); logs: `out/ddd90aa4.a1/steps/`
+- recipe build-axioms, class B, toolchain leanprover/lean4:v4.36.0; job.py 36990dd8c35d
+- the repository's own step before the cache step: `python3 -IBS prepare.py` exit 0, 7.7 s; no file recorded; log `out/ddd90aa4.a1/steps/02-prepare-0.log`
+- deviations (3, each once): Builds with `lake build Result` (the project's own lakefile, default target Result) instead of the README's bin/build.py, a direct `lean -o` builder over the same files and the same Lean commit.; `lake exe cache get` for the whole Mathlib cache, not only the six modules the README lists.; The README's checker scripts (match.py, audit.py, inspect_export.py, extra.py) are not run; the runner's own #print axioms and current checkers are.
+- statement match / axiom check inferred from Comparator's order of work; the source each mode was read from: C1 (lake check of Lean 4.36.0): Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt; C2 (lake check of Lean 4.36.0): Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt
+
+Pass 3, current checkers (current Lean 4.36.0, the project's Lean 4.36.0):
+
+- Result: exports by leanexport of the project's toolchain: theorems SHA-256 872293ffd081c33c (543557338 bytes)
+- Result: C1 (`lake comparator` of Lean 4.36.0 on those exports): statement match not_applicable, axiom check not_applicable; log `out/ddd90aa4.a1/steps/09-cur-b0-C1.log`
+- Result: C2 (`lake check --paranoid` of Lean 4.36.0) printed `Uses axioms: propext, Quot.sound, Classical.choice`: the axioms referred to by any constant in the solution export (Lake Check/Axioms.lean usedAxioms), not only by the theorem; printed only after every kernel accepted. A list, not a check (see Controls). Log `out/ddd90aa4.a1/steps/11-cur-b0-C2.log`
+- Result: C3 not run: the project's toolchain is the current one
+
+| step | checker | build SHA-256 | from | answer | printed | declarations printed | other printed lines |
+|---|---|---|---|---|---|---|---|
+| C1 | Lean 4.36.0 kernel | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 toolchain | accepts | accepted | - | - |
+| direct | nanoda 7aa17cf | f00ef172a095fa1d88c5911c83f3c7ffa5f4e642968743602212ade8c7d2dd6b | nanoda_lib 7aa17cf6 (pinned, run directly) | accepts | - | - | - |
+| C2 | Lean 4.36.0 paranoid kernel (leanchecker-paranoid) | 6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268 | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | lean4lean (Lean 4.36.0 bundle) | 4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285 | Lean 4.36.0 bundle | accepts | accepted | 54065 | checked 54065 declarations |
+| C2 | nanoda 4c544ed4 (Lean 4.36.0 bundle) | 836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c | Lean 4.36.0 bundle | accepts | accepted | - | - |
+| C2 | con-leche b46cb0e6 (Lean 4.36.0 bundle) | 693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98 | Lean 4.36.0 bundle | accepts | accepted | 54064 | con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul; con-leche: accepted 54064 declarat |
+| C2 | con-ron cb54c9a4 (Lean 4.36.0 bundle) | 79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff | Lean 4.36.0 bundle | accepts | accepted | 54064 | con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file); con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul; con-ron: accepted 54064 declarations ( |
+| C2 | Lean 4.36.0 kernel (inside --paranoid) | a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06 | Lean 4.36.0 bundle (Lean's default kernel, inside --paranoid) | accepts | accepted | - | - |
+
+2 claims of this round are not in this copy: no row of theirs passed the publish step's checks, and their records and logs stay with the round.
 
 ## Controls
 
