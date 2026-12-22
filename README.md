@@ -83,6 +83,7 @@ t261221g/           21 December 2026: seven claims run by the automatic trigger;
 l261221a/           21 December 2026: four claims run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 t261221h/           21 December 2026: four claims run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 t261221e/           21 December 2026: one claim run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
+tr261222/           22 December 2026: one claim run by the automatic trigger; same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md
 cat1/               11–12 December 2026: one claim run by hand (Catalan's constant; over the trigger's size limit); same files as a batch, plus TRIGGER-SUMMARY.md and PUBLIC-NOTES.md (one note edited before publishing; PUBLIC-NOTES says which)
 audit-oai-math-2026-11-24/  re-run of the nine openai/math Lean checks of 23–24 November 2026 with Comparator, the Lean kernel and nanoda (runs 25 November to 3 December 2026); start at its INDEX.md
 readings/bressan/   an AI-assisted reading of that repository's Lean statements against the papers; a reading, not a measurement
