@@ -1,0 +1,165 @@
+# step 5 repo-cmd-0 started 2026-12-15T04:09:43Z as jcc2705cex92e8e70cb3 in /home/jcc2705cex92e8e70cb3/repo
+# command: lake env lean Verify.lean
+Running as unit: chk1-cc2705ce-a1-05-repo-cmd-0.service
+def BW315.IsLatinSq : {n : ℕ} → (Fin n → Fin n → Fin n) → Prop :=
+fun {n} L => (∀ (i : Fin n), Function.Injective (L i)) ∧ ∀ (j : Fin n), Function.Injective fun i => L i j
+def BW315.nearSet : {n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Fin n → Finset (Equiv.Perm (Fin n)) :=
+fun {n} L r c => {σ | σ r = c ∧ (BW315.syms L σ r).card = n - 1}
+def BW315.tN : {n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Fin n → ℕ :=
+fun {n} L r c => (BW315.nearSet L r c).card
+def BW315.QR : {n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Fin n → ℤ :=
+fun {n} L r c => ∑ σ ∈ BW315.nearSet L r c, ↑(Equiv.Perm.sign σ)
+def BW315.NM : {n : ℕ} → (Fin n → Fin n → Fin n) → Fin n → Fin n → Fin n → ℤ :=
+fun {n} L r c m => ∑ σ with σ r = c ∧ BW315.syms L σ r = Finset.univ.erase m, ↑(Equiv.Perm.sign σ)
+def BW315.transSet : {n : ℕ} → (Fin n → Fin n → Fin n) → Finset (Equiv.Perm (Fin n)) :=
+fun {n} L => {σ | (Finset.image (fun i => L i (σ i)) Finset.univ).card = n}
+def BW315.Esgn : {n : ℕ} → (Fin n → Fin n → Fin n) → ℤ :=
+fun {n} L => ∑ σ ∈ BW315.transSet L, ↑(Equiv.Perm.sign σ)
+@BW315.bw315 : ∀ {n : ℕ} {L : Fin n → Fin n → Fin n},
+  BW315.IsLatinSq L →
+    ∀ (a b c d : Fin n), ↑(BW315.tN L a c) + ↑(BW315.tN L b c) + ↑(BW315.tN L a d) + ↑(BW315.tN L b d) ≡ 0 [ZMOD 4]
+'BW315.bw315' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.bw315_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.bw315_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BW315.QR_modEq : ∀ {n : ℕ} {L : Fin n → Fin n → Fin n},
+  BW315.IsLatinSq L → Odd n → ∀ (r c : Fin n), BW315.QR L r c ≡ ↑n * BW315.Esgn L [ZMOD 4]
+'BW315.QR_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BW315.QR_sub_modEq_even : ∀ {n : ℕ} {L : Fin n → Fin n → Fin n},
+  BW315.IsLatinSq L →
+    Even n →
+      ∀ (r c r' c' m : Fin n), BW315.QR L r c - BW315.QR L r' c' ≡ 2 * (BW315.NM L r c m - BW315.NM L r' c' m) [ZMOD 4]
+'BW315.QR_sub_modEq_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BW315.nm_additive_even : ∀ {n : ℕ} {L : Fin n → Fin n → Fin n},
+  BW315.IsLatinSq L → Even n → ∃ h v u, ∀ (r c s : Fin n), ↑(BW315.NM L r c s) = h r + v c + u s
+'BW315.nm_additive_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@BW315.QR_additive_even : ∀ {n : ℕ} {L : Fin n → Fin n → Fin n},
+  BW315.IsLatinSq L →
+    Even n →
+      ∃ h v u K,
+        (∀ (r c s : Fin n), ↑(BW315.NM L r c s) = h r + v c + u s) ∧
+          ∀ (r c : Fin n), BW315.QR L r c ≡ K + 2 * ↑(h r).val + 2 * ↑(v c).val [ZMOD 4]
+'BW315.QR_additive_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.types_mod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.QC_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.QS_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.bwe_four_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.QR_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.NM_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.compl_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.compl_identity_int_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BW315.adjugate_modEq_two_of_even_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure LatinSquare.IsLatin.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} (L : ι → κ → σ) : Prop
+number of parameters: 4
+fields:
+  LatinSquare.IsLatin.row_inj : ∀ (i : ι), Function.Injective (L i)
+  LatinSquare.IsLatin.col_inj : ∀ (j : κ), Function.Injective fun i => L i j
+constructor:
+  LatinSquare.IsLatin.mk.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {σ : Type u_3} {L : ι → κ → σ}
+    (row_inj : ∀ (i : ι), Function.Injective (L i)) (col_inj : ∀ (j : κ), Function.Injective fun i => L i j) :
+    LatinSquare.IsLatin L
+def DeterminantFormula.signedLatinCount : ℕ → ℤ :=
+fun n => ∑ L, ∏ k, ↑(Equiv.Perm.sign (DeterminantFormula.symbolRowPerm ⋯ k))
+def DeterminantFormula.alonTarsiNumber : ℕ → ℤ :=
+fun n => ∑ L, ∏ i, ↑(Equiv.Perm.sign (DeterminantFormula.rowPerm ⋯ i))
+def AlonTarsiOrders.alonTarsiEvenOdd : ℕ → ℤ :=
+fun n =>
+  ∑ L,
+    (∏ i, ↑(Equiv.Perm.sign (DeterminantFormula.rowPerm ⋯ i))) * ∏ j, ↑(Equiv.Perm.sign (AlonTarsiOrders.colPerm ⋯ j))
+def AlonTarsiOrders.unipotentSignedCount : (n : ℕ) → [NeZero n] → ℤ :=
+fun n [NeZero n] => ∑ L, AlonTarsiOrders.symbolSign ⋯
+def AlonTarsiOrders.kurepaSum : ℕ → (p : ℕ) → [Fact (Nat.Prime p)] → ZMod p :=
+fun c p [Fact (Nat.Prime p)] => ∑ j ∈ Finset.range p, ↑j.factorial * (↑c)⁻¹ ^ j
+def AlonTarsiOrders.fullLayerPoly : ℕ → ℕ → Polynomial ℤ :=
+fun k N =>
+  ∑ σ with AlonTarsiOrders.IsFullLayerTuple σ,
+    Polynomial.C (∏ i, (-1) ^ (σ i).cycleType.card) * (AlonTarsiOrders.layerMatrix Polynomial.X σ).det
+def AlonTarsiOrders.FullLayerResidue94 : Prop :=
+Polynomial.eval 1 (AlonTarsiOrders.fullLayerPoly 4 94) ≡ 89 * 41 [ZMOD 89 ^ 2]
+def AlonTarsiOrders.FullLayerResidue118 : Prop :=
+Polynomial.eval 1 (AlonTarsiOrders.fullLayerPoly 4 118) ≡ 113 * 20 [ZMOD 113 ^ 2]
+AlonTarsiOrders.unipotentSignedCount_add_three : ∀ (p : ℕ) [hp : Fact (Nat.Prime p)],
+  AlonTarsiOrders.TheoremFiveSix →
+    5 ≤ p →
+      ∀ {n : ℕ} [inst : NeZero n],
+        n = p + 3 →
+          DeterminantFormula.signedLatinCount n =
+              ↑n.factorial * ↑(n - 1).factorial * AlonTarsiOrders.unipotentSignedCount n ∧
+            ∃ V, AlonTarsiOrders.unipotentSignedCount n = ↑p * V ∧ ↑V = -6 * (4 * AlonTarsiOrders.kurepaSum 6 p - 5)
+'AlonTarsiOrders.unipotentSignedCount_add_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiOrders.theoremFiveSix : AlonTarsiOrders.TheoremFiveSix
+'AlonTarsiOrders.theoremFiveSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiOrders.alonTarsi_add_three_uncond : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  5 ≤ p →
+    ∀ {n : ℕ} [NeZero n],
+      n = p + 3 →
+        4 * AlonTarsiOrders.kurepaSum 6 p ≠ 5 →
+          (∃ W,
+              DeterminantFormula.signedLatinCount n = ↑p ^ 3 * W ∧ ↑W = -72 * (4 * AlonTarsiOrders.kurepaSum 6 p - 5)) ∧
+            ↑p ^ 3 ∣ DeterminantFormula.signedLatinCount n ∧
+              ¬↑p ^ 4 ∣ DeterminantFormula.signedLatinCount n ∧
+                DeterminantFormula.signedLatinCount n ≠ 0 ∧ DeterminantFormula.alonTarsiNumber n ≠ 0
+'AlonTarsiOrders.alonTarsi_add_three_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiOrders.alonTarsi_26 : DeterminantFormula.signedLatinCount 26 ≠ 0 ∧
+  DeterminantFormula.alonTarsiNumber 26 ≠ 0 ∧
+    23 ^ 3 ∣ DeterminantFormula.signedLatinCount 26 ∧
+      ¬23 ^ 4 ∣ DeterminantFormula.signedLatinCount 26 ∧ DeterminantFormula.signedLatinCount 26 / 23 ^ 3 ≡ 1 [ZMOD 23]
+'AlonTarsiOrders.alonTarsi_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiOrders.alonTarsiEvenOdd_26_ne_zero : AlonTarsiOrders.alonTarsiEvenOdd 26 ≠ 0
+'AlonTarsiOrders.alonTarsiEvenOdd_26_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiOrders.alonTarsiEvenOdd_94_ne_zero : AlonTarsiOrders.FullLayerResidue94 →
+  AlonTarsiOrders.alonTarsiEvenOdd 94 ≠ 0
+'AlonTarsiOrders.alonTarsiEvenOdd_94_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+AlonTarsiOrders.alonTarsiEvenOdd_118_ne_zero : AlonTarsiOrders.FullLayerResidue118 →
+  AlonTarsiOrders.alonTarsiEvenOdd 118 ≠ 0
+'AlonTarsiOrders.alonTarsiEvenOdd_118_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.alonTarsi_ninetyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.alonTarsi_oneHundredEighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.unipotentSignedCount_modEq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@AlonTarsiOrders.janssen_sign_identity : ∀ {n : ℕ} {L : Fin n → Fin n → Fin n} (hL : LatinSquare.IsLatin L),
+  ((∏ i, ↑(Equiv.Perm.sign (DeterminantFormula.rowPerm hL i))) *
+        ∏ j, ↑(Equiv.Perm.sign (AlonTarsiOrders.colPerm hL j))) *
+      ∏ k, ↑(Equiv.Perm.sign (DeterminantFormula.symbolRowPerm hL k)) =
+    (-1) ^ (n * (n - 1) / 2)
+'AlonTarsiOrders.janssen_sign_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.alonTarsiEvenOdd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.signedLatinCount_eq_zero_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.Multidigraph.circuitPoly_eq_mul_deleteArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.circuitPolyLoops_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.coeff_det_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.circuitPolyStar_eq_mul_ladderPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.diagSignedCount_eq_ladderPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeterminantFormula.ldf_signedLatinCount_eq_alonTarsi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.signedLatinCount_eq_unipotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.circuitPolyLoops_add_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.map_circuitPolyLoops_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.pow_dvd_map_ladderPoly_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.ladderPoly_eval_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.ladderPoly_eval_neg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.natCast_sq_mul_card_isArborescence_eq_det_fin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AlonTarsiOrders.det_smul_one_sub_outLaplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.lambdaSumW_arcSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.pairSum_eq_ladderS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.ladderS_eq_leibniz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.leibnizSum_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.ladderPoly_add_three_eval_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.ladderPoly_fullLayer_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.ladderPoly_fullLayer_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.fullLayer_eval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.fullLayer_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.fullLayer_latin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.fullLayer_corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.fullLayer_corollary_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.pairing_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.fullLayer_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.fullLayer_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.prime_dvd_fullLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.signedLatinCount_add_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AlonTarsiOrders.ladderPoly_eval_modEq_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 4.470s
+CPU time consumed: 4.766s
+Memory peak: 8.3M
+Memory swap peak: 0B
