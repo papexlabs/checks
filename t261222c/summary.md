@@ -29,6 +29,7 @@ Fixed vocabulary only. No cell is cut: long cells hold their full text. The same
 | a611e652 | A | TWildberger/erdos-301-unit-fraction-free-density | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
 | f44d4204 | A | LucasAlves8Sp/On-the-Structure-of-Countable-Hyperspaces-of-Regular-Subcontinua | comparator.json | done | pass 1 | built | pass | pass | accepts | accepts \| build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/nanoda_bin, sha256 029631364274...) | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
 | 6c75a781 | B | xuxu298/nonnested-matching-gap |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | nonnested_ramsey_lower (Nonnested): only standard axioms [propext, Classical.choice, Quot.sound] |  |
+| 792fd0be | B | nonyan/triangular-ginzburg-lean-formalization |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | TriangularGinzburg.classification (TriangularGinzburg.Classification): only standard axioms [propext, Classical.choice, Quot.sound] |  |
 
 ## Row details
 
@@ -336,3 +337,12 @@ Per row: the commit and who chose it, the runner's job.py, the cache step, the e
 - runner job.py sha256: 40fdf55207bc2bb4463e1386600ebf3a21a22a89d616ec74b633192d8cf3a692
 - cache_get: not run (Mathlib is not a dependency in lake-manifest.json)
 - theorem nonnested_ramsey_lower in Nonnested: axioms beyond the standard three: none
+
+### 792fd0be
+
+- repo: nonyan/triangular-ginzburg-lean-formalization; commit: 18c321108c47ee960805d9f1506d997535602e68 (pinned in the claim)
+- recipe: build-axioms; toolchain: leanprover/lean4:v4.35.0; result: ctl_copy/out/792fd0be.a1
+- runner job.py sha256: 40fdf55207bc2bb4463e1386600ebf3a21a22a89d616ec74b633192d8cf3a692
+- cache_get: ran (`lake exe cache get`, exit 0, 93.0 s)
+- theorem TriangularGinzburg.classification in TriangularGinzburg.Classification: axioms beyond the standard three: none
+
