@@ -19,6 +19,8 @@ Fixed vocabulary only. No cell is cut: long cells hold their full text. The same
 | ctl-lakeexp-v4.37.0-cur | control |  | ctl-A9.toy-nanoda.json | done | pass 1 | built | pass | pass | accepts | accepts \| build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.37.0/bin/nanoda_bin, sha256 343766730ead...) | accepts \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | False | {"pass1": 0, "pass2": 0} |  |  |
 | 8dc5f0cd | B | cosecantai/rota-rectangular |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | RotaRectangular.rectangularBases (RotaRectangular.Theorem): only standard axioms [propext, Classical.choice, Quot.sound]; RotaRectangular.commonCore (RotaRectangular.Theorem): only standard axioms [propext, Classical.choice, Quot.sound] |  |
 | b93cd3ed | A | jbkjr/binary-negative-dependence | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
+| a2341e5c | B | AxiomMath/AbcDConjecture |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | AbcDConjecture.global_integer_radical_bound (AbcDConjecture.Arithmetic.Global): only standard axioms [propext, Classical.choice, Quot.sound] |  |
+| f385a89e | B | jimbelk/FNotAutomatic |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | Automaticity.Line.theorem_one (Nonautomaticity): only standard axioms [propext, Classical.choice, Quot.sound]; Automaticity.Line.obstruction_F (ObstructionF): only standard axioms [propext, Classical.choice, Quot.sound] |  |
 
 ## Row details
 
@@ -191,3 +193,21 @@ Per row: the commit and who chose it, the runner's job.py, the cache step, the e
 - deviation: the runner ran no `lake build` before `lake comparator`
 - deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
 - deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+
+### a2341e5c
+
+- repo: AxiomMath/AbcDConjecture; commit: 35b7a7ecc3f7e076346507253a627d2649932cc0 (pinned in the claim)
+- recipe: build-axioms; toolchain: leanprover/lean4:v4.35.0; result: ctl_copy/out/a2341e5c.a1
+- runner job.py sha256: 8e709394f577aec83caa964b96dd745a047d36f760976c190870fd9e819f4c5c
+- cache_get: ran (`lake exe cache get`, exit 0, 54.4 s)
+- theorem AbcDConjecture.global_integer_radical_bound in AbcDConjecture.Arithmetic.Global: axioms beyond the standard three: none
+
+### f385a89e
+
+- repo: jimbelk/FNotAutomatic; commit: 1960f52ace6a6db9e16c64a32bbf7fe7354ce6cc (pinned in the claim)
+- recipe: build-axioms; toolchain: leanprover/lean4:v4.36.0; result: ctl_copy/out/f385a89e.a1
+- runner job.py sha256: 8e709394f577aec83caa964b96dd745a047d36f760976c190870fd9e819f4c5c
+- cache_get: ran (`lake exe cache get`, exit 0, 53.6 s)
+- theorem Automaticity.Line.theorem_one in Nonautomaticity: axioms beyond the standard three: none
+- theorem Automaticity.Line.obstruction_F in ObstructionF: axioms beyond the standard three: none
+
