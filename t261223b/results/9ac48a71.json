@@ -1,0 +1,1321 @@
+{
+ "claim_id": "9ac48a71",
+ "status": "done",
+ "attempts": 1,
+ "history": [
+  {
+   "attempt": 1,
+   "box": "t261223b-std-2",
+   "iid": "i-REDACTED",
+   "type": "r7g.2xlarge",
+   "started": "2026-12-23T08:42:42Z",
+   "ended": "2026-12-23T09:01:06Z"
+  }
+ ],
+ "ended_attempts": {},
+ "plan": {
+  "claim_id": "9ac48a71",
+  "kind": "claim",
+  "batch": "t261223b",
+  "title": "Partition function zeros of ferromagnetic classical rotors with any number of components are purely imaginary",
+  "url": "https://github.com/Nth-Research-Collective/research/tree/7530661413707682525816a44319eb38685ff314/projects/lee-yang-rotors/lean",
+  "statementPath": null,
+  "cls": "B",
+  "repo": "Nth-Research-Collective/research",
+  "commit": "7530661413707682525816a44319eb38685ff314",
+  "commit_source": "pinned in the claim",
+  "project_dir": "projects/lee-yang-rotors/lean",
+  "toolchain_expected": "leanprover/lean4:v4.32.2",
+  "size": "M",
+  "repo_instructions": null,
+  "deviations": [],
+  "notes": [
+   "This plan was not made by the automatic defaults alone: two automated readings of the repository's README and Lean files at this commit picked the theorems (and any build target), and they agreed; code then checked that each is a top-level theorem or lemma of its module's file under a lean_lib. No statement was compared."
+  ],
+  "lean_bytes_in_project": 661749,
+  "hand_plan": {
+   "read_on": "2026-12-23",
+   "commit": "7530661413707682525816a44319eb38685ff314",
+   "auto": true,
+   "read_by": "claude-api two-reader agreement",
+   "model": "claude-opus-5-6",
+   "prompts": "namer-prompts/v2 2026-12-17"
+  },
+  "recipe": "build-axioms",
+  "build_targets": [],
+  "theorems": [
+   {
+    "module": "LeeYang.MainThm",
+    "name": "LeeYang.main_zeros",
+    "where": "projects/lee-yang-rotors/lean/LeeYang/MainThm.lean:238"
+   }
+  ],
+  "theorem_note": "named by two automated readings of the repository's README and Lean files at this commit, which agreed; each name is a top-level theorem or lemma of its module's file, under a lean_lib",
+  "repo_commands": [],
+  "current_checkers": {
+   "rule": "new runs replay with current checkers (decided 4 December 2026); rows published before that are not re-run",
+   "pinned_utc": "2026-12-04",
+   "lean": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "version": "4.36.0",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "released_utc": "2026-11-16T15:45:27Z",
+    "why": "the latest stable Lean release on 2026-12-04. It carries the 28 July 2026 kernel fix (leanprover/lean4 PR #14577, merge a39eab69, first released in v4.32.2 and v4.33.0-rc2, on the master line from v4.34.0-rc1); GitHub compare a39eab69...v4.36.0 = ahead by 650, behind by 0",
+    "sources": [
+     "https://github.com/leanprover/lean4/releases/tag/v4.36.0",
+     "https://github.com/leanprover/lean4/pull/14577",
+     "https://lean-lang.org/doc/reference/latest/releases/v4.32.2/"
+    ]
+   },
+   "bundles": {
+    "4.35.0": {
+     "nanoda": "3a240721",
+     "con-leche": "67f04630",
+     "con-ron": "dd8d8218",
+     "lean4lean": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "4.36.0": {
+     "nanoda": "4c544ed4",
+     "con-leche": "b46cb0e6",
+     "con-ron": "cb54c9a4",
+     "lean4lean": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "4.37.0-rc2": {
+     "nanoda": "8de7e0c4",
+     "con-leche": "b3998526",
+     "con-ron": "45af676e",
+     "lean4lean": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "source": "src/CMakeLists.txt of leanprover/lean4 at each tag (ExternalProject GIT_TAG lines); the lean4lean pin is a branch name, so the binary's SHA-256 in the result is what identifies it"
+   },
+   "nanoda": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "date_utc": "2026-11-30T10:45:53Z",
+    "why": "the default-branch head of ammkrn/nanoda_lib on 2026-12-04 (GitHub commits/HEAD); the same build batch 1b's pass 2 ran",
+    "reads_export_format": ">= 3.1.0 and < 3.2.0 (src/parser.rs lines 21-35 at this commit)",
+    "source": "https://github.com/ammkrn/nanoda_lib/commit/7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+   },
+   "paranoid": {
+    "how": "`lake comparator --paranoid` and `lake check --paranoid` of core Lean (Lake), from v4.35.0-rc2 (PR #15145, merge 669e6b41, 2026-09-14). They run, besides Lean's own leanchecker, the checkers the toolchain bundles: leanchecker-paranoid (leanchecker linked with the mimalloc_paranoid allocator, PR #14884), lean4lean, nanoda_bin, con-leche, con-ron (src/lake/Lake/CLI/Check.lean, bundledKernels, at v4.36.0).",
+    "standalone_comparator": "leanprover/comparator has no --paranoid flag (Main.lean takes one config path; HEAD 865edc14, archived 2026-10-14; its README says it moved into core as `lake comparator` / `lake check` as of Lean v4.35.0). For projects on older toolchains, --paranoid therefore runs with the current toolchain's lake, on exports made by the project's own exporter.",
+    "source": "https://github.com/leanprover/lean4/pull/15145"
+   },
+   "export_format": {
+    "note": "lean4export tags v4.15.0 .. v4.36.0-rc1 (as re-pointed on 2026-04-30) and core leanexport v4.35.0-rc1 .. v4.37.0-rc2 write format 3.1.0; lean4export v4.28.0-rc1 wrote 3.0.0; Lean master writes 3.2.0 since PR #16595 (2026-12-02), which nanoda 7aa17cf6 does not read. Neither Comparator's nor core Lean's export parser checks the format version.",
+    "source": "lean4export Export.lean exportMetadata; lean4 src/LeanExport/Basic.lean; nanoda_lib src/parser.rs"
+   }
+  },
+  "current_checkers_lean4export": {
+   "commit": "86e4a339507466921dc8c5417c8cb1de1ce7df60",
+   "tag": "v4.32.2",
+   "source": "lean4export tag matching the toolchain (or its .0 release); the toolchain ships no leanexport"
+  },
+  "limits": {
+   "clone": 900,
+   "cache": 1800,
+   "build": 6480,
+   "kernel1": 4860,
+   "kernel2": 4860,
+   "kernel3": 4860,
+   "axioms": 1800,
+   "direct": 1620,
+   "export": 1620
+  }
+ },
+ "result": {
+  "schema": "papex-chk1-result/v2",
+  "claim_id": "9ac48a71",
+  "attempt": 1,
+  "kind": "claim",
+  "title": "Partition function zeros of ferromagnetic classical rotors with any number of components are purely imaginary",
+  "claim_url": "https://github.com/Nth-Research-Collective/research/tree/7530661413707682525816a44319eb38685ff314/projects/lee-yang-rotors/lean",
+  "statement_path": null,
+  "cls": "B",
+  "recipe": "build-axioms",
+  "repo": "Nth-Research-Collective/research",
+  "commit_requested": "7530661413707682525816a44319eb38685ff314",
+  "commit_source": "pinned in the claim",
+  "project_dir": "projects/lee-yang-rotors/lean",
+  "repo_instructions": null,
+  "deviations": [],
+  "config_choice": null,
+  "started_utc": "2026-12-23T08:42:42Z",
+  "finished_utc": "2026-12-23T09:00:05Z",
+  "steps": [
+   {
+    "n": 1,
+    "name": "clone",
+    "command": "bash -c set -e; git -c init.defaultBranch=main init -q /home/j9ac48a71x8f3bc3f3c2/repo; cd /home/j9ac48a71x8f3bc3f3c2/repo; git remote add origin https://github.com/Nth-Research-Collective/research.git; git fetch -q --depth 1 origin 7530661413707682525816a44319eb38685ff314; git checkout -q --detach FETCH_HEAD; if [ -f .gitmodules ]; then git submodule update -q --init --recursive --depth 1; fi; git rev-parse HEAD; git status --porcelain | head -50",
+    "wall_s": 1.5,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/01-clone.log",
+    "log_sha256": "ee4d2a8eaed955975fc3e1b43e286691195ffcff8d3152df026e7fd0717c20bf"
+   },
+   {
+    "n": 2,
+    "name": "cache-get",
+    "command": "lake exe cache get",
+    "wall_s": 121.5,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/02-cache-get.log",
+    "log_sha256": "9c78f90c548a3b55353c68c8c63104df352d749b8573376b4fda82e7b2c9716c"
+   },
+   {
+    "n": 3,
+    "name": "build",
+    "command": "lake build",
+    "wall_s": 209.3,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/03-build.log",
+    "log_sha256": "17976250f096e97b261ecddc76cc1c6e79f12021985068ce0d56b57ddf318031"
+   },
+   {
+    "n": 4,
+    "name": "build-modules",
+    "command": "lake build LeeYang.MainThm",
+    "wall_s": 4.1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "3509fab3aef10f4f550642cdcb6d1984ae10c35b0a7167fac8eb48d79606c918"
+   },
+   {
+    "n": 5,
+    "name": "print-axioms-0",
+    "command": "lake env lean /home/j9ac48a71x8f3bc3f3c2/tmp/PapexAxioms0.lean",
+    "wall_s": 3.9,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/05-print-axioms-0.log",
+    "log_sha256": "176367295aeefae1ee3c9fa2386f80c4e15b5c37247e34397431cf427ea5a9b8"
+   },
+   {
+    "n": 6,
+    "name": "cur-export-b0",
+    "command": "bash -c exec \"$@\" > \"$CUR_OUT\" export lake env /opt/chk1/bin/lean4export-86e4a33950-v4.32.2/.lake/build/bin/lean4export LeeYang.MainThm -- LeeYang.main_zeros",
+    "wall_s": 31.9,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/06-cur-export-b0.log",
+    "log_sha256": "d786ad19d150d7987c553f4b04ce705e99c2cfce6d5b331c2b8ff08eeab77dc7"
+   },
+   {
+    "n": 7,
+    "name": "cur-b0-C1",
+    "command": "lake check --from-export /home/j9ac48a71x8f3bc3f3c2/cur/exports/b0.export",
+    "wall_s": 168.1,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/07-cur-b0-C1.log",
+    "log_sha256": "50e468eabbdcf47419513163bda75873a9a5df9a9155f9fb4975bea785b33014"
+   },
+   {
+    "n": 8,
+    "name": "cur-b0-nanoda",
+    "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/j9ac48a71x8f3bc3f3c2/cur/b0/b0-nanoda.json",
+    "wall_s": 26.4,
+    "exit_code": 0,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/08-cur-b0-nanoda.log",
+    "log_sha256": "0e5bd38811e37e36b428675bf7cea02c2ae241beacfa6e9cde5f1027c2c5f090"
+   },
+   {
+    "n": 9,
+    "name": "cur-b0-C2",
+    "command": "lake check --from-export /home/j9ac48a71x8f3bc3f3c2/cur/exports/b0.export --paranoid",
+    "wall_s": 436.8,
+    "exit_code": 1,
+    "stopped_by_runner": false,
+    "killed_by_runner": null,
+    "log": "steps/09-cur-b0-C2.log",
+    "log_sha256": "343d879a6d0423727a3c0507e168afac54744a7d2046eaa4aa01437c1ce561d9"
+   }
+  ],
+  "passes": [],
+  "build": {
+   "outcome": "built",
+   "command": "lake build",
+   "exit_code": 0,
+   "wall_s": 209.3,
+   "killed_by_runner": null,
+   "systemd": {
+    "Finished with result": "success",
+    "Main processes terminated with": "code=exited/status=0",
+    "Service runtime": "3min 29.259s",
+    "CPU time consumed": "9min 56.412s",
+    "Memory peak": "6.3M",
+    "Memory swap peak": "0B"
+   },
+   "warnings_declaration_uses_sorry": 0,
+   "failure_line": null,
+   "peak_rss_kb_per_process": [
+    {
+     "comm": "lean",
+     "pid": 16422,
+     "peak_rss_kb": 7286984
+    },
+    {
+     "comm": "lean",
+     "pid": 16410,
+     "peak_rss_kb": 7285088
+    },
+    {
+     "comm": "lean",
+     "pid": 16369,
+     "peak_rss_kb": 7284728
+    },
+    {
+     "comm": "lean",
+     "pid": 16338,
+     "peak_rss_kb": 7263156
+    },
+    {
+     "comm": "lean",
+     "pid": 16350,
+     "peak_rss_kb": 7219556
+    },
+    {
+     "comm": "lean",
+     "pid": 15935,
+     "peak_rss_kb": 7215624
+    }
+   ],
+   "log": "steps/03-build.log",
+   "log_sha256": "17976250f096e97b261ecddc76cc1c6e79f12021985068ce0d56b57ddf318031",
+   "modules_build": {
+    "command": "lake build LeeYang.MainThm",
+    "exit_code": 0,
+    "wall_s": 4.1,
+    "killed_by_runner": null,
+    "log": "steps/04-build-modules.log",
+    "log_sha256": "3509fab3aef10f4f550642cdcb6d1984ae10c35b0a7167fac8eb48d79606c918",
+    "note": "builds the module(s) holding the theorem(s), in case the default targets do not include them"
+   }
+  },
+  "axioms": {
+   "method": "per module: `lake env lean PapexAxiomsN.lean` in the project; the file imports that module and runs `#print axioms` on the theorem(s); the listing runs inside the repository's own Lean environment (not an adversarial check)",
+   "runs": [
+    {
+     "module": "LeeYang.MainThm",
+     "file": "import LeeYang.MainThm\n\n#print axioms LeeYang.main_zeros\n",
+     "command": "lake env lean /home/j9ac48a71x8f3bc3f3c2/tmp/PapexAxioms0.lean",
+     "exit_code": 0,
+     "wall_s": 3.9,
+     "killed_by_runner": null,
+     "log": "steps/05-print-axioms-0.log",
+     "log_sha256": "176367295aeefae1ee3c9fa2386f80c4e15b5c37247e34397431cf427ea5a9b8"
+    }
+   ],
+   "theorems": [
+    {
+     "theorem": "LeeYang.main_zeros",
+     "module": "LeeYang.MainThm",
+     "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+     ],
+     "sorryAx": false,
+     "outside_standard_three": [],
+     "line": "'LeeYang.main_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]",
+     "outcome": "only standard axioms"
+    }
+   ],
+   "theorem_source": "named by two automated readings of the repository's README and Lean files at this commit, which agreed; each name is a top-level theorem or lemma of its module's file, under a lean_lib"
+  },
+  "notes": [
+   "This plan was not made by the automatic defaults alone: two automated readings of the repository's README and Lean files at this commit picked the theorems (and any build target), and they agreed; code then checked that each is a top-level theorem or lemma of its module's file under a lean_lib. No statement was compared."
+  ],
+  "limits_s": {
+   "clone": 900,
+   "cache": 1800,
+   "build": 6480,
+   "kernel1": 4860,
+   "kernel2": 4860,
+   "axioms": 1800,
+   "direct": 1620,
+   "export": 1620,
+   "kernel3": 4860
+  },
+  "plan_sha256": "69d1a66953addb4c64ea1640b19e48da932a926a473351f90aab92a5b7c1d020",
+  "box": {
+   "itype": "r7g.2xlarge",
+   "ami": "ami-REDACTED",
+   "kernel": "7.0.0-1014-aws",
+   "os": "Ubuntu 24.04.5 LTS",
+   "nproc": 8,
+   "hostname": "ip-REDACTED"
+  },
+  "runner": {
+   "job_py_sha256": "8e709394f577aec83caa964b96dd745a047d36f760976c190870fd9e819f4c5c",
+   "job_py_version": "tr8 2026-12-22 (tr7 + a class-B hand plan may let the build go on after a Lean PANIC, as Lean does by default)",
+   "note": "SHA-256 of the job.py that ran this attempt"
+  },
+  "isolation": {
+   "user": "j9ac48a71x8f3bc3f3c2",
+   "uid": 20000,
+   "id_output": "uid=20000(j9ac48a71x8f3bc3f3c2) gid=20000(j9ac48a71x8f3bc3f3c2) groups=20000(j9ac48a71x8f3bc3f3c2)",
+   "sudo": "none",
+   "home_mode": "700",
+   "results_owner": "root (dir mode 700, pulled by the controller with sudo rsync)",
+   "exports": "/srv/chk1/exports 711 root; this job's export folder root:<job group> 750; saved exports root:<job group> 640 (the job user can read them, not change them)",
+   "unit_properties": "PrivateTmp=yes ProtectSystem=strict ReadWritePaths=HOME NoNewPrivileges=yes MemoryMax TasksMax=16384 RuntimeMaxSec OOMScoreAdjust=800",
+   "network": "iptables: uid 20000-29999 may not reach 169.254.0.0/16 (instance metadata) or 172.31.0.0/16 (VPC)",
+   "box_credentials": "the box has no IAM role, no AWS credentials and no SSH private key",
+   "one_job_per_user": true
+  },
+  "exec_log": {
+   "source": "fanotify FAN_OPEN_EXEC, FAN_MARK_FILESYSTEM on /, /opt, /opt/elan, /opt/chk1, /home, /home/j9ac48a71x8f3bc3f3c2, /srv/chk1, /tmp",
+   "working": true,
+   "error": null,
+   "queue_overflows": 0
+  },
+  "commit_checked_out": "7530661413707682525816a44319eb38685ff314",
+  "toolchain": "leanprover/lean4:v4.32.2",
+  "lean_version": "Lean (version 4.32.2, aarch64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+  "tools": {
+   "lean": "Lean (version 4.32.2, aarch64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+   "method": "`lake build`, then `#print axioms` in a file importing the theorem's module, run with `lake env lean`"
+  },
+  "cache_get": {
+   "command": "lake exe cache get",
+   "exit_code": 0,
+   "wall_s": 121.5,
+   "log": "steps/02-cache-get.log"
+  },
+  "repo_commands": [],
+  "current_checkers": {
+   "rule": "new runs replay with current checkers (decided 4 December 2026); rows published before that are not re-run",
+   "pins": {
+    "lean": {
+     "toolchain": "leanprover/lean4:v4.36.0",
+     "version": "4.36.0",
+     "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+     "released_utc": "2026-11-16T15:45:27Z",
+     "why": "the latest stable Lean release on 2026-12-04. It carries the 28 July 2026 kernel fix (leanprover/lean4 PR #14577, merge a39eab69, first released in v4.32.2 and v4.33.0-rc2, on the master line from v4.34.0-rc1); GitHub compare a39eab69...v4.36.0 = ahead by 650, behind by 0",
+     "sources": [
+      "https://github.com/leanprover/lean4/releases/tag/v4.36.0",
+      "https://github.com/leanprover/lean4/pull/14577",
+      "https://lean-lang.org/doc/reference/latest/releases/v4.32.2/"
+     ]
+    },
+    "nanoda": {
+     "repo": "https://github.com/ammkrn/nanoda_lib.git",
+     "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+     "date_utc": "2026-11-30T10:45:53Z",
+     "why": "the default-branch head of ammkrn/nanoda_lib on 2026-12-04 (GitHub commits/HEAD); the same build batch 1b's pass 2 ran",
+     "reads_export_format": ">= 3.1.0 and < 3.2.0 (src/parser.rs lines 21-35 at this commit)",
+     "source": "https://github.com/ammkrn/nanoda_lib/commit/7aa17cf6d5aca6a298db935f5a317076db2d1e25"
+    }
+   },
+   "project_toolchain": "leanprover/lean4:v4.32.2",
+   "project_lean_version": "Lean (version 4.32.2, aarch64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+   "entries": [
+    {
+     "module": "LeeYang.MainThm",
+     "theorems": [
+      "LeeYang.main_zeros"
+     ],
+     "kernels": [
+      {
+       "outcome": "accepts",
+       "line": "Lean default kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean default kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 kernel",
+       "name_in_log": "Lean default",
+       "origin": "C1",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "reason": null,
+       "label": "direct run: nanoda on the export, with the config lake comparator writes for nanoda-like kernels",
+       "command": "/opt/chk1/bin/nanoda_bin-7aa17cf6 /home/j9ac48a71x8f3bc3f3c2/cur/b0/b0-nanoda.json",
+       "config": {
+        "use_stdin": false,
+        "export_file_path": "/home/j9ac48a71x8f3bc3f3c2/cur/exports/b0.export",
+        "permitted_axioms": [
+         "propext",
+         "Quot.sound",
+         "Classical.choice"
+        ],
+        "unpermitted_axiom_hard_error": false,
+        "num_threads": 4,
+        "nat_extension": true,
+        "string_extension": true
+       },
+       "exit_code": 0,
+       "wall_s": 26.4,
+       "binaries": [
+        {
+         "comm": "nanoda_bin-7aa1",
+         "pid": 17131,
+         "t_s": 0.1,
+         "exe": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+         "sha256": "f00ef172a095fa1d88c5911c83f3c7ffa5f4e642968743602212ade8c7d2dd6b",
+         "bytes": 1362936
+        }
+       ],
+       "execs": [
+        {
+         "pid": 17131,
+         "path": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+         "sha256": "f00ef172a095fa1d88c5911c83f3c7ffa5f4e642968743602212ade8c7d2dd6b",
+         "bytes": 1362936,
+         "t_s": 0.0
+        }
+       ],
+       "log": "steps/08-cur-b0-nanoda.log",
+       "log_sha256": "0e5bd38811e37e36b428675bf7cea02c2ae241beacfa6e9cde5f1027c2c5f090",
+       "name": "nanoda 7aa17cf",
+       "origin": "direct",
+       "lean_version": null
+      },
+      {
+       "outcome": "accepts",
+       "line": "Lean paranoid kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "Lean paranoid kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+       "name_in_log": "Lean paranoid",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "no_answer",
+       "line": "lean4lean kernel rejected the solution",
+       "kernel_message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro' | Running nanoda kernel on solution",
+       "printed": {
+        "class": "refused: type error",
+        "message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'",
+        "verdict_line": "lean4lean kernel rejected the solution",
+        "exit_status": "exit 1"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "needs_look": true,
+       "rejection_message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro' | Running nanoda kernel on solution",
+       "reason": "did not accept the export made by the project's toolchain (Lean 4.32.2); an export from another toolchain can fail for version reasons, so this is not counted as a rejection (its message is in rejection_message)",
+       "name": "lean4lean (Lean 4.36.0 bundle)",
+       "name_in_log": "lean4lean",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "nanoda kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "nanoda kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": null,
+       "declarations_printed": null,
+       "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+       "name_in_log": "nanoda",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "con-leche kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "con-leche kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "con-leche: accepted 64797 declarations (--verified)"
+       ],
+       "declarations_printed": 64797,
+       "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-leche",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      },
+      {
+       "outcome": "accepts",
+       "line": "con-ron kernel accepts the solution",
+       "printed": {
+        "class": "accepted",
+        "message": null,
+        "verdict_line": "con-ron kernel accepts the solution",
+        "exit_status": "exit 0"
+       },
+       "notes": [
+        "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "con-ron: accepted 64797 declarations (--verified)"
+       ],
+       "declarations_printed": 64797,
+       "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+       "name_in_log": "con-ron",
+       "origin": "C2",
+       "lean_version": "4.36.0"
+      }
+     ],
+     "steps": {
+      "C1": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 0,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "success",
+        "Main processes terminated with": "code=exited/status=0",
+        "Service runtime": "2min 48.045s",
+        "CPU time consumed": "2min 48.031s",
+        "Memory peak": "8.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 168.1,
+       "phases": [
+        {
+         "t_utc": "2026-12-23T08:49:29Z",
+         "t_s": 0.1,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:52:17Z",
+         "t_s": 168.1,
+         "line": "Lean default kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:52:17Z",
+         "t_s": 168.1,
+         "line": "Uses axioms: propext, Quot.sound, Classical.choice"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker",
+         "pid": 16963,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [
+        {
+         "comm": "lake",
+         "pid": 16949,
+         "peak_rss_kb": 948480
+        },
+        {
+         "comm": "leanchecker",
+         "pid": 16963,
+         "peak_rss_kb": 946476
+        },
+        {
+         "comm": "bwrap",
+         "pid": 16961,
+         "peak_rss_kb": 1852
+        },
+        {
+         "comm": "bwrap",
+         "pid": 16962,
+         "peak_rss_kb": 1316
+        }
+       ],
+       "process_exit_status": [
+        "leanchecker pid=16963 ppid=16962 started=2026-12-23T08:49:29Z elapsed_s=144.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=16953 ppid=16949 started=2026-12-23T08:49:29Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=16955 ppid=16949 started=2026-12-23T08:49:29Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=16957 ppid=16949 started=2026-12-23T08:49:29Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=16959 ppid=16949 started=2026-12-23T08:49:29Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=16961 ppid=16949 started=2026-12-23T08:49:29Z elapsed_s=144.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=16962 ppid=16961 started=2026-12-23T08:49:29Z elapsed_s=144.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=16949 ppid=1 started=2026-12-23T08:49:29Z elapsed_s=168.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 8,
+       "command": "lake check --from-export /home/j9ac48a71x8f3bc3f3c2/cur/exports/b0.export",
+       "log": "steps/07-cur-b0-C1.log",
+       "log_sha256": "50e468eabbdcf47419513163bda75873a9a5df9a9155f9fb4975bea785b33014",
+       "config_used": "LeeYang.MainThm",
+       "axiom_list": {
+        "outcome": "printed",
+        "line": "Uses axioms: propext, Quot.sound, Classical.choice",
+        "axioms": [
+         "propext",
+         "Quot.sound",
+         "Classical.choice"
+        ],
+        "beyond_standard": [],
+        "refused_lines": null,
+        "what": "the axioms some constant in the export refers to (Lake Check/Axioms.lean usedAxioms), as printed; not a list of the theorem's own dependencies"
+       },
+       "uses_axioms_line": "Uses axioms: propext, Quot.sound, Classical.choice"
+      },
+      "C3": {
+       "not_run": "the project's toolchain has no lake check --paranoid (it came with v4.35.0-rc2)"
+      },
+      "C2": {
+       "build": "built",
+       "build_failure_line": null,
+       "statement_match": "not_applicable",
+       "statement_match_line": "not applicable: `lake check` compares no statement; it replays the export with the kernels, then lists the axioms (Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt)",
+       "axiom_check": "not_applicable",
+       "axiom_check_line": "not applicable: `lake check` does not read the config's permitted_axioms; after the kernels it prints the axioms the export refers to and refuses any beyond propext, Classical.choice, Quot.sound (axiom_list)",
+       "kernels": {
+        "Lean paranoid": {
+         "outcome": "accepts",
+         "line": "Lean paranoid kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean paranoid kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "lean4lean": {
+         "outcome": "rejects",
+         "line": "lean4lean kernel rejected the solution",
+         "kernel_message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro' | Running nanoda kernel on solution",
+         "printed": {
+          "class": "refused: type error",
+          "message": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'",
+          "verdict_line": "lean4lean kernel rejected the solution",
+          "exit_status": "exit 1"
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "nanoda": {
+         "outcome": "accepts",
+         "line": "nanoda kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "nanoda kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        },
+        "con-leche": {
+         "outcome": "accepts",
+         "line": "con-leche kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "con-leche kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+          "con-leche: accepted 64797 declarations (--verified)"
+         ],
+         "declarations_printed": 64797
+        },
+        "con-ron": {
+         "outcome": "accepts",
+         "line": "con-ron kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "con-ron kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": [
+          "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+          "con-ron: accepted 64797 declarations (--verified)"
+         ],
+         "declarations_printed": 64797
+        },
+        "Lean default": {
+         "outcome": "accepts",
+         "line": "Lean default kernel accepts the solution",
+         "printed": {
+          "class": "accepted",
+          "message": null,
+          "verdict_line": "Lean default kernel accepts the solution",
+          "exit_status": "exit 0"
+         },
+         "notes": null,
+         "declarations_printed": null
+        }
+       },
+       "kernel_order": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+       ],
+       "okay_lines": 0,
+       "exit_code": 1,
+       "stopped_by_runner": false,
+       "stop_kind": null,
+       "stop_reason": null,
+       "stop_note": null,
+       "killed_by_runner": null,
+       "systemd": {
+        "Finished with result": "exit-code",
+        "Main processes terminated with": "code=exited/status=1",
+        "Service runtime": "7min 16.737s",
+        "CPU time consumed": "12min 8.343s",
+        "Memory peak": "8.7M",
+        "Memory swap peak": "0B"
+       },
+       "wall_s": 436.8,
+       "phases": [
+        {
+         "t_utc": "2026-12-23T08:52:43Z",
+         "t_s": 0.1,
+         "line": "Running Lean paranoid kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:55:34Z",
+         "t_s": 170.7,
+         "line": "Lean paranoid kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:55:34Z",
+         "t_s": 170.7,
+         "line": "Running lean4lean kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:55:54Z",
+         "t_s": 190.4,
+         "line": "uncaught exception: at Nat.mod: (kernel) unknown constant 'Decidable.intro'"
+        },
+        {
+         "t_utc": "2026-12-23T08:55:54Z",
+         "t_s": 190.4,
+         "line": "lean4lean kernel rejected the solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:55:54Z",
+         "t_s": 190.4,
+         "line": "Running nanoda kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:56:21Z",
+         "t_s": 218.2,
+         "line": "nanoda kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:56:21Z",
+         "t_s": 218.2,
+         "line": "Running con-leche kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:56:51Z",
+         "t_s": 248.4,
+         "line": "con-leche kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:56:51Z",
+         "t_s": 248.4,
+         "line": "Running con-ron kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:57:34Z",
+         "t_s": 291.3,
+         "line": "con-ron kernel accepts the solution"
+        },
+        {
+         "t_utc": "2026-12-23T08:57:34Z",
+         "t_s": 291.3,
+         "line": "Running Lean default kernel on solution"
+        },
+        {
+         "t_utc": "2026-12-23T09:00:00Z",
+         "t_s": 436.7,
+         "line": "error: lean4lean exited with 1"
+        },
+        {
+         "t_utc": "2026-12-23T09:00:00Z",
+         "t_s": 436.7,
+         "line": "Lean default kernel accepts the solution"
+        }
+       ],
+       "exports": [],
+       "kernel_phase_start": {
+        "t_s": 0.1,
+        "why": "a 'Running ... kernel on solution' line"
+       },
+       "binaries": [
+        {
+         "comm": "leanchecker-par",
+         "pid": 17159,
+         "t_s": 0.1,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid",
+         "sha256": "6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268",
+         "bytes": 10003552
+        },
+        {
+         "comm": "lean4lean",
+         "pid": 17319,
+         "t_s": 170.7,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+         "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+         "bytes": 41865848
+        },
+        {
+         "comm": "nanoda_bin",
+         "pid": 17328,
+         "t_s": 190.4,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin",
+         "sha256": "836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c",
+         "bytes": 1312600
+        },
+        {
+         "comm": "con-leche",
+         "pid": 17338,
+         "t_s": 218.3,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche",
+         "sha256": "693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98",
+         "bytes": 21409848
+        },
+        {
+         "comm": "con-ron",
+         "pid": 17356,
+         "t_s": 248.5,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+         "sha256": "79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff",
+         "bytes": 3833096
+        },
+        {
+         "comm": "leanchecker",
+         "pid": 17371,
+         "t_s": 291.4,
+         "exe": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+         "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+         "bytes": 71320
+        }
+       ],
+       "exit_events": [],
+       "peak_rss_kb_per_process": [
+        {
+         "comm": "con-ron",
+         "pid": 17356,
+         "peak_rss_kb": 1809140
+        },
+        {
+         "comm": "leanchecker-par",
+         "pid": 17159,
+         "peak_rss_kb": 1013624
+        },
+        {
+         "comm": "leanchecker",
+         "pid": 17371,
+         "peak_rss_kb": 946444
+        },
+        {
+         "comm": "con-leche",
+         "pid": 17338,
+         "peak_rss_kb": 921484
+        },
+        {
+         "comm": "lean4lean",
+         "pid": 17319,
+         "peak_rss_kb": 858696
+        },
+        {
+         "comm": "nanoda_bin",
+         "pid": 17328,
+         "peak_rss_kb": 727984
+        },
+        {
+         "comm": "lake",
+         "pid": 17145,
+         "peak_rss_kb": 114876
+        },
+        {
+         "comm": "bwrap",
+         "pid": 17157,
+         "peak_rss_kb": 1860
+        },
+        {
+         "comm": "bwrap",
+         "pid": 17317,
+         "peak_rss_kb": 1860
+        },
+        {
+         "comm": "bwrap",
+         "pid": 17326,
+         "peak_rss_kb": 1856
+        },
+        {
+         "comm": "bwrap",
+         "pid": 17336,
+         "peak_rss_kb": 1856
+        },
+        {
+         "comm": "bwrap",
+         "pid": 17354,
+         "peak_rss_kb": 1856
+        }
+       ],
+       "process_exit_status": [
+        "leanchecker-par pid=17159 ppid=17158 started=2026-12-23T08:52:44Z elapsed_s=170.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3294720",
+        "lean4lean pid=17319 ppid=17318 started=2026-12-23T08:55:35Z elapsed_s=19.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2260992",
+        "nanoda_bin pid=17328 ppid=17327 started=2026-12-23T08:55:54Z elapsed_s=27.8 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=309440",
+        "con-leche pid=17338 ppid=17337 started=2026-12-23T08:56:21Z elapsed_s=30.1 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=5079040",
+        "con-ron pid=17356 ppid=17355 started=2026-12-23T08:56:52Z elapsed_s=42.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2697728",
+        "leanchecker pid=17371 ppid=17370 started=2026-12-23T08:57:35Z elapsed_s=145.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2423296",
+        "which pid=17149 ppid=17145 started=2026-12-23T08:52:43Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=17151 ppid=17145 started=2026-12-23T08:52:43Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=17153 ppid=17145 started=2026-12-23T08:52:43Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "which pid=17155 ppid=17145 started=2026-12-23T08:52:43Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=17157 ppid=17145 started=2026-12-23T08:52:44Z elapsed_s=170.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=17158 ppid=17157 started=2026-12-23T08:52:44Z elapsed_s=170.6 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=17315 ppid=17145 started=2026-12-23T08:55:34Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=17317 ppid=17145 started=2026-12-23T08:55:35Z elapsed_s=19.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=3372",
+        "bwrap pid=17318 ppid=17317 started=2026-12-23T08:55:35Z elapsed_s=19.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=3372",
+        "which pid=17324 ppid=17145 started=2026-12-23T08:55:54Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=17326 ppid=17145 started=2026-12-23T08:55:54Z elapsed_s=27.8 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=17327 ppid=17326 started=2026-12-23T08:55:54Z elapsed_s=27.8 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=17334 ppid=17145 started=2026-12-23T08:56:21Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=17336 ppid=17145 started=2026-12-23T08:56:21Z elapsed_s=30.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=17337 ppid=17336 started=2026-12-23T08:56:21Z elapsed_s=30.2 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=17352 ppid=17145 started=2026-12-23T08:56:51Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=17354 ppid=17145 started=2026-12-23T08:56:52Z elapsed_s=42.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=17355 ppid=17354 started=2026-12-23T08:56:52Z elapsed_s=42.9 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "which pid=17367 ppid=17145 started=2026-12-23T08:57:34Z elapsed_s=0.0 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=2392",
+        "bwrap pid=17369 ppid=17145 started=2026-12-23T08:57:35Z elapsed_s=145.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "bwrap pid=17370 ppid=17369 started=2026-12-23T08:57:35Z elapsed_s=145.4 status=[exit 0] raw_exitcode=0 vsize_at_exit_kb=3372",
+        "lake pid=17145 ppid=1 started=2026-12-23T08:52:44Z elapsed_s=436.7 status=[exit 1] raw_exitcode=256 vsize_at_exit_kb=2488832"
+       ],
+       "process_count": 28,
+       "command": "lake check --from-export /home/j9ac48a71x8f3bc3f3c2/cur/exports/b0.export --paranoid",
+       "log": "steps/09-cur-b0-C2.log",
+       "log_sha256": "343d879a6d0423727a3c0507e168afac54744a7d2046eaa4aa01437c1ce561d9",
+       "config_used": "LeeYang.MainThm",
+       "axiom_list": {
+        "outcome": "not_printed",
+        "reason": "a kernel did not accept, and lake check lists the axioms only after every kernel accepted (runKernels throws before checkUsedAxioms)"
+       },
+       "lean_default_not_counted": "the same leanchecker as C1, on the same export: recorded here, not counted again"
+      }
+     },
+     "exports": {
+      "theorems": {
+       "module": "LeeYang.MainThm",
+       "n_targets": 1,
+       "exporter": "lean4export built for the project's toolchain",
+       "exit_code": 0,
+       "wall_s": 31.9,
+       "log": "steps/06-cur-export-b0.log",
+       "log_sha256": "d786ad19d150d7987c553f4b04ce705e99c2cfce6d5b331c2b8ff08eeab77dc7",
+       "path": "/home/j9ac48a71x8f3bc3f3c2/cur/exports/b0.export",
+       "bytes": 541881958,
+       "sha256": "d719064a5358dd6ebcc0ce69b466c6b4fa2797a0eb30a3d2326d51f715e7c24c",
+       "first_line": "{\"meta\":{\"exporter\":{\"name\":\"lean4export\",\"version\":\"3.1.0\"},\"format\":{\"version\":\"3.1.0\"},\"lean\":{\"githash\":\"f3b06c705e6c85f5314019d5d3baab0fec5b580c\",\"version\":\"4.32.2\"}}}",
+       "format": "3.1.0",
+       "removed": "the export's bytes were removed after the checks (large); its SHA-256 is kept"
+      }
+     }
+    }
+   ],
+   "kernels": [
+    {
+     "name": "Lean 4.36.0 kernel",
+     "outcome": "accepts",
+     "origin": "C1",
+     "lean_version": "4.36.0",
+     "reason": null,
+     "needs_look": false
+    },
+    {
+     "name": "nanoda 7aa17cf",
+     "outcome": "accepts",
+     "origin": "direct",
+     "lean_version": null,
+     "reason": null,
+     "needs_look": false
+    },
+    {
+     "name": "Lean 4.36.0 paranoid kernel (leanchecker-paranoid)",
+     "outcome": "accepts",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": null,
+     "needs_look": false
+    },
+    {
+     "name": "lean4lean (Lean 4.36.0 bundle)",
+     "outcome": "no_answer",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": "did not accept the export made by the project's toolchain (Lean 4.32.2); an export from another toolchain can fail for version reasons, so this is not counted as a rejection (its message is in rejection_message)",
+     "needs_look": true
+    },
+    {
+     "name": "nanoda 4c544ed4 (Lean 4.36.0 bundle)",
+     "outcome": "accepts",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": null,
+     "needs_look": false
+    },
+    {
+     "name": "con-leche b46cb0e6 (Lean 4.36.0 bundle)",
+     "outcome": "accepts",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": null,
+     "needs_look": false
+    },
+    {
+     "name": "con-ron cb54c9a4 (Lean 4.36.0 bundle)",
+     "outcome": "accepts",
+     "origin": "C2",
+     "lean_version": "4.36.0",
+     "reason": null,
+     "needs_look": false
+    }
+   ],
+   "toolchain": "leanprover/lean4:v4.36.0",
+   "lean_version": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "version": "4.36.0",
+   "project_version": "4.32.2",
+   "checkers": {
+    "leanchecker": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+     "present": true,
+     "sha256": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+     "pin": null
+    },
+    "leanexport": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanexport",
+     "present": true,
+     "sha256": "0d918179573ee9cfe9c353d96c1c487790f739c3d5a83f790f278c7d23a25053",
+     "pin": null
+    },
+    "leanchecker-paranoid": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid",
+     "present": true,
+     "sha256": "6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268",
+     "pin": null
+    },
+    "lean4lean": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean4lean",
+     "present": true,
+     "sha256": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+     "pin": "Kha/lean4lean branch lean4-bundle-4.35"
+    },
+    "nanoda_bin": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin",
+     "present": true,
+     "sha256": "836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c",
+     "pin": "4c544ed4"
+    },
+    "con-leche": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche",
+     "present": true,
+     "sha256": "693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98",
+     "pin": "b46cb0e6"
+    },
+    "con-ron": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+     "present": true,
+     "sha256": "79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff",
+     "pin": "cb54c9a4"
+    }
+   },
+   "project_checkers": {
+    "leanchecker": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.32.2/bin/leanchecker",
+     "present": true,
+     "sha256": "8bc50bb93c2d510a366b879161ea5f0741e4039b6c43bd55c3b9b8a7b15f13de",
+     "pin": null
+    },
+    "leanexport": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.32.2/bin/leanexport",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "leanchecker-paranoid": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.32.2/bin/leanchecker-paranoid",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "lean4lean": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.32.2/bin/lean4lean",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "nanoda_bin": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.32.2/bin/nanoda_bin",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "con-leche": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.32.2/bin/con-leche",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    },
+    "con-ron": {
+     "path": "/opt/elan/toolchains/leanprover--lean4---v4.32.2/bin/con-ron",
+     "present": false,
+     "sha256": null,
+     "pin": null
+    }
+   },
+   "nanoda": {
+    "repo": "https://github.com/ammkrn/nanoda_lib.git",
+    "commit": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "binary": "/opt/chk1/bin/nanoda_bin-7aa17cf6",
+    "sha256": "f00ef172a095fa1d88c5911c83f3c7ffa5f4e642968743602212ade8c7d2dd6b",
+    "reads_export_format": ">= 3.1.0 and < 3.2.0 (src/parser.rs lines 21-35 at this commit)"
+   },
+   "paranoid_current": {
+    "comparator": true,
+    "check": true
+   },
+   "paranoid_project": {
+    "comparator": false,
+    "check": false
+   },
+   "exporter": {
+    "kind": "lean4export built for the project's toolchain",
+    "repo": "https://github.com/leanprover/lean4export.git",
+    "commit": "86e4a339507466921dc8c5417c8cb1de1ce7df60",
+    "tag": "v4.32.2",
+    "binary": "/opt/chk1/bin/lean4export-86e4a33950-v4.32.2/.lake/build/bin/lean4export",
+    "sha256": "ea9cd377ca2ffc513998911ff9830b53db3061c903bde7a5c58b3bf5e66aa232",
+    "toolchain": "leanprover/lean4:v4.32.2"
+   },
+   "needs_look": true,
+   "ran": true
+  },
+  "inference_source": {
+   "C1 (lake check of Lean 4.36.0)": {
+    "kind": "lake",
+    "file": "Lake's src/lake/Lake/CLI/Check.lean",
+    "read_at": "v4.36.0",
+    "copy": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/src/lean/lake/Lake/CLI/Check.lean",
+    "sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+    "lines": {
+     "compareAt": 526,
+     "checkAxioms": 527,
+     "running_line": 409,
+     "verifyCompare_call": 517,
+     "runKernels_call": 518,
+     "checkProject_runKernels": 682,
+     "checkUsedAxioms_call": 684
+    },
+    "located": true,
+    "short_check": "Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt",
+    "short": "source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running \u2026 kernel on solution' is printed at :409"
+   },
+   "C2 (lake check of Lean 4.36.0)": {
+    "kind": "lake",
+    "file": "Lake's src/lake/Lake/CLI/Check.lean",
+    "read_at": "v4.36.0",
+    "copy": "/opt/elan/toolchains/leanprover--lean4---v4.36.0/src/lean/lake/Lake/CLI/Check.lean",
+    "sha256": "55daf430e5adea38453b21798cbdf4cd099f66ec969494022a566a8ae098c00b",
+    "lines": {
+     "compareAt": 526,
+     "checkAxioms": 527,
+     "running_line": 409,
+     "verifyCompare_call": 517,
+     "runKernels_call": 518,
+     "checkProject_runKernels": 682,
+     "checkUsedAxioms_call": 684
+    },
+    "located": true,
+    "short_check": "Lake's src/lake/Lake/CLI/Check.lean at v4.36.0: checkProject runs runKernels (:682), then checkUsedAxioms (:684); it has no compareAt",
+    "short": "source: Lake's src/lake/Lake/CLI/Check.lean at v4.36.0, verifyCompare (:517) before runKernels (:518); verifyCompare runs compareAt (:526), then checkAxioms (:527), each through IO.ofExcept, so a failure stops the run; 'Running \u2026 kernel on solution' is printed at :409"
+   }
+  },
+  "status": "finished",
+  "cleanup": {
+   "userdel_rc": 0,
+   "home_removed": true,
+   "exports_removed": true
+  },
+  "file_sha256": {
+   "progress.log": "ec3a56585c9be45923e7f40188e18537887d1f734ebae24ccadfdcdd9cee74b5",
+   "steps/08-cur-b0-nanoda.log": "0e5bd38811e37e36b428675bf7cea02c2ae241beacfa6e9cde5f1027c2c5f090",
+   "steps/05-print-axioms-0.log": "176367295aeefae1ee3c9fa2386f80c4e15b5c37247e34397431cf427ea5a9b8",
+   "steps/05-print-axioms-0.json": "6f99f791f09535640bda3bfd596a5657eeacdb37550061a20e2dcfd85cd61a1f",
+   "steps/04-build-modules.log": "3509fab3aef10f4f550642cdcb6d1984ae10c35b0a7167fac8eb48d79606c918",
+   "steps/02-cache-get.log": "9c78f90c548a3b55353c68c8c63104df352d749b8573376b4fda82e7b2c9716c",
+   "steps/06-cur-export-b0.json": "b2bfbc447bbe593c64d5dcb3b44689938cca39c1af0a686d0c31920a43d796b1",
+   "steps/01-clone.log": "ee4d2a8eaed955975fc3e1b43e286691195ffcff8d3152df026e7fd0717c20bf",
+   "steps/03-build.json": "c301d1a543dd94d5c43462c4740c83d2cb047784dc48f5f45cf36dbe8e958d48",
+   "steps/02-cache-get.json": "06fa3e8d40f21cd28fcae23456551ece65fc4747cf3d0b7d1d6523e8651f01d2",
+   "steps/09-cur-b0-C2.log": "343d879a6d0423727a3c0507e168afac54744a7d2046eaa4aa01437c1ce561d9",
+   "steps/07-cur-b0-C1.log": "50e468eabbdcf47419513163bda75873a9a5df9a9155f9fb4975bea785b33014",
+   "steps/04-build-modules.json": "fa7c663655d81f7a6b0c2fb4d7eeb47bd87cb61f48834791fec5a2eff1cf40ca",
+   "steps/03-build.log": "17976250f096e97b261ecddc76cc1c6e79f12021985068ce0d56b57ddf318031",
+   "steps/06-cur-export-b0.log": "d786ad19d150d7987c553f4b04ce705e99c2cfce6d5b331c2b8ff08eeab77dc7",
+   "steps/09-cur-b0-C2.json": "9b3570e2e97e3902a7e5a332a02560d3fd99106bbcc97ee19cc18a78c36df481",
+   "steps/08-cur-b0-nanoda.json": "de0e727782605a0f8bda99a1a573ee0ea965a2e0ede569afa5052484d9474ee6",
+   "steps/01-clone.json": "30e06e11bad190f6d5b6d8fd9e3bff34689a19853f7f9d354f531b01116218e5",
+   "steps/07-cur-b0-C1.json": "0e628522484cdd657f5cb3584b194754b6418407e14313ab38bcc8ccf4e702da"
+  },
+  "_path": "ctl_copy/out/9ac48a71.a1"
+ }
+}
