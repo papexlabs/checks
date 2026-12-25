@@ -43,6 +43,10 @@ Fixed vocabulary only. No cell is cut: long cells hold their full text. The same
 | ctl-lakeexp-v4.37.1-cur | control |  | ctl-A8.kernel-nanoda.json | done | pass 1 | built | pass | pass | rejects (kernel message from leanchecker without --silent, pass 2): Lean default kernel rejects the solution: while replaying declaration 'NegCtl.kernelBad': \| (kernel) declaration type mismatch, 'NegCtl.kernelBad' has type \| True | rejects: thread 'thread_0' (3) panicked at src/tc.rs:985:71: \| assertion failed: self.def_eq(u, v) \| build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin, sha256 343766730ead...) | rejects: thread 'thread_1' (4) panicked at src/tc.rs:1006:71: \| assertion failed: self.def_eq(u, v) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | False | {"pass1": 1, "pass2": 1} |  |  |
 | ctl-lakeexp-v4.37.1-cur | control |  | ctl-A9.toy-nanoda.json | done | pass 1 | built | pass | pass | accepts | accepts \| build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin, sha256 343766730ead...) | accepts \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | False | {"pass1": 0, "pass2": 0} |  |  |
 | 53ed14f4 | A | Sinity/connected-squares | comparator.json | done | pass 1 | built | pass | pass | accepts | accepts \| build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.37.1/bin/nanoda_bin, sha256 343766730ead...) | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
+| a3ec1742 | A | truth-mines/three-color-diagonal-ramsey | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
+| b5af412d | A | fireflyprotector/scholz-conjecture-lean | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
+| 9ee84142 | A | mbucic4/polynomial-diameter-palomar | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
+| 32e1101f | A | smoralesduarte/kalai-d5-long | comparator.json | done | pass 1 | built | pass | pass | accepts | accepts \| build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin, sha256 c240b74c152a...) | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
 
 ## Row details
 
@@ -543,3 +547,65 @@ Per row: the commit and who chose it, the runner's job.py, the cache step, the e
 - deviation: the runner ran no `lake build` before `lake comparator`
 - deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
 - deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+
+### a3ec1742 · comparator.json
+
+- repo: truth-mines/three-color-diagonal-ramsey; commit: 19e1db1787b6d221e359546be49dc96ecd19b766 (chosen by the runner: default-branch head on 2026-12-23T20:21:56Z)
+- recipe: lake-comparator; toolchain: leanprover/lean4:v4.35.0; result: ctl_copy/out/a3ec1742.a1
+- runner job.py sha256: 8e709394f577aec83caa964b96dd745a047d36f760976c190870fd9e819f4c5c
+- cache_get: ran (`lake exe cache get`, exit 0, 59.8 s)
+- saved export checked before pass 2: {"path": "/srv/chk1/exports/a3ec1742.a1/step03-leanchecker-12169.export", "sha256": "ed81d72eded9cbad2cdd616169e1a08523f9134d86e9ccf9301922004e0af868", "sha256_matches_capture": true, "readable_by_job_user": true}
+- permitted axioms beyond propext, Quot.sound, Classical.choice: none (read from: prep copy of the shipped config (SHA-256 matches the box's record))
+- Comparator exit: pass 1 0; pass 2 none (stopped by the runner)
+- pass 2 stopped by the runner: true (systemd: Finished with result: success; Main processes terminated with: code=killed/status=TERM)
+- nanoda_7aa17cf6_build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...); how the runner set it: external_kernels.nanoda = /opt/chk1/bin/nanoda_bin-7aa17cf6 (an absolute path)
+- deviation: the runner ran no `lake build` before `lake comparator`
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+
+### b5af412d · comparator.json
+
+- repo: fireflyprotector/scholz-conjecture-lean; commit: ed7d3f826d93b991de4ab4532f06214610169f1a (chosen by the runner: default-branch head on 2026-12-23T20:21:59Z)
+- recipe: lake-comparator; toolchain: leanprover/lean4:v4.35.0-rc4; result: ctl_copy/out/b5af412d.a1
+- runner job.py sha256: 8e709394f577aec83caa964b96dd745a047d36f760976c190870fd9e819f4c5c
+- cache_get: ran (`lake exe cache get`, exit 0, 84.3 s)
+- saved export checked before pass 2: {"path": "/srv/chk1/exports/b5af412d.a1/step03-leanchecker-21550.export", "sha256": "afa4f2a1b60b4dc7c16ecf4612eb0b03f4f6303f078b20a7b92b4658fc085150", "sha256_matches_capture": true, "readable_by_job_user": true}
+- permitted axioms beyond propext, Quot.sound, Classical.choice: none (read from: prep copy of the shipped config (SHA-256 matches the box's record))
+- Comparator exit: pass 1 0; pass 2 none (stopped by the runner)
+- pass 2 stopped by the runner: true (systemd: Finished with result: success; Main processes terminated with: code=killed/status=TERM)
+- nanoda_7aa17cf6_build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...); how the runner set it: external_kernels.nanoda = /opt/chk1/bin/nanoda_bin-7aa17cf6 (an absolute path)
+- deviation: the runner ran no `lake build` before `lake comparator`
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+
+### 9ee84142 · comparator.json
+
+- repo: mbucic4/polynomial-diameter-palomar; commit: 9834e442632fb44b1041533d8567e115e70bf31a (chosen by the runner: default-branch head on 2026-12-23T20:22:00Z)
+- recipe: lake-comparator; toolchain: leanprover/lean4:v4.35.0-rc3; result: ctl_copy/out/9ee84142.a1
+- runner job.py sha256: 8e709394f577aec83caa964b96dd745a047d36f760976c190870fd9e819f4c5c
+- cache_get: ran (`lake exe cache get`, exit 0, 60.2 s)
+- saved export checked before pass 2: {"path": "/srv/chk1/exports/9ee84142.a1/step03-leanchecker-7758.export", "sha256": "c71801bc5262e3eddaa9477a042fa07077e2d24565f7cb2e11f0a66ceeb1b42f", "sha256_matches_capture": true, "readable_by_job_user": true}
+- permitted axioms beyond propext, Quot.sound, Classical.choice: none (read from: prep copy of the shipped config (SHA-256 matches the box's record))
+- Comparator exit: pass 1 0; pass 2 none (stopped by the runner)
+- pass 2 stopped by the runner: true (systemd: Finished with result: success; Main processes terminated with: code=killed/status=TERM)
+- nanoda_7aa17cf6_build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...); how the runner set it: external_kernels.nanoda = /opt/chk1/bin/nanoda_bin-7aa17cf6 (an absolute path)
+- deviation: the runner ran no `lake build` before `lake comparator`
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+
+### 32e1101f · comparator.json
+
+- repo: smoralesduarte/kalai-d5-long; commit: 7b4f7cc9fb100822fd756844fc40ceb785919e76 (chosen by the runner: default-branch head on 2026-12-23T20:22:02Z)
+- recipe: lake-comparator; toolchain: leanprover/lean4:v4.35.0; result: ctl_copy/out/32e1101f.a1
+- runner job.py sha256: 8e709394f577aec83caa964b96dd745a047d36f760976c190870fd9e819f4c5c
+- cache_get: ran (`lake exe cache get`, exit 0, 54.6 s)
+- saved export checked before pass 2: {"path": "/srv/chk1/exports/32e1101f.a1/step03-nanoda_bin-21596.export", "sha256": "849b17a559d029e35093a3abc6209d5d5bd2ab27dda9b1cf9a324e6e3d5749e8", "sha256_matches_capture": true, "readable_by_job_user": true}
+- permitted axioms beyond propext, Quot.sound, Classical.choice: none (read from: prep copy of the shipped config (SHA-256 matches the box's record))
+- Comparator exit: pass 1 0; pass 2 none (stopped by the runner)
+- pass 2 stopped by the runner: true (systemd: Finished with result: success; Main processes terminated with: code=killed/status=TERM)
+- nanoda_pass1_build: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin); matches the runner's setting: nanoda bundled with the toolchain (/opt/elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin) (exec log: 1 exec(s) of /opt/elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin, sha256 c240b74c152a...); how the runner set it: lake comparator resolves `nanoda_bin` on PATH; the toolchain's bin/ comes first and holds one
+- nanoda_7aa17cf6_build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...); how the runner set it: external_kernels.nanoda = /opt/chk1/bin/nanoda_bin-7aa17cf6 (an absolute path)
+- deviation: the runner ran no `lake build` before `lake comparator`
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+- deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+
