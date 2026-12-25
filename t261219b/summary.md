@@ -21,6 +21,7 @@ Fixed vocabulary only. No cell is cut: long cells hold their full text. The same
 | d8a64f17 | B | Galuisss/selinger-lean |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | Selinger.order_complete (Selinger): only standard axioms [propext, Classical.choice, Quot.sound]; Selinger.realize (Selinger): only standard axioms [propext, Classical.choice, Quot.sound] |  |
 | 5f9f14cb | B | Galuisss/fomega-typability-lean |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | FomegaCollapse.collapse_at_order (FomegaCollapse): only standard axioms [propext, Classical.choice, Quot.sound]; FomegaCollapse.collapse (FomegaCollapse): only standard axioms [propext, Classical.choice, Quot.sound] |  |
 | ff7f65c6 | A | esonde/unfair-polynomials-conjecture | comparator.json | done | pass 1 | built | pass | pass | accepts | not_run: the shipped config does not enable nanoda | accepts (Comparator's per-kernel line; the run was then stopped by the runner) \| build: ammkrn/nanoda_lib 7aa17cf6; matches the runner's setting: ammkrn/nanoda_lib 7aa17cf6 (exec log: 1 exec(s) of /opt/chk1/bin/nanoda_bin-7aa17cf6, sha256 f00ef172a095...) |  | True | {"pass1": 0, "pass2": "none (stopped by the runner)"} |  |  |
+| 1794b579 | B | Galuisss/generalized-star-height-lean |  | done |  | built | not_run: class B checks no statement | not_run: class B lists `#print axioms` only | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) | not_run: class B recipe (lake build + #print axioms; no Comparator config in the repository) |  |  |  | StarHeight.height_two (StarHeight.Main): only standard axioms [propext, Classical.choice, Quot.sound] |  |
 
 ## Row details
 
@@ -210,3 +211,12 @@ Per row: the commit and who chose it, the runner's job.py, the cache step, the e
 - deviation: the runner ran no `lake build` before `lake comparator`
 - deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
 - deviation: pass 2 was stopped by the runner after nanoda's verdict, so that pass has no Comparator exit code (the step record has exit_code null and stopped_by_runner true)
+
+### 1794b579
+
+- repo: Galuisss/generalized-star-height-lean; commit: 5454a8513b9d76dfbb64c29dc6cb44cbfdcd1a20 (pinned in the claim)
+- recipe: build-axioms; toolchain: leanprover/lean4:v4.35.0; result: ctl_copy/out/1794b579.a1
+- runner job.py sha256: 36990dd8c35dfdf9569b7443591aac7b90fb89cbc7cb418a16e39bda3fa09c3d
+- cache_get: ran (`lake exe cache get`, exit 0, 53.2 s)
+- theorem StarHeight.height_two in StarHeight.Main: axioms beyond the standard three: none
+
