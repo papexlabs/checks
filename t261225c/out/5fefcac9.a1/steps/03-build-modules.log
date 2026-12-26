@@ -1,0 +1,43 @@
+# step 3 build-modules started 2026-12-25T13:13:43Z as j5fefcac9xffd3ef35ff in /home/j5fefcac9xffd3ef35ff/repo/results/graham-bipartite-squares/lean
+# command: lake build FixedDemands Main
+Running as unit: chk1-5fefcac9-a1-03-build-modules.service
+ℹ [2/10] Replayed Balance
+info: Balance.lean:172:0: 'BipartiteBalance.arc_rate' depends on axioms: [propext, Quot.sound]
+info: Balance.lean:173:0: 'BipartiteBalance.crossing_count' depends on axioms: [propext, Quot.sound]
+info: Balance.lean:174:0: 'BipartiteBalance.square_contradiction' depends on axioms: [propext, Quot.sound]
+info: Balance.lean:175:0: 'BipartiteBalance.local_balance' depends on axioms: [propext, Quot.sound]
+info: Balance.lean:176:0: 'BipartiteBalance.balance_certificate' depends on axioms: [propext, Quot.sound]
+info: Balance.lean:177:0: 'BipartiteBalance.scalar_contradiction' depends on axioms: [propext, Quot.sound]
+ℹ [8/10] Replayed FixedLoss
+info: FixedLoss.lean:830:0: 'BipartiteSquare.Many.stock_not_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9/10] Replayed FixedDemands
+info: FixedDemands.lean:123:0: def BipartiteSquare.Many.ExactAtWorst : {V : Type} → BipartiteSquare.Graph V → V → Nat → Nat → Prop :=
+fun {V} G r k P =>
+  (∀ (C : BipartiteSquare.Board V) (v : V), P ≤ BipartiteSquare.mass G C → BipartiteSquare.Many.Delivers G C v k) ∧
+    ∃ C, BipartiteSquare.mass G C + 1 = P ∧ ¬BipartiteSquare.Many.Delivers G C r k
+info: FixedDemands.lean:124:0: def BipartiteSquare.Many.Delivers : {V : Type} → BipartiteSquare.Graph V → BipartiteSquare.Board V → V → Nat → Prop :=
+fun {V} G C v K => ∃ E, BipartiteSquare.Reach G C E ∧ K ≤ E v
+info: FixedDemands.lean:125:0: BipartiteSquare.Many.simultaneous_range (N R : Nat) :
+  ∃ V G r F,
+    BipartiteSquare.Connected G ∧
+      BipartiteSquare.Bipartite G ∧
+        0 < F ∧
+          (∀ (k : Nat), 1 ≤ k → BipartiteSquare.Many.ExactAtWorst G r k (k * F)) ∧
+            ∀ (s t : Nat),
+              1 ≤ s →
+                1 ≤ t →
+                  s * t ≤ N →
+                    ∃ X,
+                      s * F * (t * F) + R ≤ BipartiteSquare.mass (BipartiteSquare.Cart G G) X ∧
+                        (∀ (v : V × V), X v = 0 ∨ 3 ≤ X v) ∧
+                          ¬BipartiteSquare.Many.Delivers (BipartiteSquare.Cart G G) X (r, r) (s * t)
+info: FixedDemands.lean:126:0: 'BipartiteSquare.Many.price_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedDemands.lean:127:0: 'BipartiteSquare.Many.exact_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FixedDemands.lean:128:0: 'BipartiteSquare.Many.simultaneous_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (10 jobs).
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 155ms
+CPU time consumed: 58ms
+Memory peak: 8.3M
+Memory swap peak: 0B
